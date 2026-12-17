@@ -8,7 +8,7 @@ Start a T3 chat with the coordinator in [model settings](config/models.json). De
 
 > Use my full workflow. Fix the duplicate notification on invite retry. Both requests should succeed and send one notification overall. Verify the result and draft a PR description. Keep everything local.
 
-[Orchestrate](skills/orchestrate/SKILL.md) keeps one plan, assigns the approved implementation to a worker and sends the finished change to a fresh correctness reviewer. Extra reviews depend on the risk. The coordinator checks the evidence and reports the result. Substantial features need plan approval. A risky refactor needs its own approval.
+[Orchestrate](skills/orchestrate/SKILL.md) keeps one plan, assigns the approved implementation to a worker and sends the finished change to independent generalist and correctness reviewers. Extra reviews depend on the risk. The coordinator checks the evidence and reports the result. Substantial features need plan approval. A risky refactor needs its own approval.
 
 Small tasks can stay with one agent. Say “work solo” to keep any task local to one agent, or “plan only” to stop before edits. For a review, ask for “a team review of this diff, findings only.”
 
@@ -33,6 +33,10 @@ Try “Why does retrying send a second receipt?” in a fresh session. Look for 
 ## Code review
 
 Ask for [review](skills/review/SKILL.md) to get one assessment of a change. For a narrower question, use a specialist directly.
+
+A [generalist](principles/agent-behavior.md#generalist-review) starts with the original goal and tries to break the solution. In a team review, the `final-reviewer` does this independently of specialists. That pass counts toward final review on the same revision. Solo reviewers start with the same open question.
+
+Any agent can challenge the plan or follow a lead outside their specialty. A finding needs evidence even when several reviewers agree. One reviewer with a convincing example is enough. Material observations outside the change stay separate and never expand permission to edit.
 
 | Skill | Question |
 | --- | --- |

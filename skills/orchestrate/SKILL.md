@@ -14,7 +14,7 @@ Trace the affected flow and name the outcome to protect. Use [debug](../debug/SK
 Only for team work, read [role assignments](models.json). Check the current coordinator against `orchestrator`. Resolve each role to its provider, model and options. Use T3 delegation for cross-provider work. Report mismatches or missing access before relying on a handoff. Never silently substitute models.
 
 - For an approved team build, delegate [implementation](../implement/SKILL.md) and focused tests to the `implementer`. Give the exact workspace, outcome, constraints, approvals, excluded work, relevant skill path and checks. Confirm access. Keep one writer per file.
-- For team builds and reviews, delegate independent correctness review and use [review](../review/SKILL.md) to select risk, test and maintainability reviewers. Check every claim against the code. Stop at findings for review requests.
+- For team builds and reviews, follow [review](../review/SKILL.md). Assign distinct generalist and correctness reviewers, then add specialists as needed. Verify claims and pass on material surprises. Stop at findings for review requests.
 - For builds only, return confirmed in-scope defects to the writer. Stop on unresolved risk or missing approval.
 
 ## Finish

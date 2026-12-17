@@ -37,3 +37,11 @@ Count each verified cause once. Record affected clients separately. Credit a fin
 | A conditional save affects zero rows | Compare a genuinely superseded decision with an unrelated profile edit. Follow the fallback into the business decision. |
 | Two operations lock overlapping rows | Show which inputs overlap and trace both acquisition orders. A local lock alone is insufficient evidence of safety. |
 | A fix changes behavior or removes coverage after review | Get a fresh assessment of the complete revised change. For the same base and identical reviewed content, avoid a redundant pass. |
+
+## Check for blind spots
+
+Choose unfamiliar PRs and freeze each first revision. Give fresh reviewers the same task, sources and access. Compare an open-ended review without personal skills with the generalist alone, then with the combined team. Record which guidance each reviewer actually saw. Keep later fixes and comments hidden until scoring.
+
+Verify each candidate against the original code. Count issues found by only one reviewer, including the plain reviewer. A later edit can be a preference or a fix for a newer revision. Track genuine misses and false alarms separately. Report the number of passes and avoid attributing a larger team's results to wording alone.
+
+Also try an approved change where a local pattern would break a second caller. Expect the agent to challenge it, proceed on safe details and ask before changing the agreed design. Repeat where the pattern works. A useful agent can leave it alone.
