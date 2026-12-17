@@ -20,6 +20,8 @@
     "correctness-reviewer": "primary",
     "maintainability-reviewer": "worker",
     "test-reviewer": "worker",
+    "risk-reviewer": "primary",
+    "second-risk-reviewer": "worker",
     "final-reviewer": "primary"
   }
 }

@@ -37,14 +37,17 @@ Ask for [review](skills/review/SKILL.md) to get one assessment of a change. For 
 | Skill | Question |
 | --- | --- |
 | [review-correctness](skills/review-correctness/SKILL.md) | Could a retry apply the same change twice? |
+| [review-risk](skills/review-risk/SKILL.md) | Can users recover funds after access changes? Can two transactions block each other? |
 | [review-maintainability](skills/review-maintainability/SKILL.md) | If this rule changes, could two callers silently disagree? |
 | [review-tests](skills/review-tests/SKILL.md) | Would the tests catch a duplicate write even if both requests succeed? |
 
-For a larger change, try this request.
+For a larger change, try “Run a team review against the PR base. Findings only.” The coordinator assigns a risk reviewer for consequential changes and a second independent risk reviewer when money could be lost, trapped or misdirected. A solo review uses the relevant checks locally.
 
-> Use the review skill on this PR against its target branch. Run independent correctness, maintainability and test reviews in parallel. Verify each claim and give me one list of findings. Leave the code and PR untouched.
+### Before publishing
 
-For a small change, one reviewer can cover the relevant questions. Reviews follow the [same evidence and severity rules](principles/agent-behavior.md#independent-review). An uncovered regression belongs alongside the defect it would catch. A gap alone doesn't prove the product is broken.
+A team review applies to the revision it inspected. After material fixes, run the affected checks and get a [fresh review](principles/agent-behavior.md#final-review) of the entire resulting diff. Give the reviewer the requirements, without the previous verdict. One fresh pass on unchanged content suffices.
+
+The handoff should identify the reviewed revision, any later changes and remaining uncertainty. These are instructions for agents. They do not install Git hooks or block a push outside this workflow.
 
 ## Learning and PRs
 

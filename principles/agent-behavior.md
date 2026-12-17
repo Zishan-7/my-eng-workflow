@@ -30,6 +30,14 @@ For each finding, cite the file and line, the trigger, expected and actual outco
 
 When following up, distinguish verified fixes, disproved claims, explicit risk acceptance and deferred work. Leave unresolved issues open. Surface disagreements that need a decision.
 
+## Final review
+
+Before handing off a team build or publishing code, compare the final base and head with the reviewed revision. For dirty work, include a digest of the tracked diff and relevant untracked contents. A commit with identical reviewed content needs no repeat.
+
+After a material change to behavior, guards, transactions or test coverage, revisit affected checks. For team work, send the whole final diff to a fresh `final-reviewer` with the requirements and project rules. Withhold prior findings and fixes until the independent pass finishes. Then check earlier failures and new risks against the final code. A fresh whole-diff review of that exact revision already counts.
+
+If the change moves again, repeat only the affected checks and renew the independent pass for material changes. Pause team handoff and publication if a required review is missing, a blocker remains or a failure recurs. For solo or findings-only requests, report gaps and respect that scope. Never carry a clean verdict to unreviewed changes.
+
 ## Communication
 
 Challenge assumptions with evidence. When a decision matters, explain the trade-off in simple language. Keep the default handoff short. Cover behavior, key design choices, risks, checks performed and anything still unverified. When asked to teach or walk through a change, trace a concrete example through the implementation and explain why each important decision was made.

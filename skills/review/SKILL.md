@@ -3,20 +3,19 @@ name: review
 description: Review a code change or PR and consolidate evidence from relevant reviewers.
 ---
 
-Follow the [read-only review rules](references/agent-behavior.md#independent-review). Establish the requested behavior, scope and baseline. For a PR, use its actual base and head. For local changes, include staged, unstaged and relevant untracked files unless scoped otherwise.
+Follow the [read-only review rules](references/agent-behavior.md#independent-review). Establish the requested outcome and what users must still be able to do. For a PR, pin base and head and compare from their merge base. For local work, identify the baseline and include staged, unstaged and relevant untracked files unless scoped otherwise.
 
 ## Choose the checks
 
-- [Correctness](../review-correctness/SKILL.md) for changed behavior and affected callers.
-- [Maintainability](../review-maintainability/SKILL.md) for shared rules, new abstractions or unclear ownership.
+- [Correctness](../review-correctness/SKILL.md) for behavior and affected callers.
+- [Risk](../review-risk/SKILL.md) for money, irreversible actions, eligibility, permissions or concurrent writes.
+- [Maintainability](../review-maintainability/SKILL.md) for shared rules or changing ownership.
 - [Tests](../review-tests/SKILL.md) for changed tests or behavior worth protecting.
 
-For authorized independent reviews, consult the [model assignments](models.json) for the selected roles. Give each reviewer a fresh context, its skill path and the same snapshot. Confirm access, especially for local edits. Keep their conclusions separate until they finish.
-
-Without delegation, run the relevant checks yourself and describe them as one review. Disclose unavailable reviewers or missing context.
+For authorized team reviews, use the [model assignments](models.json). Give each reviewer a fresh context, skill path, requirements and the same snapshot. Confirm access. Use `risk-reviewer` for risk checks. When funds could be lost, trapped or misdirected, add `second-risk-reviewer` independently. Keep conclusions separate until everyone finishes. Solo reviewers apply the relevant checks themselves.
 
 ## Return one assessment
 
-Verify proposed findings against the code. Check contrary evidence even when reviewers agree. Merge reports about the same cause, including any missing regression case. Omit discarded claims and reviewer-by-reviewer summaries unless requested. Distinguish concrete defects from optional improvements and unverified risks.
+Verify findings against the diff and contrary evidence. Merge duplicates and related coverage gaps. Separate demonstrated defects, design concerns and unknowns. Skip rejected claims unless requested.
 
-On a recheck, compare revisions, revisit earlier triggers and inspect adjacent behavior affected by the fix. If the change moved during review, identify which version you checked.
+Report the reviewed revision, checks, material gaps and unavailable reviewers. Recheck the snapshot before reporting. On changes, identify stale conclusions, revisit earlier triggers and challenge the fixes themselves.

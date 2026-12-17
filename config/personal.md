@@ -5,7 +5,7 @@ For engineering tasks, follow project instructions. Select the matching personal
 - Full workflow, team requests or substantial multi-step builds → `orchestrate`. Workers stay within their assigned role.
 - Plan a change → `design`. Build it → `implement`. Simplify existing code → `simplify`.
 - Investigate a failure → `debug`. Check behavior → `verify`. Assess a diff → `review`.
-- Explain code → `teach`. Draft a PR → `prepare-pr`. Capture lasting preferences → `learn-preferences`.
+- Explain code → `teach`. Draft or publish a PR, or push code → `prepare-pr`. Capture lasting preferences → `learn-preferences`.
 
 Prefer these names over plugin matches. Add a domain skill only when relevant. Respect manual-only skills. Read the selected SKILL.md unless already loaded. Announce each skill once as you use it and say why. If unavailable, say so. Follow relative links from its directory only when needed, skipping guidance already read.
 

@@ -64,7 +64,8 @@ def check_models():
     profiles = assignment["profiles"]
     roles = assignment["roles"]
     required = {"orchestrator", "implementer", "correctness-reviewer",
-                "maintainability-reviewer", "test-reviewer", "final-reviewer"}
+                "maintainability-reviewer", "test-reviewer", "risk-reviewer",
+                "second-risk-reviewer", "final-reviewer"}
     for role in sorted(required | set(roles)):
         profile = profiles.get(roles.get(role))
         if not profile or not profile.get("provider") or not profile.get("model"):

@@ -24,3 +24,16 @@ Keep private source and conversations out of this repo.
 ## Learn from a miss
 
 Record the request, observed behavior, expected behavior and evidence. Decide whether the issue belongs in the code, a project convention, a personal preference or a model assignment. Change one thing with approval and rerun the pair. Keep the improvement only if it fixes the miss without breaking the nearby case.
+
+## Compare review instructions
+
+Freeze the base, candidate and skill versions before scoring. Give each model a fresh session, the same brief, source access and inspection budget. Change only the assigned skill packet. Confirm which instructions were opened. Keep known outcomes, review comments and other agents’ conclusions hidden.
+
+Count each verified cause once. Record affected clients separately. Credit a finding only when it identifies a reachable trigger and consequence. Track misses, disproved claims, unsupported suggestions and newly verified defects separately. A clean control should stay clean. Repeat with unseen cases before changing model assignments.
+
+| Case | Distinguishing check |
+| --- | --- |
+| Access changes after the user commits funds | Contrast explicit denial with an outage. Recovery must remain reachable without permitting a new operation. Check whether a mock hides the action. |
+| A conditional save affects zero rows | Compare a genuinely superseded decision with an unrelated profile edit. Follow the fallback into the business decision. |
+| Two operations lock overlapping rows | Show which inputs overlap and trace both acquisition orders. A local lock alone is insufficient evidence of safety. |
+| A fix changes behavior or removes coverage after review | Get a fresh assessment of the complete revised change. For the same base and identical reviewed content, avoid a redundant pass. |

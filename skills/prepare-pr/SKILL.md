@@ -3,6 +3,8 @@ name: prepare-pr
 description: Draft a concise pull request title and description from the actual change and verification evidence.
 ---
 
+Before an authorized push or PR publication, apply the [final review rules](references/agent-behavior.md#final-review) to the outgoing revision. For a push alone, skip drafting. Verify the requested action.
+
 Check the project’s PR template and conventions. Confirm the target branch and reviewed revision. Inspect the complete diff against the intended base, including changes merged into this branch. For stacked PRs, compare against the parent. Keep uncommitted changes separate unless the user asks to include them.
 
 ## Write for the reviewer
@@ -13,4 +15,4 @@ Follow the [evidence guidance](references/testing.md#evidence). Distinguish chec
 
 Return a paste-ready title and body. Keep drafting notes and local paths out of both. Use repository-relative paths or links reviewers can open.
 
-Drafting alone authorizes no push, publication, remote edit or review reply. For explicitly requested actions, verify the result.
+Drafting alone authorizes no push, publication, remote edit or review reply.
