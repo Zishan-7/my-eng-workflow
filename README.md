@@ -2,6 +2,16 @@
 
 My working agreement for AI-assisted engineering. A good change leaves the next engineer able to find the rule, explain the behavior and change it safely.
 
+## Start here
+
+Start a T3 chat with the coordinator in [model settings](config/models.json). Describe the outcome in your own words. For a complete run, try this.
+
+> Use my full workflow. Fix the duplicate notification on invite retry. Both requests should succeed and send one notification overall. Verify the result and draft a PR description. Keep everything local.
+
+[Orchestrate](skills/orchestrate/SKILL.md) keeps one plan, assigns the approved implementation to a worker and sends the finished change to a fresh correctness reviewer. Extra reviews depend on the risk. The coordinator checks the evidence and reports the result. Substantial features need plan approval. A risky refactor needs its own approval.
+
+Small tasks can stay with one agent. Say “work solo” to keep any task local to one agent, or “plan only” to stop before edits. For a review, ask for “a team review of this diff, findings only.”
+
 ## What loads
 
 1. [Personal instructions](config/personal.md) give every engineering session the same defaults, including when to ask before editing.
@@ -46,6 +56,10 @@ For a small change, one reviewer can cover the relevant questions. Reviews follo
 
 Use `teach` for a walkthrough tied to the code. `learn-preferences` proposes edits for approval. It does not monitor sessions in the background. `prepare-pr` returns text unless you ask it to publish or update a PR.
 
+## Improve the workflow
+
+When you correct an agent, say whether it applies once, to the project or to future work. Ask “What should we keep from my feedback?” to get a proposal. Approve the wording you want saved. The agent edits the original guidance and [replays the relevant cases](evaluations/README.md). No background monitoring is required.
+
 ## Shared guidance
 
 Edit the originals here. Each skill’s `references` link points to the same principles folder. Skills that use examples link to the same file.
@@ -88,6 +102,6 @@ To disconnect a provider, remove only the links and manifest entries pointing to
 
 ## Changing models
 
-The [model configuration](config/models.json) maps roles to profiles. Change a profile to replace a model across roles, or change one role’s mapping. The review skill consults these preferences when delegation is authorized. The file itself does not change T3 defaults, start agents or grant permission to delegate.
+The [model configuration](config/models.json) maps roles to profiles. Change a profile to replace a model across roles, or change one role’s mapping. Use the provider’s own option names. The orchestrator and review skills read this file when assigning work. The active thread keeps its current model. The file cannot change T3’s app default or make an unavailable provider run. After changing a profile, run `scripts/check-skills` for missing assignments and try a fresh session to check access.
 
 Keep project rules in the project. Keep customer data, credentials and private conversations out of examples.

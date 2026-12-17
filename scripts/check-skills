@@ -59,7 +59,20 @@ def register(config, names, external):
         manifests[path] = data
 
 
+def check_models():
+    assignment = json.loads((root / "config/models.json").read_text())
+    profiles = assignment["profiles"]
+    roles = assignment["roles"]
+    required = {"orchestrator", "implementer", "correctness-reviewer",
+                "maintainability-reviewer", "test-reviewer", "final-reviewer"}
+    for role in sorted(required | set(roles)):
+        profile = profiles.get(roles.get(role))
+        if not profile or not profile.get("provider") or not profile.get("model"):
+            conflicts.append(f"Missing model assignment for {role}")
+
+
 def check():
+    check_models()
     names = {p.parent.name for p in personal.glob("*/SKILL.md")}
     if not names or not rules.is_file():
         sys.exit("Missing personal skills or instructions. Check the checkout.")

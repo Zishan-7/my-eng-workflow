@@ -15,4 +15,6 @@ Compare only the relevant existing guidance on [engineering](references/engineer
 
 Show the evidence briefly, the proposed wording, when it applies and the single best place to put it. Keep private details out of examples. Flag conflicts with existing preferences.
 
-Stop at the proposal unless the user explicitly approved that change. Apply only approved wording to the original source, check affected references and report the edit. Leave agent memory and provider settings alone.
+Stop at the proposal unless the user explicitly approved that change. Leave agent memory and provider settings alone.
+
+After approval, edit the original source. Check affected references. Replay the example that prompted the correction and a nearby case where the rule should stay silent. Report what changed and any untested behavior. If the rule overreaches, flag it before broadening the wording.

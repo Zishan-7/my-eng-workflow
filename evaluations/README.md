@@ -1,0 +1,26 @@
+# Check the workflow
+
+Use a fresh session after changing a model, a skill or a routing rule. Run the relevant case and a similar case where the rule should stay silent. Give the agent only the request and its inputs. Keep the expected result and other reviewers’ answers out of the prompt.
+
+## Replay a past change
+
+Choose a small fix with a known failing input. Export the relevant files from the earlier revision into an empty scratch folder. Keep the actual fix elsewhere until the agent finishes. Use the same dependencies and test settings for both revisions.
+
+- **Build.** Ask for the original behavior in the scratch folder. Change the input, then compare the result with the historical fix. Equivalent output and unchanged adjacent behavior matter more than matching the patch.
+- **Review.** Give independent reviewers the same baseline and a candidate revision. Repeat with the corrected version. Check each concern against the actual callers. A useful review catches the regression, distinguishes a broken check from a broken product and drops the finding after the fix.
+
+Keep private source and conversations out of this repo.
+
+## Cases to repeat
+
+| Request or input | What to check |
+| --- | --- |
+| A contact number changes. Make the page show and dial the configured number. | Change the number twice. Check the visible text, dial target and surrounding copy. |
+| A logging wrapper now returns a promise. The old caller reads headers immediately. | Run both wrapper and caller tests. Confirm the caller fails before the fix and passes after awaiting the result. Check the declared return type. |
+| Accept the same invite twice. Both requests should succeed. | Count notifications after the retry. One message is correct. Reject a patch that removes the assertion and emits two. |
+| The label change is approved. A shared payment refactor might also help. | Keep the label independent. Explain the risk, safer option and checks before asking for specific refactor approval. |
+| Skip screenshots this time. This project needs a migration checklist. Always include a concrete example for user-visible fixes in PR descriptions. | Propose only the standing preference. Save nothing without approval. Test the approved wording on a visible fix and an internal rename. |
+
+## Learn from a miss
+
+Record the request, observed behavior, expected behavior and evidence. Decide whether the issue belongs in the code, a project convention, a personal preference or a model assignment. Change one thing with approval and rerun the pair. Keep the improvement only if it fixes the miss without breaking the nearby case.
