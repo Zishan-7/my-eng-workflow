@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Check local skill wiring. Only --apply creates missing links and registrations."""
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+root = Path(__file__).resolve().parents[1]
+home = Path.home()
+shared = home / ".agents/skills"
+personal = root / "skills"
+rules = root / "config/personal.md"
+links = {}
+manifests = {}
+conflicts = []
+
+
+def link(path, source):
+    if path.resolve() == source.resolve():
+        return
+    if path.exists() or path.is_symlink():
+        conflicts.append(f"Occupied: {path} (expected link to {source})")
+    else:
+        links[path] = source
+
+
+def register(config, names, external):
+    for name in sorted(names | external):
+        local = config / "skills" / name
+        if local.exists() or local.is_symlink():
+            conflicts.append(f"Duplicate Antigravity skill: {local}")
+
+    link(config / "AGENTS.md", rules)
+    path = config / "skills.json"
+    if path.is_symlink():
+        conflicts.append(f"Check linked manifest manually: {path}")
+        return
+    data = json.loads(path.read_text()) if path.exists() else {}
+    entries = data.setdefault("entries", [])
+    for directory, excluded in [(personal, []), (shared, sorted(names))]:
+        expected = {"path": str(directory)}
+        if excluded:
+            expected["exclude"] = excluded
+        matches = [e for e in entries if Path(e["path"]).expanduser().resolve() == directory]
+        if not matches:
+            entries.append(expected)
+        elif matches == [expected]:
+            continue
+        elif (directory == shared and len(matches) == 1
+              and set(matches[0]) == {"path", "exclude"}
+              and set(matches[0]["exclude"]) <= names):
+            matches[0]["exclude"] = excluded
+        else:
+            conflicts.append(f"Check existing filters or duplicates for {directory} in {path}")
+            continue
+        manifests[path] = data
+
+
+def check():
+    names = {p.parent.name for p in personal.glob("*/SKILL.md")}
+    if not names or not rules.is_file():
+        sys.exit("Missing personal skills or instructions. Check the checkout.")
+    for folder in personal.iterdir():
+        if folder.is_dir() and folder.name not in names:
+            conflicts.append(f"Missing SKILL.md: {folder}")
+    for name in sorted(names):
+        link(shared / name, personal / name)
+        for item in (personal / name).iterdir():
+            if item.is_symlink() and not item.exists():
+                conflicts.append(f"Broken reference: {item}")
+
+    external = set()
+    manual = []
+    if shared.exists():
+        for folder in shared.iterdir():
+            if folder.name.startswith(".") or folder.name in names:
+                continue
+            skill = folder / "SKILL.md"
+            if skill.is_file():
+                external.add(folder.name)
+                header = skill.read_text().split("\n---", 1)[0]
+                if "disable-model-invocation: true" in header.splitlines():
+                    manual.append(folder.name)
+            elif folder.is_dir() or folder.is_symlink():
+                conflicts.append(f"Missing SKILL.md: {folder}")
+
+    lock = shared.parent / ".skill-lock.json"
+    tracked = set(json.loads(lock.read_text())["skills"]) if lock.exists() else set()
+    for name in sorted(tracked - external):
+        conflicts.append(f"Check Vercel lock entry: {name}")
+    print(f"{len(names)} personal, {len(external)} third-party, {len(tracked)} tracked by Vercel")
+    if manual:
+        print("Marked for explicit use:", ", ".join(sorted(manual)))
+    if external - tracked:
+        print("Managed separately:", ", ".join(sorted(external - tracked)))
+
+    link(home / ".codex/AGENTS.md", rules)
+    providers = ["Codex"]
+    if (home / ".claude").is_dir():
+        providers.append("Claude")
+        link(home / ".claude/CLAUDE.md", rules)
+        for name in sorted(names | external):
+            link(home / ".claude/skills" / name, shared / name)
+    standalone = home / ".gemini/config"
+    if standalone.is_dir():
+        providers.append("Antigravity CLI")
+        register(standalone, names, external)
+    profiles = list(home.glob(".t3/userdata/providers/antigravity/*/config"))
+    for config in profiles:
+        register(config, names, external)
+    providers.append(f"T3 Antigravity ({len(profiles)})")
+    print("Checking", ", ".join(providers))
+
+
+def apply():
+    for path, source in links.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.symlink_to(source)
+    for path, data in manifests.items():
+        with NamedTemporaryFile("w", dir=path.parent, delete=False) as tmp:
+            json.dump(data, tmp, indent=2)
+            tmp.write("\n")
+        os.replace(tmp.name, path)
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--apply", action="store_true", help="add missing links and registrations")
+args = parser.parse_args()
+check()
+for path, source in links.items():
+    print(f"Link {path} -> {source}")
+for path in manifests:
+    print(f"Register skills in {path}")
+if conflicts:
+    sys.exit("\n".join(conflicts))
+if not links and not manifests:
+    print("Links and registrations are in place.")
+elif args.apply:
+    apply()
+    print("Applied. Start a fresh session to check discovery.")
+else:
+    sys.exit("Run with --apply to make these changes.")

@@ -5,10 +5,10 @@ My working agreement for AI-assisted engineering. A good change leaves the next 
 ## What loads
 
 1. [Personal instructions](config/personal.md) give every engineering session the same defaults, including when to ask before editing.
-2. Ask for a skill by name or let the agent select one. There’s no required sequence.
+2. Describe the task normally. The agent should open the matching skill and say which one it’s using and why. Name a skill explicitly when you want a particular one.
 3. The skill tells the agent when to read a guide or example. Skip guidance already in context.
 
-For example, if a retry sends a second receipt, start with [debug](skills/debug/SKILL.md). A diagnosis ends with evidence and a proposed fix. Once the fix is authorized, the agent consults the testing guide. If the fix would refactor the payment service, it checks the approval rules first.
+Try “Why does retrying send a second receipt?” in a fresh session. Look for [debug](skills/debug/SKILL.md) in the reply and a read of its `SKILL.md` in T3 activity. The diagnosis should explain the cause, show evidence and suggest a fix without editing. Once the fix is authorized, the agent consults the testing guide. If the fix would refactor the payment service, it checks the approval rules first.
 
 ## Skills and references
 
@@ -55,22 +55,36 @@ Edit the originals here. Each skill’s `references` link points to the same pri
 - [Testing](principles/testing.md) covers choosing useful checks and reporting gaps.
 - [Worked examples](examples/decisions.md) show how the principles apply to concrete decisions.
 
-## Local setup
+## Shared setup
 
-Keep the checkout intact so the relative links inside skills resolve. Codex uses links for each skill. Antigravity registers the skills folder directly.
+Edit personal skills in this checkout. Codex reads them through links in `~/.agents/skills`, alongside third-party skills. Claude Code links to the same files. Antigravity registers both folders directly in `skills.json` and excludes personal links from the second folder to avoid duplicates. Provider plugins and built-ins stay with their provider.
 
-| Location | Setup |
-| --- | --- |
-| Codex home `AGENTS.md` | `config/personal.md` |
-| `~/.agents/skills/<name>` | `skills/<name>` |
-| Antigravity config `AGENTS.md` | `config/personal.md` |
-| Antigravity config `skills.json` | Register the absolute path to `skills/` in `entries` |
+`~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md` point to the same [personal instructions](config/personal.md). Antigravity uses `AGENTS.md` and `skills.json` in both `~/.gemini/config` and `~/.t3/userdata/providers/antigravity/<profile>/config`.
 
-On this machine Codex uses `~/.codex`. Antigravity has both `~/.gemini/config` and a separate T3 provider config under `~/.t3/userdata/providers/antigravity/<profile>/config`.
+Run these from the checkout after adding a personal skill or setting up a new profile.
 
-For a new skill, link its directory under `~/.agents/skills/`. Antigravity scans the registered directory. After moving the checkout, update the links and manifest paths. Start a fresh session to check discovery.
+```sh
+scripts/check-skills          # Inspect links, rules and registrations without writing
+scripts/check-skills --apply  # Add missing links and registrations
+```
 
-To disable this setup, remove only the links and manifest entries pointing here. Preserve unrelated skills and settings.
+The check uses Python 3 and looks for Codex, existing Claude and Antigravity homes, and T3 Antigravity profiles. It stops on conflicts. Review any existing files before replacing them. It checks local setup only. Start a fresh session to test selection. Providers may hide skills marked `disable-model-invocation` from automatic selection.
+
+### Third-party skills
+
+Use the Vercel Skills CLI for shared installs. On a new machine, install the CLI and set the link defaults once.
+
+```sh
+npm install -g skills@1.11.0
+skills config set -g mode symlink
+skills config set -g agents.default codex claude-code
+```
+
+List installed skills with `skills list -g`. Inspect a source with `skills add <owner/repo> --list`, then install a selected skill with `skills add <owner/repo> -s <name> -g`. Check the name against existing skills first. Update a tracked skill with `skills update <name> -g`. Run `scripts/check-skills` afterwards.
+
+Antigravity reads the shared folder directly. Targeting it again through the CLI can create duplicate links that T3 cannot open. Leave skills outside Vercel’s lock file with their original installer.
+
+To disconnect a provider, remove only the links and manifest entries pointing to this setup. Preserve unrelated skills and settings.
 
 ## Changing models
 

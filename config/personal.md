@@ -1,6 +1,12 @@
 # Engineering preferences
 
-For engineering tasks, follow the project’s instructions. Choose the skill that fits the request. Read linked guidance only when its condition applies and you haven’t already read it. Resolve links from the skill’s directory.
+For engineering tasks, follow project instructions. Select the matching personal skill even when I don’t name it.
+
+- Plan a change → `design`. Build it → `implement`. Simplify existing code → `simplify`.
+- Investigate a failure → `debug`. Check behavior → `verify`. Assess a diff → `review`.
+- Explain code → `teach`. Draft a PR → `prepare-pr`. Capture lasting preferences → `learn-preferences`.
+
+Prefer these names over plugin matches. Add a domain skill only when relevant. Respect manual-only skills. Read the selected SKILL.md unless already loaded. Announce each skill once as you use it and say why. If unavailable, say so. Follow relative links from its directory only when needed, skipping guidance already read.
 
 - Trace the existing flow before adding code. Prefer descriptive local names for compound conditions. Share a rule when its callers should change together.
 - Keep changes focused. Flag unrelated issues separately.
