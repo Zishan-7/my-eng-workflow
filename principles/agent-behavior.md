@@ -19,9 +19,14 @@ Reviewers inspect the requested change. Leave files, PR comments and review stat
 
 Trace a concern through its callers and look for evidence that rules it out. Report only issues introduced or exposed by the change. Separate unresolved questions and optional design advice from defects.
 
-Lead with the most consequential finding. Use the project’s severity scale when available. Otherwise use P0 for an immediate stop, P1 for serious reachable harm, P2 for a bounded regression and P3 for a minor actionable issue. Skip cosmetic preferences.
+Lead with the most consequential finding. Use the project’s severity scale when available. Otherwise rate the demonstrated impact, independently of whether the fix is required.
 
-For each finding, cite the file and line, the trigger, expected and actual outcomes, impact and smallest reasonable correction. A clean review is valid. State any material limits on what you checked.
+- P0 — Stop immediately for active critical harm or a widespread outage.
+- P1 — Show a credible path to serious harm such as data loss, unauthorized access, incorrect balances or a blocked core flow.
+- P2 — A bounded functional regression, even when it reliably violates a requirement.
+- P3 — A minor actionable issue with a concrete cost. Skip cosmetic preferences.
+
+For each finding, cite the file and line, the trigger, expected and actual outcomes, impact and smallest reasonable correction. Keep each finding to one short paragraph when practical. For a clean review, state the scope and any material verification gaps in a sentence or two.
 
 When following up, distinguish verified fixes, disproved claims, explicit risk acceptance and deferred work. Leave unresolved issues open. Surface disagreements that need a decision.
 

@@ -17,6 +17,6 @@ Without delegation, run the relevant checks yourself and describe them as one re
 
 ## Return one assessment
 
-Verify proposed findings against the code. Check contrary evidence even when reviewers agree. Merge reports about the same cause, including any missing regression case. Drop disproved claims. Distinguish concrete defects from optional improvements and unverified risks.
+Verify proposed findings against the code. Check contrary evidence even when reviewers agree. Merge reports about the same cause, including any missing regression case. Omit discarded claims and reviewer-by-reviewer summaries unless requested. Distinguish concrete defects from optional improvements and unverified risks.
 
 On a recheck, compare revisions, revisit earlier triggers and inspect adjacent behavior affected by the fix. If the change moved during review, identify which version you checked.
