@@ -36,6 +36,16 @@ For a larger change, try this request.
 
 For a small change, one reviewer can cover the relevant questions. Reviews follow the [same evidence and severity rules](principles/agent-behavior.md#independent-review). An uncovered regression belongs alongside the defect it would catch. A gap alone doesn't prove the product is broken.
 
+## Learning and PRs
+
+| Skill | Example request |
+| --- | --- |
+| [teach](skills/teach/SKILL.md) | Walk me through a retry. Why does the second request succeed without sending another receipt? |
+| [learn-preferences](skills/learn-preferences/SKILL.md) | Look at my corrections in this session. Which ones should apply to future work? |
+| [prepare-pr](skills/prepare-pr/SKILL.md) | Draft a title and description from the full diff against the parent branch. Tell reviewers what I still need to test. |
+
+Use `teach` for a walkthrough tied to the code. `learn-preferences` proposes edits for approval. It does not monitor sessions in the background. `prepare-pr` returns text unless you ask it to publish or update a PR.
+
 ## Shared guidance
 
 Edit the originals here. Each skill’s `references` link points to the same principles folder. Skills that use examples link to the same file.
