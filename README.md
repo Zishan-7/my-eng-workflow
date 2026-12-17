@@ -11,9 +11,19 @@ My working agreement for AI-assisted engineering. A good change leaves the next 
 | Which behavior needs a test and what that test proves | [Testing](principles/testing.md) |
 | How these choices look in practice | [Worked examples](examples/decisions.md) |
 
-For a task today, point the agent at this file and the relevant guide. Include the project's own instructions, the desired outcome and any behavior that must stay unchanged. A useful starting request is
+## Skills
 
-> Read my engineering guidelines and the project instructions. Trace the existing flow first. Show me where the behavior belongs and how you'll verify it. For a substantial change, stop at the plan so I can approve it.
+Pick the skill that matches the request. Each file stands alone. There’s no need to load every guide or run all five in sequence.
+
+| Skill | Example request |
+| --- | --- |
+| [design](skills/design/SKILL.md) | Where should we enforce this limit? Show me the plan first. |
+| [implement](skills/implement/SKILL.md) | Apply the agreed limit to both entry points. |
+| [simplify](skills/simplify/SKILL.md) | Remove the duplication in this diff without changing behavior. |
+| [debug](skills/debug/SKILL.md) | Why does a retry send a second receipt? Investigate only. |
+| [verify](skills/verify/SKILL.md) | Check that a retry leaves one receipt and one balance update. |
+
+These files are local. Until your provider can discover them, point the agent directly at the relevant file.
 
 ## Changing models
 
@@ -23,4 +33,4 @@ This is a local preference file. It does not change T3 defaults or start agents.
 
 ## Scope
 
-This repository currently holds the foundation. Reusable skills will live under `skills/<name>/SKILL.md` as they are developed. Keep model names in the configuration, project rules in the project and personal preferences here. Keep real customer data, credentials and private conversation transcripts out of examples.
+Keep model names in the configuration, project rules in the project and personal preferences here. Keep real customer data, credentials and private conversation transcripts out of examples.
