@@ -1,14 +1,16 @@
 ---
 name: simplify
-description: Simplify changed code while preserving behavior.
+description: Improve readability or remove duplication in a scoped change while preserving behavior.
 ---
 
-Look for unnecessary wrappers, flags and obsolete code in the diff. Share logic only when callers should change together.
+Identify what the code must still do. Trace one likely future change. Where would the next engineer need to edit the same rule twice?
 
-Prefer named conditions over dense expressions. Keep unrelated cleanup separate.
+Use [engineering principles](references/engineering.md#choosing-the-shape-of-a-change) to decide what to keep local, share or remove. If similar code might represent separate policies, check the [example](examples.md#the-same-value-for-different-reasons).
 
-If asked only for suggestions, stop there.
+Prefer descriptive conditions over dense expressions. Remove a wrapper only if it adds no useful meaning, validation or compatibility. Leave unrelated cleanup alone.
 
-Before refactoring a money path, large service or other risky code, explain how it works today, what could break, the safer alternative and how you'd check it. Get explicit approval.
+## Before editing
 
-Make the smallest useful cleanup. Run relevant checks before and after.
+For suggestions only, explain the smallest useful change and stop. For refactors of money paths or large, widely used or high-risk services, follow the [approval rules](references/agent-behavior.md#who-decides). Explain what could break and get explicit approval for the refactor.
+
+Compare the same behavior before and after editing. Check affected callers and error paths. Keep the change only if it makes the code easier to follow.

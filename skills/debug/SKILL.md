@@ -1,10 +1,14 @@
 ---
 name: debug
-description: Reproduce a bug and trace its cause.
+description: Reproduce a bug, isolate its cause and verify a fix when requested.
 ---
 
-Reproduce the failure safely. Find the first step where the result differs from what you expected. If you can't reproduce it, separate facts from hypotheses and suggest the next check.
+Start with the reported input, expected outcome and actual result. Reproduce the failure safely. Trace the first step where the result diverges. Try a nearby case that should still work to narrow the cause.
 
-For diagnosis only, stop with findings. Before a risky refactor, including money paths and large services, explain the risk and safer alternative. Get explicit approval.
+If reproduction fails, separate observations from hypotheses and identify the next check that would distinguish them. For diagnosis only, explain the likely cause, evidence and smallest proposed fix. Stop before editing.
 
-When a fix is authorized, turn the reproduction into a regression test where practical. Fix the cause and rerun the original scenario.
+## When a fix is authorized
+
+If the fix requires a risky decision or refactoring a money path or large or widely used service, read the [approval rules](references/agent-behavior.md#who-decides) and get approval for that work first.
+
+Use [testing guidance](references/testing.md) to turn the reproduction into a focused regression test where practical. Confirm it fails for the original reason. Fix the cause and rerun both cases. Report any behavior you could only simulate.

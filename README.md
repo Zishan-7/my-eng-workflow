@@ -2,35 +2,50 @@
 
 My working agreement for AI-assisted engineering. A good change leaves the next engineer able to find the rule, explain the behavior and change it safely.
 
-## Start here
+## What loads
 
-| Decision | Guide |
+1. [Personal instructions](config/personal.md) give every engineering session the same defaults, including when to ask before editing.
+2. Ask for a skill by name or let the agent select one. There’s no required sequence.
+3. The skill tells the agent when to read a guide or example. Skip guidance already in context.
+
+For example, if a retry sends a second receipt, start with [debug](skills/debug/SKILL.md). A diagnosis ends with evidence and a proposed fix. Once the fix is authorized, the agent consults the testing guide. If the fix would refactor the payment service, it checks the approval rules first.
+
+## Skills and references
+
+| Skill | Use it for | Read when relevant |
+| --- | --- | --- |
+| [design](skills/design/SKILL.md) | Plan a change and compare options | Engineering, approvals, examples |
+| [implement](skills/implement/SKILL.md) | Build an agreed change | Engineering, approvals, testing, examples |
+| [simplify](skills/simplify/SKILL.md) | Remove complexity without changing behavior | Engineering, approvals, examples |
+| [debug](skills/debug/SKILL.md) | Isolate a failure and verify an authorized fix | Approvals, testing |
+| [verify](skills/verify/SKILL.md) | Establish what the evidence proves | Testing |
+
+Edit the originals here. Each skill’s `references` link points to the same principles folder. Skills that use examples link to the same file.
+
+- [Engineering](principles/engineering.md) covers readability, reuse and module boundaries.
+- [Working with agents](principles/agent-behavior.md) covers approval, independent review and communication.
+- [Testing](principles/testing.md) covers choosing useful checks and reporting gaps.
+- [Worked examples](examples/decisions.md) show how the principles apply to concrete decisions.
+
+## Local setup
+
+Keep the checkout intact so the relative links inside skills resolve. Codex uses links for each skill. Antigravity registers the skills folder directly.
+
+| Location | Setup |
 | --- | --- |
-| When to proceed, ask for approval or stop at analysis | [Working with agents](principles/agent-behavior.md) |
-| When to name a condition, reuse code or split a module | [Engineering principles](principles/engineering.md) |
-| Which behavior needs a test and what that test proves | [Testing](principles/testing.md) |
-| How these choices look in practice | [Worked examples](examples/decisions.md) |
+| Codex home `AGENTS.md` | `config/personal.md` |
+| `~/.agents/skills/<name>` | `skills/<name>` |
+| Antigravity config `AGENTS.md` | `config/personal.md` |
+| Antigravity config `skills.json` | Register the absolute path to `skills/` in `entries` |
 
-## Skills
+On this machine Codex uses `~/.codex`. Antigravity has both `~/.gemini/config` and a separate T3 provider config under `~/.t3/userdata/providers/antigravity/<profile>/config`.
 
-Pick the skill that matches the request. Each file stands alone. There’s no need to load every guide or run all five in sequence.
+For a new skill, link its directory under `~/.agents/skills/`. Antigravity scans the registered directory. After moving the checkout, update the links and manifest paths. Start a fresh session to check discovery.
 
-| Skill | Example request |
-| --- | --- |
-| [design](skills/design/SKILL.md) | Where should we enforce this limit? Show me the plan first. |
-| [implement](skills/implement/SKILL.md) | Apply the agreed limit to both entry points. |
-| [simplify](skills/simplify/SKILL.md) | Remove the duplication in this diff without changing behavior. |
-| [debug](skills/debug/SKILL.md) | Why does a retry send a second receipt? Investigate only. |
-| [verify](skills/verify/SKILL.md) | Check that a retry leaves one receipt and one balance update. |
-
-These files are local. Until your provider can discover them, point the agent directly at the relevant file.
+To disable this setup, remove only the links and manifest entries pointing here. Preserve unrelated skills and settings.
 
 ## Changing models
 
-[Model assignments](config/models.json) maps responsibilities to named profiles. Change a profile to replace a model for every role using it. Change one role's mapping to move only that responsibility. The same model can serve as implementer and reviewer in separate contexts.
+The [model configuration](config/models.json) maps roles to profiles. Change a profile to replace a model across roles, or change one role’s mapping. This file records preferences. It does not change T3 defaults, start agents or grant permission to delegate.
 
-This is a local preference file. It does not change T3 defaults or start agents. When assigning work, check that the selected provider has the required tools and can read the relevant guidance. If a selected model is unavailable, surface that before substituting another.
-
-## Scope
-
-Keep model names in the configuration, project rules in the project and personal preferences here. Keep real customer data, credentials and private conversation transcripts out of examples.
+Keep project rules in the project. Keep customer data, credentials and private conversations out of examples.

@@ -1,10 +1,18 @@
 ---
 name: design
-description: Plan a feature or architecture change before coding.
+description: Plan a software feature or architectural change and explain the trade-offs before coding.
 ---
 
-Trace the current flow from entry point to outcome. Find where the rule lives, who depends on it and what must stay unchanged.
+Trace one concrete request from entry point to outcome. Find the existing rule, its callers and the behavior that must stay unchanged.
 
-Recommend the simplest change that fits. If another approach is credible, explain the trade-off. For writes, consider what happens on a retry or partial failure.
+## Choose the design
 
-Show how to verify the result. Stop at the plan when asked for design only. Get approval before substantial features, architecture changes or high-risk decisions.
+Read [engineering principles](references/engineering.md) when deciding where a rule belongs. Identify the smallest change that covers every affected caller. If two rules look alike, use the [policy example](examples.md#the-same-value-for-different-reasons) to decide whether they should change together.
+
+For writes, walk through a retry or partial failure. Describe the state left behind and how you would check it.
+
+## Present the decision
+
+Recommend one approach. Include an alternative only if it changes the decision. Explain what could break and which outcomes would demonstrate success.
+
+Stop here for planning requests. Before implementation, consult [approval rules](references/agent-behavior.md#who-decides) for substantial features, architecture changes or risky work. Identify any high-risk refactor separately so the user can approve the feature without approving the refactor.

@@ -1,12 +1,16 @@
 ---
 name: implement
-description: Build a scoped change using existing project patterns.
+description: Build an agreed software change using existing project patterns and focused tests.
 ---
 
-Trace a similar flow. Check affected callers and reuse what fits.
+Trace a similar flow and check who depends on the code you’ll touch. Confirm the intended outcome and what must stay unchanged.
 
-Get approval before substantial features, architecture changes or high-risk decisions. Explain risks and alternatives before refactoring money paths or large services. Get explicit approval for the refactor.
+Before a substantial feature, architecture change or risky decision, read [approval rules](references/agent-behavior.md#who-decides). Get explicit approval for any refactor of a money path or large, widely used or high-risk service. If the plan already covers that exact refactor, proceed.
 
-For bugs and complex rules, write a failing test first. Extend existing scenarios. Skip tests that duplicate coverage.
+## Make the change
 
-Name each meaningful part of a compound condition locally. Extract a shared rule when multiple callers need it. Verify the outcome and side effects.
+- When choosing between local code and shared logic, read [engineering principles](references/engineering.md#choosing-the-shape-of-a-change). If the boundary is unclear, compare the [local and shared examples](examples.md#one-decision-in-one-place).
+- Before adding tests, read [testing guidance](references/testing.md#choosing-coverage). For bugs and complex rules, start with a failing case. Prefer extending a scenario that exercises the real flow.
+- Change the rule where it belongs. Update affected callers and remove obsolete paths when safe. Leave unrelated cleanup alone.
+
+Inspect the diff for unintended changes. Run the relevant checks and report the outcome, important decisions and remaining gaps.
