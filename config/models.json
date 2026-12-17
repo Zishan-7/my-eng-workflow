@@ -1,0 +1,24 @@
+{
+  "profiles": {
+    "primary": {
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "high"
+    },
+    "worker": {
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "effort": "high"
+    }
+  },
+  "roles": {
+    "orchestrator": "primary",
+    "architect": "primary",
+    "researcher": "worker",
+    "implementer": "worker",
+    "test-author": "worker",
+    "correctness-reviewer": "primary",
+    "maintainability-reviewer": "worker",
+    "final-reviewer": "primary"
+  }
+}
