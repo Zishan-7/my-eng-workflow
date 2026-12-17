@@ -20,6 +20,24 @@ For example, if a retry sends a second receipt, start with [debug](skills/debug/
 | [debug](skills/debug/SKILL.md) | Isolate a failure and verify an authorized fix | Approvals, testing |
 | [verify](skills/verify/SKILL.md) | Establish what the evidence proves | Testing |
 
+## Code review
+
+Ask for [review](skills/review/SKILL.md) to get one assessment of a change. For a narrower question, use a specialist directly.
+
+| Skill | Question |
+| --- | --- |
+| [review-correctness](skills/review-correctness/SKILL.md) | Could a retry apply the same change twice? |
+| [review-maintainability](skills/review-maintainability/SKILL.md) | If this rule changes, could two callers silently disagree? |
+| [review-tests](skills/review-tests/SKILL.md) | Would the tests catch a duplicate write even if both requests succeed? |
+
+For a larger change, try this request.
+
+> Use the review skill on this PR against its target branch. Run independent correctness, maintainability and test reviews in parallel. Verify each claim and give me one list of findings. Leave the code and PR untouched.
+
+For a small change, one reviewer can cover the relevant questions. Reviews follow the [same evidence and severity rules](principles/agent-behavior.md#independent-review). An uncovered regression belongs alongside the defect it would catch. A gap alone doesn't prove the product is broken.
+
+## Shared guidance
+
 Edit the originals here. Each skill’s `references` link points to the same principles folder. Skills that use examples link to the same file.
 
 - [Engineering](principles/engineering.md) covers readability, reuse and module boundaries.
@@ -46,6 +64,6 @@ To disable this setup, remove only the links and manifest entries pointing here.
 
 ## Changing models
 
-The [model configuration](config/models.json) maps roles to profiles. Change a profile to replace a model across roles, or change one role’s mapping. This file records preferences. It does not change T3 defaults, start agents or grant permission to delegate.
+The [model configuration](config/models.json) maps roles to profiles. Change a profile to replace a model across roles, or change one role’s mapping. The review skill consults these preferences when delegation is authorized. The file itself does not change T3 defaults, start agents or grant permission to delegate.
 
 Keep project rules in the project. Keep customer data, credentials and private conversations out of examples.

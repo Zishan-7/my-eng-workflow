@@ -15,9 +15,15 @@ For a risky refactor, explain what the service does today, why the current desig
 
 ## Independent review
 
-When using a reviewer, give them the original requirements, constraints, project guidance and exact change to inspect. Let them form their own view before sharing the author's rationale. Keep the reviewer read-only and give one agent responsibility for edits.
+Reviewers inspect the requested change. Leave files, PR comments and review status untouched. Keep fixes with the implementer. Give each reviewer the requirements, constraints, project guidance and exact change before sharing anyone’s conclusions.
 
-Report the triggering scenario, expected and actual behavior, evidence and smallest reasonable correction. Separate defects from design suggestions. A clean review is acceptable. Check each material finding against the code before acting. Record whether it was fixed and verified, disproved, explicitly accepted or deferred. Surface unresolved disagreements to the user.
+Trace a concern through its callers and look for evidence that rules it out. Report only issues introduced or exposed by the change. Separate unresolved questions and optional design advice from defects.
+
+Lead with the most consequential finding. Use the project’s severity scale when available. Otherwise use P0 for an immediate stop, P1 for serious reachable harm, P2 for a bounded regression and P3 for a minor actionable issue. Skip cosmetic preferences.
+
+For each finding, cite the file and line, the trigger, expected and actual outcomes, impact and smallest reasonable correction. A clean review is valid. State any material limits on what you checked.
+
+When following up, distinguish verified fixes, disproved claims, explicit risk acceptance and deferred work. Leave unresolved issues open. Surface disagreements that need a decision.
 
 ## Communication
 

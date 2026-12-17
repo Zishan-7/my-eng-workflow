@@ -19,6 +19,7 @@
     "test-author": "worker",
     "correctness-reviewer": "primary",
     "maintainability-reviewer": "worker",
+    "test-reviewer": "worker",
     "final-reviewer": "primary"
   }
 }
