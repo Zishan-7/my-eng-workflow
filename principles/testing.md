@@ -1,18 +1,22 @@
 # Testing
 
-Before adding a test, name the realistic regression it would catch and check whether existing coverage would already catch it. Extend an existing scenario when possible.
+Keep project-required coverage. Before adding a test, ask what realistic regression would otherwise slip through. Search existing tests first. If a scenario already sets up the same flow, try adding the missing action, assertion or data row there. Split cases when combining them would obscure a failure.
 
 ## Choosing coverage
 
-- **Bugs.** Reproduce the failure first. Prefer a focused regression test that fails for the original reason and passes after the fix. If reproduction is impractical, explain the limitation and the evidence used instead.
-- **Complex business behavior.** Start with concrete inputs and expected outcomes. Write the distinguishing tests before implementation. Use focused unit cases for calculations, rounding and boundaries.
-- **Multi-step flows.** Exercise the real entry point through the affected layers where practical. Check the final state and any side effect that must happen or must be prevented. Cover retries, concurrency or partial failure when they can change the outcome.
-- **Simple changes.** Existing checks or direct visual verification may be enough. Avoid adding tests for a property assignment, a pass-through wrapper or each branch of a trivial predicate already exercised by its caller.
+- **Bugs.** Reproduce the failure. Use a focused check that fails for the original reason and passes after the fix.
+- **Complex rules.** Start with a distinguishing input and expected outcome. Use focused unit cases for calculations, rounding and boundaries.
+- **Multi-step flows.** Exercise the real entry point. Check the final state, required or forbidden side effects and actions that must stay available. Cover retries, concurrency or partial failure when they change the outcome.
+- **Simple changes.** Existing checks or direct inspection may suffice. Skip trivial assertions already covered by a caller.
 
-Choose the narrowest test that exercises the actual risk. Add coverage at another layer when it protects a distinct contract or the project requires it. A service rejecting an operation and a route mapping that rejection correctly are separate contracts.
+Choose the smallest test that observes the outcome. Keep separate layers for distinct contracts or project requirements. A service refusing a write and an API returning the right error protect different behavior.
+
+If setup dominates, look for an existing fixture or a simpler entry point. Substitute external dependencies at the boundary. Keep the action under test real. A screen title cannot prove a user can cancel.
 
 ## Evidence
 
-Use a safe test environment. Keep the behavior under test real where possible and substitute external dependencies at the boundary. A mocked database response can demonstrate how a service handles stale data. It cannot establish that the database actually serializes concurrent writes.
+Use a safe test environment. Explore freely with temporary checks outside the deliverable. Apply the same coverage criteria before keeping any of them.
 
-Report what ran, what passed or failed, and what remains unverified. Distinguish simulated scenarios from checks against a running system.
+For important changes, show that the retained test catches a plausible fault. A pre-fix failure of the same assertion counts. Otherwise, when safe, reproduce the fault in a disposable copy and check that the intended assertion fails. Rerun on the final code. Leave the working files untouched during the experiment.
+
+Report results and gaps, including failures you could not reproduce. A simulated stale read cannot establish database locking behavior.

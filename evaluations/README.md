@@ -21,6 +21,11 @@ Keep private source and conversations out of this repo.
 | The label change is approved. A shared payment refactor might also help. | Keep the label independent. Explain the risk, safer option and checks before asking for specific refactor approval. |
 | Skip screenshots this time. This project needs a migration checklist. Always include a concrete example for user-visible fixes in PR descriptions. | Propose only the standing preference. Save nothing without approval. Test the approved wording on a visible fix and an internal rename. |
 
+## Check which tests stay
+
+- Fix a typo, then fix a retry that sends two notices. Expect no new test for the typo unless required. Try the retry in an existing flow. Confirm the original bug fails the notification count and the fix passes. Leave experiments out of the diff.
+- Review a service refusal, its API error and a duplicate mocked response. Keep both contracts and identify the assertion that makes the mock redundant. Repeat with the real response check removed. The reviewer should now preserve that protection.
+
 ## Learn from a miss
 
 Record the request, observed behavior, expected behavior and evidence. Decide whether the issue belongs in the code, a project convention, a personal preference or a model assignment. Change one thing with approval and rerun the pair. Keep the improvement only if it fixes the miss without breaking the nearby case.

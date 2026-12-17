@@ -14,7 +14,7 @@ In team reviews, `final-reviewer` is the independent [generalist](references/age
 - [Correctness](../review-correctness/SKILL.md) for behavior and affected callers.
 - [Risk](../review-risk/SKILL.md) for money, irreversible actions, eligibility, permissions or concurrent writes.
 - [Maintainability](../review-maintainability/SKILL.md) for shared rules or changing ownership.
-- [Tests](../review-tests/SKILL.md) for changed tests or behavior worth protecting.
+- [Tests](../review-tests/SKILL.md) whenever tests change or behavior needs protection. In team reviews, assign the `test-reviewer` to check for gaps and redundant additions.
 
 For authorized team reviews, use the [model assignments](models.json). Give each reviewer a fresh context, skill path, requirements and the same snapshot. Confirm access. Use `risk-reviewer` for risk checks. When funds could be lost, trapped or misdirected, add `second-risk-reviewer` independently. Keep conclusions separate until everyone finishes. Solo reviewers apply the relevant checks themselves.
 
