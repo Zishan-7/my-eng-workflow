@@ -6,12 +6,21 @@ Respect the requested phase. A request for analysis, review or an explanation en
 
 | Situation | Action |
 | --- | --- |
-| Clear, bounded implementation or relevant low-risk cleanup | Proceed within scope. |
+| Clear, bounded work outside the engineering workflow | Proceed within scope. |
 | Substantial feature, architectural change or high-risk decision | Present the plan in plain language and get approval before implementation. |
 | Refactoring a money path, a large or widely used service, or code where a regression could have serious consequences | Pause before refactoring. Get explicit approval for that refactor, even when the feature itself is approved. |
 | Material issue outside scope | Explain the impact separately. Leave it for a separate decision. |
 
 For a risky refactor, explain what the service does today, why the current design gets in the way, what would change, what could break, the safer alternative and how you would verify the outcome. State the specific decision needed. If the approved plan already covers that exact refactor and its risks, proceed without asking again.
+
+## Implementation checkpoints
+
+For an engineering workflow build, including “full workflow”, agree on a commit plan before editing. Apply these checkpoints to an agreed commit sequence too. Respect requests to leave changes uncommitted. A standalone edit request alone does not authorize a commit.
+
+- Plan approval starts the first commit. “Continue” advances one commit. Questions and feedback alone leave the next step paused. “Implement the rest” explicitly waives intermediate pauses. Keep commits separate and respect scope and risk approvals.
+- On resuming, check the branch, latest commit and local changes against the plan. Incorporate feedback before continuing. Ask about material uncertainty before making a decision. Never start later steps in the background.
+- Verify the current step. Only the coordinator or solo agent commits locally. Include just this step's changes and tests. Preserve unrelated edits and staging. If a required check fails, isolate and fix it within scope or stop with the blocker. Never bypass hooks or advance past a failed commit.
+- Confirm the commit and report its number, short hash, outcome, checks, gaps and next step. Raise any open questions. End the turn at the checkpoint. After the last commit, explain how to try the result and stop. Review, push and publication require separate requests.
 
 ## Team budget
 
@@ -27,7 +36,7 @@ Choose by highest risk, even for a small diff. These are typical ranges for addi
 | Complex feature across components | 4–6 |
 | High risk, including authentication, money or critical infrastructure | 6–9 |
 
-Before each launch, check the total against the cap. Count every child, including fixes and replacements, across the whole task. Track launches and review rounds in the main plan. Reserve room for required reviewers and a possible second pass. Combine compatible work or do it locally. If required coverage won't fit, explain the gap and ask before exceeding the limit.
+Before each launch, check the total against the cap. Count every child across all commits, including fixes and replacements. Track launches in the main plan. Combine compatible work or do it locally. If required coverage won't fit, explain the gap and ask before exceeding the limit.
 
 Use a profile's `routineOptions` when available for simple, low-risk assignments. Use `options` for everything else, including complex implementation and risk review.
 
@@ -59,6 +68,8 @@ Start with the user's goal. Read the whole change and decide what to investigate
 Try to break the proposed solution with a realistic counterexample of your choosing. Follow it through the system, including unchanged code. Look for what would prove you wrong. Before finishing, revisit any important user-visible claim you haven't checked against the underlying evidence. A clean review is fine.
 
 ## Final review
+
+Implementation checkpoints, including the last commit, never trigger this process. Verification of the current change is part of implementation.
 
 Allow at most two automatic review rounds per task. Reviewers assessing the same snapshot together count as one round. Fixes, new commits, handoffs and publication requests do not reset either budget. Review-only requests stop after one assessment.
 

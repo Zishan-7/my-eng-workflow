@@ -17,4 +17,8 @@ For writes, walk through a retry or partial failure. Describe the state left beh
 
 Recommend one approach. If there’s a materially better alternative to the original plan, explain the evidence and trade-offs. Explain what could break and which outcomes would demonstrate success.
 
-Stop here for planning requests. Before implementation, consult [approval rules](references/agent-behavior.md#who-decides) for substantial features, architecture changes or risky work. Identify any high-risk refactor separately so the user can approve the feature without approving the refactor.
+For a workflow build, propose a numbered sequence of [local commits](references/agent-behavior.md#implementation-checkpoints). Give each a coherent outcome, its tests and a way to try it. Keep dependent edits together. One commit is enough for a small change.
+
+Aim for checkpoints around 1–2 minutes for small steps and 6–7 minutes for larger ones. If a step takes longer, report progress. Keep the change coherent and finish the checks.
+
+Stop after planning. Wait for agreement before editing. Follow the [approval rules](references/agent-behavior.md#who-decides) and separate any high-risk refactor from approval of the feature.

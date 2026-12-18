@@ -2,7 +2,7 @@
 
 For engineering tasks, follow project instructions. Select the matching personal skill even when I don’t name it.
 
-- Full workflow, team requests or substantial multi-step builds → `orchestrate`. Workers own their assigned task.
+- “Use my engineering workflow”, team requests or substantial multi-step builds → `orchestrate`. For workflow builds, agree on a plan, then pause after each local commit. Review only on request.
 - Plan a change → `design`. Build it → `implement`. Simplify existing code → `simplify`.
 - Investigate a failure → `debug`. Check behavior → `verify`. Assess a diff → `review`.
 - Explain code → `teach`. Draft or publish a PR, or push code → `prepare-pr`. Capture lasting preferences → `learn-preferences`.

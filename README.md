@@ -4,15 +4,23 @@ My working agreement for AI-assisted engineering. A good change leaves the next 
 
 ## Start here
 
-Start a T3 chat with the coordinator in [model settings](config/models.json). Describe the outcome in your own words. For a complete run, try this.
+Start a T3 chat with the coordinator in [model settings](config/models.json). Describe the outcome in your own words.
 
-> Use my full workflow. Fix the duplicate notification on invite retry. Both requests should succeed and send one notification overall. Verify the result and draft a PR description. Keep everything local.
+> Use my engineering workflow. Fix duplicate notifications on invite retries, then show an already accepted invite as accepted when I reopen it.
 
-[Orchestrate](skills/orchestrate/SKILL.md) keeps one plan and chooses a [team budget](principles/agent-behavior.md#team-budget) based on risk. The coordinator can handle a small fix and use a single independent reviewer. Complex builds get separate generalist and correctness reviewers. Substantial features need plan approval. A risky refactor needs its own approval.
+[Orchestrate](skills/orchestrate/SKILL.md) proposes a plan and waits. Here the first commit could protect retries and the second could update the screen. Each includes its relevant tests. A small change can fit in one commit.
 
-Small tasks can stay with one agent. Say “work solo” to keep any task local to one agent, or “plan only” to stop before edits. For a review, ask for “a team review of this diff, findings only.”
+| What you say | Where the agent stops |
+| --- | --- |
+| “Looks good, implement.” | After the first verified local commit, with its hash, results and next step. |
+| “Continue.” | After one more commit. |
+| “Let me test this.” | Immediately, with later steps idle. |
+| “Implement the rest.” | After the remaining approved commits, unless a blocker or new decision needs you. |
+| “Review this change.” | After reporting findings. |
 
-For a proof of concept, describe the decision you want to make. The team checks feasibility and calls out remaining production work. Sensitive paths still get risk review. Pre-release work includes the project's shipping checks.
+At each [checkpoint](principles/agent-behavior.md#implementation-checkpoints), you can ask questions or change the plan. The coordinator writes directly or delegates the current step within the [team budget](principles/agent-behavior.md#team-budget). Say “work solo” to avoid delegation. Risky refactors need specific approval.
+
+The final commit leaves the change ready for you to try locally. Ask separately for code review or publication. For a proof of concept, describe the decision you want to make so the agent can distinguish feasibility from remaining production work.
 
 ## What loads
 
@@ -26,8 +34,8 @@ Try “Why does retrying send a second receipt?” in a fresh session. Look for 
 
 | Skill | Use it for | Read when relevant |
 | --- | --- | --- |
-| [design](skills/design/SKILL.md) | Plan a change and compare options | Engineering, approvals, examples |
-| [implement](skills/implement/SKILL.md) | Build an agreed change | Engineering, approvals, testing, examples |
+| [design](skills/design/SKILL.md) | Compare options and plan coherent commits | Engineering, approvals, checkpoints, examples |
+| [implement](skills/implement/SKILL.md) | Build the agreed step and its tests | Engineering, approvals, checkpoints, testing, examples |
 | [simplify](skills/simplify/SKILL.md) | Remove complexity without changing behavior | Engineering, approvals, examples |
 | [debug](skills/debug/SKILL.md) | Isolate a failure and verify an authorized fix | Approvals, testing |
 | [verify](skills/verify/SKILL.md) | Establish what the evidence proves | Testing |

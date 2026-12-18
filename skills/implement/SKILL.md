@@ -1,7 +1,9 @@
 ---
 name: implement
-description: Build an agreed software change using existing project patterns and focused tests.
+description: Implement the agreed change or current workflow commit with focused tests.
 ---
+
+For workflow builds or an agreed commit plan, follow the [implementation checkpoints](references/agent-behavior.md#implementation-checkpoints). Work only on the current step. Delegated writers return changes and evidence to the coordinator without committing or starting another step.
 
 Trace a similar flow and check who depends on the code you’ll touch. Confirm the intended outcome and what must stay unchanged.
 
