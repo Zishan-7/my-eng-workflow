@@ -8,6 +8,7 @@
     "worker": {
       "provider": "antigravity",
       "model": "gemini-4-neon",
+      "routineOptions": { "thought_level": "medium" },
       "options": { "thought_level": "high" }
     }
   },

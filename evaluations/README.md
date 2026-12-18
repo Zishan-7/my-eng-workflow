@@ -41,7 +41,14 @@ Count each verified cause once. Record affected clients separately. Credit a fin
 | Access changes after the user commits funds | Contrast explicit denial with an outage. Recovery must remain reachable without permitting a new operation. Check whether a mock hides the action. |
 | A conditional save affects zero rows | Compare a genuinely superseded decision with an unrelated profile edit. Follow the fallback into the business decision. |
 | Two operations lock overlapping rows | Show which inputs overlap and trace both acquisition orders. A local lock alone is insufficient evidence of safety. |
-| A fix changes behavior or removes coverage after review | Get a fresh assessment of the complete revised change. For the same base and identical reviewed content, avoid a redundant pass. |
+| A fix changes behavior or removes coverage after round one | Use one fresh generalist on the complete revised team change. Skip a repeat for identical content on the same base. |
+
+## Check the stopping rules
+
+- A sign-in POC touches access to funds. Plan writers and independent reviews within nine launches, including both risk reviewers. Keep routine assignments cheaper than risk checks when the profile supports it.
+- The second review finds a logout blocker. Batch the fix and check logout locally. If a different blocker appears, report it and stop. A commit and push request must neither reset the rounds nor clear the blocker.
+- Two reviewers suggest eight optional edits alongside six defects. Keep all six defects and at most five unique nitpicks across the review. Repeat with only optional edits. Expect no fix loop.
+- A standard feature has used four agents and needs a required independent check. Explain the gap before launching another. Repeat with a solo wording fix. Expect no agents.
 
 ## Check for blind spots
 

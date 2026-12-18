@@ -8,9 +8,11 @@ Start a T3 chat with the coordinator in [model settings](config/models.json). De
 
 > Use my full workflow. Fix the duplicate notification on invite retry. Both requests should succeed and send one notification overall. Verify the result and draft a PR description. Keep everything local.
 
-[Orchestrate](skills/orchestrate/SKILL.md) keeps one plan, assigns the approved implementation to a worker and sends the finished change to independent generalist and correctness reviewers. Extra reviews depend on the risk. The coordinator checks the evidence and reports the result. Substantial features need plan approval. A risky refactor needs its own approval.
+[Orchestrate](skills/orchestrate/SKILL.md) keeps one plan and chooses a [team budget](principles/agent-behavior.md#team-budget) based on risk. The coordinator can handle a small fix and use a single independent reviewer. Complex builds get separate generalist and correctness reviewers. Substantial features need plan approval. A risky refactor needs its own approval.
 
 Small tasks can stay with one agent. Say “work solo” to keep any task local to one agent, or “plan only” to stop before edits. For a review, ask for “a team review of this diff, findings only.”
+
+For a proof of concept, describe the decision you want to make. The team checks feasibility and calls out remaining production work. Sensitive paths still get risk review. Pre-release work includes the project's shipping checks.
 
 ## What loads
 
@@ -36,7 +38,7 @@ Ask for [review](skills/review/SKILL.md) to get one assessment of a change. For 
 
 A [generalist](principles/agent-behavior.md#generalist-review) starts with the original goal and tries to break the solution. In a team review, the `final-reviewer` does this independently of specialists. That pass counts toward final review on the same revision. Solo reviewers start with the same open question.
 
-Any agent can challenge the plan or follow a lead outside their specialty. A finding needs evidence even when several reviewers agree. One reviewer with a convincing example is enough. Material observations outside the change stay separate and never expand permission to edit.
+Any agent can challenge the plan or follow a lead outside their specialty. One reviewer with a convincing example is enough. The combined review reports every confirmed defect and at most five optional nitpicks. Material observations outside the change stay separate and never expand permission to edit.
 
 | Skill | Question |
 | --- | --- |
@@ -49,9 +51,9 @@ For a larger change, try “Run a team review against the PR base. Findings only
 
 ### Before publishing
 
-A team review applies to the revision it inspected. After material fixes, run the affected checks and get a [fresh review](principles/agent-behavior.md#final-review) of the entire resulting diff. Give the reviewer the requirements, without the previous verdict. One fresh pass on unchanged content suffices.
+The [review limit](principles/agent-behavior.md#final-review) is two automatic rounds per task. The first covers the integrated change. After material fixes, one fresh generalist reviews the revised team build. After that, address authorized blockers together, verify affected paths and stop. A push request keeps the same counts.
 
-The handoff should identify the reviewed revision, any later changes and remaining uncertainty. These are instructions for agents. They do not install Git hooks or block a push outside this workflow.
+The handoff should identify agents and rounds used, the reviewed revision, later edits and remaining uncertainty. A budget limit never clears a blocker. These are instructions for agents. They do not install Git hooks or enforce provider quotas.
 
 ## Learning and PRs
 
@@ -109,6 +111,8 @@ To disconnect a provider, remove only the links and manifest entries pointing to
 
 ## Changing models
 
-The [model configuration](config/models.json) maps roles to profiles. Change a profile to replace a model across roles, or change one role’s mapping. Use the provider’s own option names. The orchestrator and review skills read this file when assigning work. The active thread keeps its current model. The file cannot change T3’s app default or make an unavailable provider run. After changing a profile, run `scripts/check-skills` for missing assignments and try a fresh session to check access.
+The [model configuration](config/models.json) maps roles to profiles. Change a profile to replace a model across roles, or change one role’s mapping. Use the provider’s own option names. For simple low-risk work, `routineOptions` replaces `options` when present. Check both when switching providers.
+
+The orchestrator and review skills read this file when assigning work. The active thread keeps its current model. The file cannot change T3’s app default or make an unavailable provider run. After changing a profile, run `scripts/check-skills` for missing assignments and try a fresh session to check access.
 
 Keep project rules in the project. Keep customer data, credentials and private conversations out of examples.

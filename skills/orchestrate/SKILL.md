@@ -11,14 +11,14 @@ Trace the affected flow and name the outcome to protect. Use [debug](../debug/SK
 
 ## Coordinate
 
-Only for team work, read [role assignments](models.json). Check the current coordinator against `orchestrator`. Resolve each role to its provider, model and options. Use T3 delegation for cross-provider work. Report mismatches or missing access before relying on a handoff. Never silently substitute models.
+Before delegating, set the [team budget](references/agent-behavior.md#team-budget) and read the [review limits](references/agent-behavior.md#final-review). Check [model assignments](models.json), including the coordinator. Use T3 delegation across providers. Report mismatches or missing access. Never silently substitute models.
 
-- For an approved team build, delegate [implementation](../implement/SKILL.md) and focused tests to the `implementer`. Give the exact workspace, outcome, constraints, approvals, excluded work, relevant skill path and checks. Confirm access. Keep one writer per file.
-- For team builds and reviews, follow [review](../review/SKILL.md). Assign distinct generalist and correctness reviewers, then add specialists as needed. Verify claims and pass on material surprises. Stop at findings for review requests.
-- For builds only, return confirmed in-scope defects to the writer. Stop on unresolved risk or missing approval.
+- Handle small tasks directly. For larger approved builds, group related [implementation](../implement/SKILL.md) and tests with one `implementer` per independent area. Give the workspace, goal, scope, approvals, skill path and checks. Confirm access. Keep one writer per file.
+- Once the writers finish, follow [review](../review/SKILL.md) on one integrated snapshot. Stop at findings for review requests.
+- For builds, group fixes by cause. Handle small in-scope corrections locally after the writer finishes. Avoid a new agent per finding.
 
 ## Finish
 
 [Verify](../verify/SKILL.md) the integrated result. Apply the [final review rules](references/agent-behavior.md#final-review) after fixes and before handoff. A matching model does not make the coordinator an independent reviewer.
 
-Report who reviewed which revision, evidence, gaps and open decisions. [Draft a PR](../prepare-pr/SKILL.md) only on request. For lasting feedback, use [learn-preferences](../learn-preferences/SKILL.md) to propose one improvement.
+Report agents and rounds used, who reviewed which revision, evidence, gaps and open decisions. [Draft a PR](../prepare-pr/SKILL.md) only on request. For lasting feedback, use [learn-preferences](../learn-preferences/SKILL.md) to propose one improvement.
