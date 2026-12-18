@@ -17,7 +17,7 @@ For a risky refactor, explain what the service does today, why the current desig
 
 For an engineering workflow build, including “full workflow”, agree on a commit plan before editing. Apply these checkpoints to an agreed commit sequence too. Respect requests to leave changes uncommitted. A standalone edit request alone does not authorize a commit.
 
-- Plan approval starts the first commit. “Continue” advances one commit. Questions and feedback alone leave the next step paused. “Implement the rest” explicitly waives intermediate pauses. Keep commits separate and respect scope and risk approvals.
+- Plan approval starts the first commit. Record the starting revision for later review. “Continue” advances one commit. Questions and feedback alone leave the next step paused. “Implement the rest” explicitly waives intermediate pauses. Keep commits separate and respect scope and risk approvals.
 - On resuming, check the branch, latest commit and local changes against the plan. Incorporate feedback before continuing. Ask about material uncertainty before making a decision. Never start later steps in the background.
 - Verify the current step. Only the coordinator or solo agent commits locally. Include just this step's changes and tests. Preserve unrelated edits and staging. If a required check fails, isolate and fix it within scope or stop with the blocker. Never bypass hooks or advance past a failed commit.
 - Confirm the commit and report its number, short hash, outcome, checks, gaps and next step. Raise any open questions. End the turn at the checkpoint. After the last commit, explain how to try the result and stop. Review, push and publication require separate requests.
@@ -26,7 +26,7 @@ For an engineering workflow build, including “full workflow”, agree on a com
 
 Infer the goal. For a POC, prove feasibility and list production gaps. For standard work, verify the agreed behavior. Add risk checks for sensitive paths even in a POC. Before release, check the exact outgoing change and satisfy project requirements.
 
-Choose by highest risk, even for a small diff. These are typical ranges for additional agents. Start small. Only the upper limit is binding.
+For implementation, choose by highest risk, even for a small diff. These are typical ranges for additional agents. Start small. Only the upper limit is binding. Requested reviews have a separate limit.
 
 | Task | Agents |
 | --- | --- |
@@ -42,7 +42,7 @@ Use a profile's `routineOptions` when available for simple, low-risk assignments
 
 ## Independent review
 
-Reviewers inspect the requested change. Leave files, PR comments and review status untouched. Keep fixes with the writer or coordinator. Give each reviewer the requirements, constraints, project guidance and exact change before sharing anyone’s conclusions.
+Only an explicit review request starts a review. Inspect the requested change once, report findings and stop. Leave files, PR comments and review status untouched. Never start fixes or another pass automatically. If the user later selects fixes, implement only those and verify them.
 
 Follow promising leads beyond your specialty. Trace callers and look for evidence that rules out each concern. Count only defects introduced or exposed by the change against the PR.
 
@@ -55,7 +55,7 @@ Lead with the most consequential finding. Use the project’s severity scale whe
 - P2 — A bounded functional regression, even when it reliably violates a requirement.
 - P3 — A minor actionable issue with a concrete cost. Skip cosmetic preferences.
 
-Report every confirmed defect. The coordinator or solo reviewer may include at most five optional nitpicks total across reviewers, rounds, follow-ups and inline comments. Merge duplicates and keep only the most useful. Zero is fine. Optional polish never blocks or triggers fixes or another pass.
+Report every confirmed defect. Include at most five optional nitpicks total across reviewers, follow-ups and inline comments. Merge duplicates and keep only the most useful. Zero is fine. Optional polish never blocks or triggers fixes or another pass.
 
 For each finding, cite the file and line, the trigger, expected and actual outcomes, impact and smallest reasonable correction. Keep each finding to one short paragraph when practical. For a clean review, state the scope and any material verification gaps in a sentence or two.
 
@@ -67,18 +67,24 @@ Start with the user's goal. Read the whole change and decide what to investigate
 
 Try to break the proposed solution with a realistic counterexample of your choosing. Follow it through the system, including unchanged code. Look for what would prove you wrong. Before finishing, revisit any important user-visible claim you haven't checked against the underlying evidence. A clean review is fine.
 
-## Final review
+## Review team
 
-Implementation checkpoints, including the last commit, never trigger this process. Verification of the current change is part of implementation.
+Count all reviewers, including the main agent when it reviews independently. If the main agent wrote the change, have it coordinate a fresh reviewer. Honor solo requests and disclose any self-review.
 
-Allow at most two automatic review rounds per task. Reviewers assessing the same snapshot together count as one round. Fixes, new commits, handoffs and publication requests do not reset either budget. Review-only requests stop after one assessment.
+| Change | Total reviewers | Assignments |
+| --- | --- | --- |
+| Small, bounded | 1 | Generalist |
+| Standard feature | 2 | Generalist and correctness |
+| Complex | 2–3 | Add a third only for a distinct risk |
+| High risk, including authentication and money | Up to 3 | Generalist, correctness and independent risk coverage |
 
-1. Review the integrated change once. Consolidate and verify findings. For authorized builds, address P0/P1 immediately or escalate, batch confirmed in-scope P2s by cause and handle P3s only alongside related work. Rerun affected checks.
-2. Skip this round unless fixes materially changed behavior, guards, transactions or coverage. For team builds, send the whole revised diff to one fresh `final-reviewer`. Withhold earlier conclusions until that pass finishes. Recheck affected risks without restarting the team. Solo work stays solo.
+For a full review, size by consequence, even for a one-line change. If funds could be lost, trapped or misdirected, use the generalist and two independent risk reviewers. One also traces correctness. Keep test quality and maintainability with the assigned reviewers. A deep review broadens the investigation within the same limits. Ask before exceeding them. Report missing coverage.
 
-After round two, launch no more agents. Fix remaining authorized blockers in one batch and verify the changed paths locally. Report other issues. Stop even if verification reveals another problem. Explain what remains, the risk and the smallest next step. Further review requires explicit approval.
+## Publication
 
-Before handoff or publication, compare base and head with the reviewed revision. For dirty work, include a digest of tracked changes and relevant untracked files. Reuse an exact match. Identify later edits and their verification separately. Never claim unreviewed changes passed review. Withhold readiness and publication for missing required reviews or checks, unresolved blockers, recurring failures or unreviewed material risks.
+Drafting, committing, pushing and opening a PR never trigger review. Report whether the outgoing change was reviewed, partly reviewed or unreviewed. Compare the actual base and content with the reviewed snapshot. Identify later edits and their verification separately. A targeted recheck covers only those paths.
+
+Respect project requirements. Withhold readiness and publication for missing required reviews or checks, unresolved blockers, recurring failures or unreviewed material risks. Explain the gap and wait for direction. An optional review is not a prerequisite for an otherwise authorized push.
 
 ## Communication
 

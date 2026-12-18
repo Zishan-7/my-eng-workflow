@@ -42,9 +42,18 @@ Try “Why does retrying send a second receipt?” in a fresh session. Look for 
 
 ## Code review
 
-Ask for [review](skills/review/SKILL.md) to get one assessment of a change. For a narrower question, use a specialist directly.
+Start [review](skills/review/SKILL.md) when you're ready. Each request gets one read-only pass and one combined assessment. The agent stops at findings.
 
-A [generalist](principles/agent-behavior.md#generalist-review) starts with the original goal and tries to break the solution. In a team review, the `final-reviewer` does this independently of specialists. That pass counts toward final review on the same revision. Solo reviewers start with the same open question.
+| Request | Scope |
+| --- | --- |
+| “Review this change.” | The complete change across all implementation commits and relevant local edits. |
+| “Fix findings 1 and 3.” | Implement and verify only those fixes. No automatic review. |
+| “Recheck the fixes.” | The original failures, changed paths and affected callers. |
+| “Do a deep review.” | Look further into dependencies and failure cases within the same pass. |
+
+The [review team](principles/agent-behavior.md#review-team) uses one reviewer for a small change, two for a standard feature and at most three for complex or high-risk work. An independent main reviewer counts toward the total. If the author coordinates, a fresh reviewer gives the independent assessment. Say “review solo” to keep the work in the current session.
+
+A [generalist](principles/agent-behavior.md#generalist-review) starts with the original goal and tries to break the solution. A second reviewer traces behavior through real callers. For changes that could lose, trap or misdirect funds, two independent risk reviewers work alongside the generalist. One also covers correctness.
 
 Any agent can challenge the plan or follow a lead outside their specialty. One reviewer with a convincing example is enough. The combined review reports every confirmed defect and at most five optional nitpicks. Material observations outside the change stay separate and never expand permission to edit.
 
@@ -55,13 +64,11 @@ Any agent can challenge the plan or follow a lead outside their specialty. One r
 | [review-maintainability](skills/review-maintainability/SKILL.md) | If this rule changes, could two callers silently disagree? |
 | [review-tests](skills/review-tests/SKILL.md) | Would the tests catch a duplicate write even if both requests succeed? |
 
-For a larger change, try “Run a team review against the PR base. Findings only.” The coordinator assigns a risk reviewer for consequential changes and a second independent risk reviewer when money could be lost, trapped or misdirected. A solo review uses the relevant checks locally.
+Use a specialist directly for a narrow question. In a full review, the same reviewers handle relevant test and maintainability checks.
 
 ### Before publishing
 
-The [review limit](principles/agent-behavior.md#final-review) is two automatic rounds per task. The first covers the integrated change. After material fixes, one fresh generalist reviews the revised team build. After that, address authorized blockers together, verify affected paths and stop. A push request keeps the same counts.
-
-The handoff should identify agents and rounds used, the reviewed revision, later edits and remaining uncertainty. A budget limit never clears a blocker. These are instructions for agents. They do not install Git hooks or enforce provider quotas.
+Drafting a PR or asking to push reports [review status](principles/agent-behavior.md#publication) without starting a review. A missing required review or unresolved blocker stops publication. The agent explains what remains. These instructions do not install Git hooks or enforce provider quotas.
 
 ## Learning and PRs
 

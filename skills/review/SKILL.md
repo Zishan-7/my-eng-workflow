@@ -1,25 +1,26 @@
 ---
 name: review
-description: Review a code change or PR and consolidate evidence from relevant reviewers.
+description: Review a requested diff or PR once, or recheck specific fixes. Return evidence and stop.
 ---
 
-Follow the [read-only review rules](references/agent-behavior.md#independent-review). Establish the requested outcome and what users must still be able to do. For a PR, pin base and head and compare from their merge base. For local work, identify the baseline and include staged, unstaged and relevant untracked files unless scoped otherwise.
+Follow the [read-only rules](references/agent-behavior.md#independent-review). Establish the intended outcome and choose the scope first.
 
-## Start with the whole change
+- **Review.** Pin the PR base and head and compare from their merge base. For local work, use the recorded starting revision or establish the intended baseline. Include every in-scope commit, staged and unstaged changes and relevant untracked files. Record a digest for dirty work.
+- **Recheck.** Use one focused reviewer by default. Replay the named failures against the fix, affected callers and adjacent regressions. Report what was fixed, remains open or could not be verified. Stay on those paths unless asked for a full review.
+- **Deep review.** Also investigate less obvious dependencies, failure sequences and competing explanations in the same pass.
 
-Apply the [round limits](references/agent-behavior.md#final-review). In team reviews, reserve an independent [generalist](references/agent-behavior.md#generalist-review) (`final-reviewer`). Give them the goal and project constraints without suggested findings or a checklist. A solo reviewer starts with the same questions. Respect narrower requests.
+## Focus the investigation
 
-## Choose the checks
+Honor solo and narrower requests. Follow the [review team limits](references/agent-behavior.md#review-team). For delegation, use the configured [models](models.json) and [options](references/agent-behavior.md#team-budget). Report unavailable roles. Give each reviewer the same frozen change, requirements, project rules and relevant skill path. Confirm access. Use fresh contexts and keep conclusions separate until everyone finishes. Reviewers never delegate.
 
-- [Correctness](../review-correctness/SKILL.md) for behavior and affected callers.
-- [Risk](../review-risk/SKILL.md) for money, irreversible actions, eligibility, permissions or concurrent writes.
-- [Maintainability](../review-maintainability/SKILL.md) for shared rules or changing ownership.
-- [Tests](../review-tests/SKILL.md) for coverage gaps and redundant additions when tests change or behavior needs protection.
+- The [generalist](references/agent-behavior.md#generalist-review) (`final-reviewer`) gets no suggested findings or checklist. Challenge the whole change.
+- The [correctness reviewer](../review-correctness/SKILL.md) traces the most consequential changed flows through real callers and side effects. Use `correctness-reviewer` unless a risk reviewer covers this role.
+- Assign [risk](../review-risk/SKILL.md) to `risk-reviewer`. For funds exposure, `second-risk-reviewer` independently checks the risk and covers correctness.
 
-Solo reviewers apply relevant checks themselves. For the first team round, follow the [team budget](references/agent-behavior.md#team-budget) and [models](models.json). Add a distinct `correctness-reviewer` for complex or high-risk changes. Use `risk-reviewer` for risk checks and an independent `second-risk-reviewer` when funds could be lost, trapped or misdirected. Cover other checks locally or combine compatible specialties. Give each reviewer a fresh context, skill path, requirements and the same snapshot. Confirm access and keep conclusions separate.
+Apply [test](../review-tests/SKILL.md) and [maintainability](../review-maintainability/SKILL.md) checks where relevant within those assignments. Solo reviewers cover applicable checks directly.
 
 ## Return one assessment
 
-Check each distinct claim against the code, even if only one reviewer raised it. Merge duplicate causes and related coverage gaps. Apply the [nitpick limit](references/agent-behavior.md#independent-review) once across all reviewers. Separate material observations and open questions from defects. Omit disproved claims unless asked.
+Verify each distinct claim, even if only one reviewer raised it. Show the smallest reachable failure and its consequence. Try to disprove it with a guard, caller or focused reproduction. Merge related findings and apply the nitpick limit once across the whole review.
 
-Report the reviewed revision, checks, material gaps and unavailable reviewers. Recheck the snapshot before reporting. On changes, identify stale conclusions, revisit earlier triggers and challenge the fixes themselves.
+Report scope, revision, checks and material gaps. If the snapshot moved, mark stale conclusions. Stop at findings.

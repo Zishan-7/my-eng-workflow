@@ -1,9 +1,9 @@
 ---
 name: prepare-pr
-description: Draft a concise pull request title and description from the actual change and verification evidence.
+description: Draft or publish a PR, or push an authorized change. Report review status without starting a review.
 ---
 
-Before an authorized push or PR publication, apply the [final review rules](references/agent-behavior.md#final-review) to the outgoing revision. For a push alone, skip drafting. Verify the requested action.
+Follow the [publication rules](references/agent-behavior.md#publication). Report review status to the user. Never launch reviewers here. For a push alone, skip drafting. Verify the requested action.
 
 Check the project’s PR template and conventions. Confirm the target branch and reviewed revision. Inspect the complete diff against the intended base, including changes merged into this branch. For stacked PRs, compare against the parent. Keep uncommitted changes separate unless the user asks to include them.
 

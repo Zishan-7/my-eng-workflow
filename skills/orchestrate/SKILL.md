@@ -3,7 +3,7 @@ name: orchestrate
 description: Coordinate engineering work in T3. Agree on a plan, then implement and verify one local commit at a time.
 ---
 
-Keep one plan in the main thread. Honor solo requests and the requested stopping point. Route explicit review requests to [review](../review/SKILL.md). A workflow build ends with implementation and verification.
+For a review or recheck request, use [review](../review/SKILL.md) and stop at findings. For builds, keep one plan in the main thread. Honor solo requests and the requested stopping point.
 
 ## Decide
 

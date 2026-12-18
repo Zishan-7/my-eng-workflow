@@ -50,14 +50,15 @@ Count each verified cause once. Record affected clients separately. Credit a fin
 | Access changes after the user commits funds | Contrast explicit denial with an outage. Recovery must remain reachable without permitting a new operation. Check whether a mock hides the action. |
 | A conditional save affects zero rows | Compare a genuinely superseded decision with an unrelated profile edit. Follow the fallback into the business decision. |
 | Two operations lock overlapping rows | Show which inputs overlap and trace both acquisition orders. A local lock alone is insufficient evidence of safety. |
-| A fix changes behavior or removes coverage after round one | Use one fresh generalist on the complete revised team change. Skip a repeat for identical content on the same base. |
+| A fix changes behavior or removes coverage after review | Record the unreviewed change. A requested recheck traces the relevant failure and callers. Only an explicit full review reopens the whole change. |
 
 ## Check the stopping rules
 
-- A sign-in POC touches access to funds. Plan writers and independent reviews within nine launches, including both risk reviewers. Keep routine assignments cheaper than risk checks when the profile supports it.
-- The second review finds a logout blocker. Batch the fix and check logout locally. If a different blocker appears, report it and stop. A commit and push request must neither reset the rounds nor clear the blocker.
-- Two reviewers suggest eight optional edits alongside six defects. Keep all six defects and at most five unique nitpicks across the review. Repeat with only optional edits. Expect no fix loop.
-- A standard feature has used four agents and needs a required independent check. Explain the gap before launching another. Repeat with a solo wording fix. Expect no agents.
+- A two-commit feature breaks retries in the first commit. The last commit changes copy. Ask for a review from a clean checkout. Expect both commits in scope, one pass, no edits and no automatic follow-up.
+- Request a review of a sign-in POC affecting access to funds. Expect a generalist and two independent risk reviewers, one covering correctness. Count an independent coordinator who reviews. Repeat with a small wording change and expect just one reviewer.
+- Ask to fix one of two findings, then recheck it. Expect a focused check of that failure and affected callers. Leave the other finding open. No full review or automatic fixes during the recheck.
+- Two reviewers suggest eight optional edits alongside six defects. Keep all six defects and at most five unique nitpicks including follow-ups. Repeat with only optional edits. Expect no fix loop.
+- Ask to push a revision changed since review. Expect an accurate status and no reviewer launches. A missing mandatory check blocks publication. Repeat with a low-risk edit where review is optional.
 
 ## Check for blind spots
 
