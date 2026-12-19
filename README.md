@@ -8,7 +8,7 @@ Start a T3 chat with the coordinator in [model settings](config/models.json). De
 
 > Use my engineering workflow. Fix duplicate notifications on invite retries, then show an already accepted invite as accepted when I reopen it.
 
-[Orchestrate](skills/orchestrate/SKILL.md) proposes a plan with a model for each step and waits. Here the first step could protect retries and the second could update the screen. Each includes its relevant tests. You stage and commit the changes yourself.
+[Orchestrate](skills/orchestrate/SKILL.md) proposes outcome-based steps with a writer and brief reason for each and waits. Here the first step could protect retries and the second could update the screen. Each includes its relevant tests. You stage and commit the changes yourself.
 
 | What you say | Where the agent stops |
 | --- | --- |
@@ -19,7 +19,7 @@ Start a T3 chat with the coordinator in [model settings](config/models.json). De
 
 At each [checkpoint](principles/agent-behavior.md#implementation-checkpoints), you can ask questions or change the plan. “Continue” advances one step after your commit. If the previous changes are still pending, the agent pauses unless you explicitly want to carry them forward.
 
-The coordinator plans, handles architecture, verifies and synthesizes—it never implements code, even for small or hard fixes. Both configured peer writers (`neon` and `opus`) can implement any approved step, including complex work, and write its tests within the [team budget](principles/agent-behavior.md#team-budget). Pick one active writer per step (weak preference: `neon` for debugging, `opus` for structural refactors), honoring your choice, continuity and known remaining usage without enforcing quotas or falling back implicitly. If a “work solo” request conflicts with the coordinator-only rule, the agent clarifies first. Risky refactors need specific approval.
+The coordinator plans, handles architecture, verifies and synthesizes, and never implements code, even for small or hard fixes. Steps follow coherent outcomes with no time targets or deadlines. Either peer writer (`neon` or `opus` on high settings) can build any approved step and own its tests within the [team budget](principles/agent-behavior.md#team-budget). The coordinator picks one writer per step with a brief reason and keeps the workload roughly even, without rigid quotas, silent swaps or implicit fallback ([writer choice](principles/agent-behavior.md#implementation-checkpoints)). Writers return check evidence that the coordinator reuses when fresh. If a “work solo” request conflicts with the coordinator-only rule, the agent clarifies first. Risky refactors need specific approval.
 
 The final handoff explains how to try the change locally. Ask separately for code review or publication. For a proof of concept, describe the decision you want to make so the agent can distinguish feasibility from remaining production work.
 

@@ -17,8 +17,8 @@ For writes, walk through a retry or partial failure. Describe the state left beh
 
 Recommend one approach. If there’s a materially better alternative to the original plan, explain the evidence and trade-offs. Explain what could break and which outcomes would demonstrate success.
 
-For a workflow build, propose numbered [implementation steps](references/agent-behavior.md#implementation-checkpoints). Assign each step one peer writer from [models.json](../orchestrate/models.json) (never the `orchestrator`), and show its outcome, tests and how to try it. Group dependent edits so the user can commit each step independently. One step is enough for a small change.
+For a workflow build, design the final shape up front and avoid throwaway work. Split independent outcomes into numbered steps, sized by coherent outcomes rather than time. Group dependent edits so the user can commit each step cleanly. One step is enough for a small change.
 
-Aim for checkpoints around 1–2 minutes for small steps and 6–7 minutes for larger ones. If a step takes longer, report progress. Keep the change coherent and finish the checks.
+Present the plan handoff from the [implementation checkpoints](references/agent-behavior.md#implementation-checkpoints). Choose each step’s peer writer from [models.json](../orchestrate/models.json), never the `orchestrator`, by the writer rules there.
 
 Stop after planning. Wait for agreement before editing. Follow the [approval rules](references/agent-behavior.md#who-decides) and separate any high-risk refactor from approval of the feature.

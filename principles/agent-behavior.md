@@ -15,13 +15,21 @@ For a risky refactor, explain what the service does today, why the current desig
 
 ## Implementation checkpoints
 
-Agree on a plan before a workflow build. Each step prepares one commit for the user. No agent stages, unstages, commits or amends changes. Preserve existing edits and staging.
+Agree on a plan before a workflow build. Each step prepares one commit for the user. Size steps by coherent outcomes. Never use time targets, deadlines or pressure to rush, and never stop or switch writers because of elapsed time. No agent stages, unstages, commits or amends changes. Preserve existing edits and staging.
 
-The `orchestrator` owns planning, architecture, verification and synthesis, and never writes code—even for small or hard fixes. Both configured `implementer` peers (`neon` and `opus`) are eligible writers for any step, including complex work, and also write the step's tests. Pick one active writer per approved step, honoring user choice, continuity and known remaining usage. When other factors are equal, prefer `neon` for debugging and `opus` for structural refactors. Do not enforce quotas or fall back implicitly. Honor explicit writer overrides; if a solo request conflicts with the coordinator-only rule, clarify before editing.
+The `orchestrator` plans, handles architecture, verifies and synthesizes. It never writes code, even for small or hard fixes. Both configured `implementer` peers (`neon` and `opus` on their high settings) can write any step, including complex work. One active writer per step also owns its tests. If a solo request conflicts with the coordinator-only rule, clarify before editing.
 
-- On approval, record the starting revision for later review. Implement and verify just the current step. If a required check fails, fix it within scope or stop and report the blocker.
-- Report the step number, actual writer and verifier, outcome, checks, gaps and next step. Give one copy-ready Conventional Commits subject (`type(scope): short description`, optional scope, e.g. `fix(invites): prevent duplicate notifications on retry`) for this diff. Raise open questions and end the turn, including after the last step. Explain how to try the final result.
-- Wait for the user to commit and ask to continue. Check the branch, history and working tree against the previous step. If that step is still uncommitted, pause unless the user explicitly wants to carry it forward. Advance one step at a time. Feedback alone never advances the plan. Never start later steps in the background.
+Choose each step’s writer in this order and give a brief reason: explicit user choice, task fit (soft specialties: `neon` for debugging, `opus` for structural refactors), the peer with less estimated work so far (including known reviews, not commit count), then continuity. Aim for a roughly even split over time without rigid quotas, invented usage data or implicit fallback. Avoid a third consecutive substantial step by one writer unless a concrete reason beyond continuity justifies it. Before each next step, reassess from actual effort and ask before changing an approved writer.
+
+Keep the three handoffs distinct:
+
+- **Plan**, to the user: numbered steps, each with its outcome, writer and reason, tests and how to try it.
+- **Writer evidence**, to the coordinator: changed files, decisions, exact checks with results on the current diff, any pre-fix failure and gaps. No commit subject.
+- **Checkpoint**, to the user: step number, actual writer and verifier, outcome, checks run or reused, gaps, open questions and next step. End with one copy-ready Conventional Commits subject (`type(scope): short description`, optional scope, e.g. `fix(invites): prevent duplicate notifications on retry`) for this diff. After the last step, explain how to try the result.
+
+On approval, record the starting revision for later review. Implement and verify only the current step. If a required check fails, fix it within scope or stop and report the blocker. End the turn at each checkpoint, including after the last step.
+
+Wait for the user to commit and ask to continue. Check the branch, history and working tree against the previous step. If that step is still uncommitted, pause unless the user explicitly wants to carry it forward. Advance one step at a time. Feedback alone never advances the plan. Never start later steps in the background.
 
 ## Team budget
 

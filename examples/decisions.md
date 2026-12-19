@@ -38,6 +38,16 @@ Suppose two policies both use seven days. One controls withdrawals and the other
 
 While a price request is in flight, a borrower increases the amount of a saved draft. Complete the request with the old price. Verify that funding rejects the stale operation, leaves the newer draft intact and moves no collateral. An isolated test that checks whether an error object stores its message would miss this failure.
 
+## Fold a test into an existing flow
+
+A retry sends a second invite notice. The existing test already accepts an invite and checks for one notice. Retry in that test, then check that the retry succeeds and the notice count stays at one. Keep the expired-invite case separate because it checks whether the API refuses an invalid invite.
+
+## A writer handoff
+
+> Changed `invites/accept.ts` to skip the notice when the invite is already accepted. Extended `accept.test.ts` with a retry and a count of one, which failed with two before the fix. On this diff, `pnpm test invites` passed (14 tests), and lint and typecheck passed. Not covered: two accepts racing across processes.
+
+The coordinator reuses those results, decides whether the open race needs its own check and adds the writer, verifier and commit subject in its checkpoint.
+
 ## When to ask before editing
 
 > The payment service handles both new and retried requests. Moving the balance update into a shared helper would affect both paths. A retry could apply the payment twice. I can keep the fix local and leave retries unchanged, or refactor both paths and test duplicate delivery and rollback. I recommend the local fix for this task. Do you want to include the broader refactor?

@@ -17,6 +17,8 @@ If setup dominates, look for an existing fixture or a simpler entry point. Subst
 
 Use a safe test environment. Explore freely with temporary checks outside the deliverable. Apply the same coverage criteria before keeping any of them.
 
-For important changes, show that the retained test catches a plausible fault. A pre-fix failure of the same assertion counts. Otherwise, when safe, reproduce the fault in a disposable copy and check that the intended assertion fails. Rerun on the final code. Leave the working files untouched during the experiment.
+Run affected tests, lint, typechecks and required checks. Run broader suites at final integration when warranted, or earlier when risk or project requirements call for it.
 
-Report results and gaps, including failures you could not reproduce. A simulated stale read cannot establish database locking behavior.
+A pre-fix failure of the retained test proves it catches the fault. Add fault injection only for a critical, nonobvious risk that existing evidence leaves open: break a disposable copy without touching working files, then rerun on the final code.
+
+Report exact results and gaps, including failures you could not reproduce. Name what mocks or environment limits leave unproven. A mocked stale read can test the rejection path but cannot establish database locking behavior.
