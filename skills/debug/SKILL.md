@@ -9,6 +9,6 @@ If reproduction fails, separate observations from hypotheses and identify the ne
 
 ## When a fix is authorized
 
-If the fix requires a risky decision or refactoring a money path or large or widely used service, read the [approval rules](references/agent-behavior.md#who-decides) and get approval for that work first.
+If the fix requires a risky decision or refactoring a money path or large or widely used service, read the [approval rules](../orchestrate/references/agent-behavior.md#who-decides) and get approval for that work first.
 
-Use [testing guidance](references/testing.md) to turn the reproduction into a focused regression test where practical. Confirm it fails for the original reason. Fix the cause and rerun both cases. Report any behavior you could only simulate.
+Use [testing guidance](../orchestrate/references/testing.md) to turn the reproduction into a focused regression test where practical. Confirm it fails for the original reason. Fix the cause and rerun both cases. Report any behavior you could only simulate.

@@ -9,7 +9,7 @@ Use the conversation or history the user asked about. Give the user’s own deci
 
 Distinguish an explicit standing preference from a one-off request, a project convention or a business rule. For inferred preferences, look for repeated independent corrections and counterexamples. Narrow the rule when context matters. A bug may call for a regression test instead.
 
-Compare only the relevant existing guidance on [engineering](references/engineering.md), [testing](references/testing.md) or [agent behavior](references/agent-behavior.md). For a workflow preference, check the affected skill too. Skip duplicates. If nothing new is supported, say so.
+Compare only the relevant existing guidance on [engineering](../orchestrate/references/engineering.md), [testing](../orchestrate/references/testing.md) or [agent behavior](../orchestrate/references/agent-behavior.md). For a workflow preference, check the affected skill too. Skip duplicates. If nothing new is supported, say so.
 
 ## Propose before saving
 

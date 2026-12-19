@@ -3,7 +3,7 @@ name: teach
 description: Walk through code, a PR or an engineering concept using a concrete example.
 ---
 
-Start with the answer in plain language. Match the [depth of the explanation](references/agent-behavior.md#communication) to the question. If the user asks about one decision, focus there.
+Start with the answer in plain language. Match the depth to the question. If the user asks about one decision, focus there.
 
 ## Follow one example
 

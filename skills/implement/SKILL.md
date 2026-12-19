@@ -1,12 +1,10 @@
 ---
 name: implement
-description: Make the agreed change and check its outcome in proportion to the risk.
+description: Build the agreed change and check its outcome.
 ---
 
-Work only on the approved change. Use the supplied context and local conventions. Inspect what you need to understand the effect on callers. Prefer the simplest maintainable solution. Consult [engineering principles](references/engineering.md#choosing-the-shape-of-a-change) when ownership or reuse is unclear.
+Use the plan and prior findings. Trace only what you still need. If the code contradicts the plan, flag it. Get approval before changing direction, widening scope or refactoring a money path or large, widely used or high-risk service.
 
-Challenge assumptions when evidence warrants it. Handle safe details within scope. Follow [approval rules](references/agent-behavior.md#who-decides) before changing direction, expanding scope or refactoring a money path or large, widely used or high-risk service.
+Run required checks. Inspect wording directly. For code, exercise the changed behavior. For bugs, show the failure and the fix. For money, access or data integrity, check the specific harm to prevent. Extend existing tests where practical. Add coverage only for a distinct risk or required contract.
 
-You own the checks. For a wording change, read the edited text. For code, exercise the changed behavior. Follow project requirements. Use [testing guidance](references/testing.md) for bugs, sensitive paths or uncertain coverage. Extend existing cases where practical. Keep tests for distinct regressions or required contracts.
-
-Leave staging and committing to the user. Return the outcome, relevant checks and material gaps. A delegated writer stops here without delegating or suggesting a commit. For a direct handoff, give one Conventional Commits subject and stop.
+Stop when the outcome is demonstrated. Leave optional polish and code review for a separate request. Return a short summary of the change, checks and material gaps. Never stage or commit. Only a direct writer suggests a Conventional Commit. A delegated writer reports back without delegating.

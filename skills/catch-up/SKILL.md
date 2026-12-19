@@ -4,7 +4,7 @@ description: Re-orient on a thread, branch or PR without making changes. Explici
 disable-model-invocation: true
 ---
 
-Stay in the coordinator and do not delegate. Keep this pass strictly read-only, even when the work looks stale or obsolete. Follow the [approval rules](references/agent-behavior.md#who-decides) and [communication guidance](references/agent-behavior.md#communication).
+Stay in the coordinator and do not delegate. Keep this pass strictly read-only, even when the work looks stale or obsolete.
 
 ## Inspect current state
 

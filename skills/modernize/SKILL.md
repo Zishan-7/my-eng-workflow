@@ -4,7 +4,7 @@ description: Assess drift on a stale branch or PR and recommend updating, rework
 disable-model-invocation: true
 ---
 
-Assess first and recommend only by default. Invoking this skill never authorizes edits, rebases, merges, pushes, force-pushes, PR updates or closure, and never changes external resources. Follow the [approval rules](references/agent-behavior.md#who-decides).
+Assess first and recommend only by default. Invoking this skill never authorizes edits, rebases, merges, pushes, force-pushes, PR updates or closure, and never changes external resources. Follow the [approval rules](../orchestrate/references/agent-behavior.md#who-decides).
 
 ## Inspect the real drift
 
@@ -28,4 +28,4 @@ State the recommendation, evidence, key risks, needed checks and gaps. Stop and 
 
 Require separate authorization before changing local code or history, and separate explicit authorization before any push, force-push, PR update or closure — local update approval never implies remote or destructive actions.
 
-Never bypass manual staging and committing, [implementation checkpoints](references/agent-behavior.md#implementation-checkpoints) or [publication rules](references/agent-behavior.md#publication). Use [orchestrate](../orchestrate/SKILL.md) for authorized workflow work and [prepare-pr](../prepare-pr/SKILL.md) for publication. Never start an automatic review.
+Never bypass manual staging and committing, [implementation checkpoints](../orchestrate/SKILL.md#implementation-checkpoints) or [publication rules](../orchestrate/references/agent-behavior.md#publication). Use [orchestrate](../orchestrate/SKILL.md) for authorized workflow work and [prepare-pr](../prepare-pr/SKILL.md) for publication. Never start an automatic review.

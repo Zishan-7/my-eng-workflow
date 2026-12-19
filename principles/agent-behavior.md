@@ -13,36 +13,6 @@ Respect the requested phase. A request for analysis, review or an explanation en
 
 For a risky refactor, explain what the service does today, why the current design gets in the way, what would change, what could break, the safer alternative and how you would verify the outcome. State the specific decision needed. If the approved plan already covers that exact refactor and its risks, proceed without asking again.
 
-## Implementation checkpoints
-
-Agree on a plan for workflow builds. One sentence is enough for a trivial step. Honor existing approval. For larger work, group dependent edits into commit-sized outcomes and name each writer, the reason, the relevant check and how to try the result. Record the starting revision on approval. Use no deadlines or time checkpoints.
-
-- **Direct.** The coordinator handles straightforward low-risk edits such as wording, documentation or a local typo. Inspect the result and run any required project checks. Judge risk by behavior. A one-line change to authorization, payments or data integrity still needs a peer writer and a targeted safety check.
-- **Delegated.** For substantive work use one active peer from the configured implementers. Honor the user’s choice, then weigh task fit (Neon for debugging, Opus for structural changes), estimated workload including reviews, then continuity. Both can handle complex work. Balance effort roughly evenly across independent tasks. Reuse context for related steps. Avoid three substantial steps in a row for one writer without a reason beyond continuity. Reassess before each step and ask before changing an approved writer. Clarify conflicting solo requests.
-- **Blockers.** Return only a failed required check, a demonstrably unmet requirement or a concrete serious defect to the same writer. Consolidate blockers into one correction round and recheck only affected behavior and required gates. If unresolved, report the blocker and stop. Keep optional improvements for requested review.
-
-At each step report the outcome, checks and material gaps briefly. Identify a delegated writer and any decision needed. On the last step, explain how to try the result. Give one copy-ready Conventional Commits subject (`type(scope): short description`, scope optional) and stop.
-
-Never stage, unstage, commit or amend. Preserve existing work. Wait for the user to commit and ask to continue. Check the branch, history and working tree before advancing. Pause on pending changes from the previous step unless the user explicitly carries them forward. Feedback alone never advances the plan. Never start later steps in the background.
-
-## Team budget
-
-Infer the goal. For a POC, prove feasibility and list production gaps. For standard work, verify the agreed behavior. Add risk checks for sensitive paths even in a POC. Before release, check the exact outgoing change and satisfy project requirements.
-
-For implementation, choose by highest risk, even for a small diff. These are ceilings for additional agents, never launch targets. Requested reviews have a separate limit.
-
-| Task | Maximum agents |
-| --- | --- |
-| Copy or simple UI change | 1 |
-| Bounded bug fix | 2 |
-| Standard feature | 4 |
-| Complex feature across components | 6 |
-| High risk, including authentication, money or critical infrastructure | 9 |
-
-Before each launch, check the total against the cap. Count every child across all steps, including fixes and replacements. Track launches in the main plan. Combine compatible work in one writer step instead of splitting it. If required coverage won't fit, explain the gap and ask before exceeding the limit.
-
-Use each profile's configured `options` from `models.json`.
-
 ## Independent review
 
 Only an explicit review request starts a review. Inspect the requested change once, report findings and stop. Leave files, PR comments and review status untouched. Never start fixes or another pass automatically. If the user later selects fixes, implement only those and verify them.
@@ -85,7 +55,7 @@ For a full review, size by consequence, even for a one-line change. If funds cou
 
 ## Publication
 
-Drafting, committing, pushing and opening a PR never trigger review. Report whether the outgoing change was reviewed, partly reviewed or unreviewed. Compare the actual base and content with the reviewed snapshot. Identify later edits and their verification separately. A targeted recheck covers only those paths.
+Before release, check the exact outgoing change and satisfy project requirements. Drafting, committing, pushing and opening a PR never trigger review. Report whether the outgoing change was reviewed, partly reviewed or unreviewed. Compare the actual base and content with the reviewed snapshot. Identify later edits and their verification separately. A targeted recheck covers only those paths.
 
 Respect project requirements. Withhold readiness and publication for missing required reviews or checks, unresolved blockers, recurring failures or unreviewed material risks. Explain the gap and wait for direction. An optional review is not a prerequisite for an otherwise authorized push.
 

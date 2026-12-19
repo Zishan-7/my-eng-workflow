@@ -17,11 +17,11 @@ Start a T3 chat with the coordinator in [model settings](config/models.json). De
 | “Let me test this.” | Immediately, with later steps idle. |
 | “Review this change.” | After reporting findings. |
 
-At each [checkpoint](principles/agent-behavior.md#implementation-checkpoints), you can ask questions or change the plan. “Continue” advances one step after your commit. If the previous changes are still pending, the agent pauses unless you explicitly want to carry them forward.
+At each [checkpoint](skills/orchestrate/SKILL.md#implementation-checkpoints), you can ask questions or change the plan. “Continue” advances one step after your commit. If the previous changes are still pending, the agent pauses unless you explicitly want to carry them forward.
 
-For a low-risk typo or documentation change the coordinator edits directly and checks the result. For substantive changes, one [peer writer](principles/agent-behavior.md#implementation-checkpoints) owns the step and its checks. Reuse the same writer’s context for related steps when practical. Balance independent work across Neon and Opus on high. The [agent limits](principles/agent-behavior.md#team-budget) are ceilings.
+For a low-risk typo or documentation change the coordinator edits directly and checks the result. For substantive changes, one [peer writer](skills/orchestrate/SKILL.md#implementation-checkpoints) owns the step and its checks. Keep the same writer and conversation for related steps. Balance independent tasks across Neon and Opus on high. The [agent limits](skills/orchestrate/SKILL.md#team-budget) are ceilings.
 
-Accept current evidence without a second investigation. Use [verify](skills/verify/SKILL.md) for explicit requests, integration when warranted or a specific unresolved question. A failed requirement or concrete serious defect gets one consolidated correction round. Unresolved blockers come back to you. Required project checks and specific approval for risky refactors still apply.
+The writer sends a short summary of the outcome, checks and gaps. The coordinator accepts it without repeating the investigation or reviewing the diff. Use [verify](skills/verify/SKILL.md) for explicit requests, integration when warranted or a specific unresolved question. A failed requirement or concrete serious defect gets one consolidated correction round. Unresolved blockers come back to you. Required project checks and specific approval for risky refactors still apply.
 
 The final handoff explains how to try the change locally. Ask separately for code review or publication. For a proof of concept, describe the decision you want to make so the agent can distinguish feasibility from remaining production work.
 
@@ -38,7 +38,7 @@ Try “Why does retrying send a second receipt?” in a fresh session. Look for 
 | Skill | Use it for | Read when relevant |
 | --- | --- | --- |
 | [design](skills/design/SKILL.md) | Compare options and plan coherent commits | Engineering, approvals, checkpoints, examples |
-| [implement](skills/implement/SKILL.md) | Build and check the agreed change | Engineering, approvals, testing |
+| [implement](skills/implement/SKILL.md) | Build and check the agreed change | Self-contained |
 | [simplify](skills/simplify/SKILL.md) | Remove complexity without changing behavior | Engineering, approvals, examples |
 | [debug](skills/debug/SKILL.md) | Isolate a failure and verify an authorized fix | Approvals, testing |
 | [verify](skills/verify/SKILL.md) | Establish what the evidence proves | Testing |
@@ -101,7 +101,7 @@ When you correct an agent, say whether it applies once, to the project or to fut
 
 ## Shared guidance
 
-Edit the originals here. Each skill’s `references` link points to the same principles folder. Skills that use examples link to the same file.
+Edit the originals here. The [orchestrate folder](skills/orchestrate) exposes one shared link each for principles (`references`), worked examples and model assignments. This keeps sibling links usable through each provider’s skill directory. Open only the linked material you need. Reading a guide does not invoke orchestration.
 
 - [Engineering](principles/engineering.md) covers readability, reuse and module boundaries.
 - [Working with agents](principles/agent-behavior.md) covers approval, independent review and communication.

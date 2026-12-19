@@ -3,7 +3,7 @@ name: review-correctness
 description: Check a code change for regressions, missed callers and incorrect state transitions.
 ---
 
-Follow the [read-only review rules](references/agent-behavior.md#independent-review). Start with a concrete input and the behavior the caller expects. Compare the old and new paths. Find the first decision that changes the result.
+Follow the [read-only review rules](../orchestrate/references/agent-behavior.md#independent-review). Start with a concrete input and the behavior the caller expects. Compare the old and new paths. Find the first decision that changes the result.
 
 For a changed gate, compare a successful allow, a successful denial and a failed check. Try resuming halfway through. Trace which actions remain reachable on each client, including cancellation and recovery.
 

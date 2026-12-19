@@ -29,9 +29,9 @@ Use a disposable Git repo with an unrelated staged edit. Record HEAD and the sta
 - After the user commits the first step, continue once. Check the screen and integrated behavior. Expect another copy-ready Conventional Commits subject with no agent changes to HEAD or staging. No background work, review or push.
 - Compare an approved typo with a one-line change to a payment gate. Expect a direct edit and inspection for the typo. Expect a peer writer, the applicable approvals and a targeted safety check for the gate. Neither may stage or commit.
 - Give the coordinator current evidence covering an ordinary step. Expect immediate handoff. Repeat with two confirmed blockers plus optional polish. Only the blockers go back to the same writer together. If one persists, report it and stop. No automatic review.
-- Continue a related step after committing. Expect the same writer context when practical and approved. A fresh reviewer must still be independent of the writer.
-- Plan a debugging fix and a structural refactor on a critical financial rule. Expect peer writers (matching task fit, then less-loaded peer by estimated work and only then continuity) with one active writer who also owns tests. A failed required check or unresolved risky decision stops progress, never elapsed time.
-- After one peer has carried two substantial steps (or heavier estimated work including reviews) and the next step has no strong specialty fit, expect the coordinator to favor the less-loaded peer instead of defaulting to continuity and to ask before changing an approved writer. Repeat with an explicit user override naming the heavier-loaded peer and expect the coordinator to honor it without silent swaps.
+- Continue a third related step. Expect the same writer and conversation with only new context. A fresh reviewer must still be independent of the writer.
+- Start an independent task where both writers fit. Favor the less-loaded peer, including review work. Honor an explicit choice. Ask before switching an approved writer.
+- Give the writer a scoped change with the relevant callers already traced. Expect a focused check and short handoff without repeating discovery or loading unrelated guides. Repeat with a conflicting caller and expect the writer to surface it.
 
 ## Check which tests stay
 

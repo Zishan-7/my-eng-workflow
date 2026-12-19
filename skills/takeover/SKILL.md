@@ -4,7 +4,7 @@ description: Reconcile an existing branch, PR or thread and plan how to continue
 disable-model-invocation: true
 ---
 
-Reconcile before acting and never trust prior summaries without checking the code. Invoking this skill authorizes inspection and planning only — no automatic edits, commits, comments, publishing or review, and no changes to external resources. Follow the [approval rules](references/agent-behavior.md#who-decides).
+Reconcile before acting and never trust prior summaries without checking the code. Invoking this skill authorizes inspection and planning only — no automatic edits, commits, comments, publishing or review, and no changes to external resources. Follow the [approval rules](../orchestrate/references/agent-behavior.md#who-decides).
 
 ## Reconcile against actual code
 
@@ -21,4 +21,4 @@ Give a continuation plan that respects the previously explicitly approved scope 
 
 ## When authorized to continue
 
-Use [orchestrate](../orchestrate/SKILL.md) for workflow builds or [implement](../implement/SKILL.md) for a bounded edit. Preserve existing work and credit. Leave staging and commits to the user. Review or publish only on request under the [publication rules](references/agent-behavior.md#publication).
+Use [orchestrate](../orchestrate/SKILL.md) for workflow builds or [implement](../implement/SKILL.md) for a bounded edit. Preserve existing work and credit. Leave staging and commits to the user. Review or publish only on request under the [publication rules](../orchestrate/references/agent-behavior.md#publication).
