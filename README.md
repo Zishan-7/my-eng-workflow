@@ -12,14 +12,14 @@ Start a T3 chat with the coordinator in [model settings](config/models.json). De
 
 | What you say | Where the agent stops |
 | --- | --- |
-| “Looks good, implement.” | After the first step, with unstaged changes, the writer and verifier, results and a suggested commit message. |
+| “Looks good, implement.” | After the first step, with unstaged changes, the writer and verifier, results and a copy-ready Conventional Commits subject. |
 | “I committed it. Continue.” | After preparing the next step for you to commit. |
 | “Let me test this.” | Immediately, with later steps idle. |
 | “Review this change.” | After reporting findings. |
 
 At each [checkpoint](principles/agent-behavior.md#implementation-checkpoints), you can ask questions or change the plan. “Continue” advances one step after your commit. If the previous changes are still pending, the agent pauses unless you explicitly want to carry them forward.
 
-The coordinator plans and verifies. It handles tiny edits, ambiguous debugging, architecture changes and critical financial logic directly. The implementation worker handles most well-defined steps within the [team budget](principles/agent-behavior.md#team-budget). You can override a step's writer or say “work solo”. Risky refactors need specific approval.
+The coordinator plans, handles architecture, verifies and synthesizes—it never implements code, even for small or hard fixes. Both configured peer writers (`neon` and `opus`) can implement any approved step, including complex work, and write its tests within the [team budget](principles/agent-behavior.md#team-budget). Pick one active writer per step (weak preference: `neon` for debugging, `opus` for structural refactors), honoring your choice, continuity and known remaining usage without enforcing quotas or falling back implicitly. If a “work solo” request conflicts with the coordinator-only rule, the agent clarifies first. Risky refactors need specific approval.
 
 The final handoff explains how to try the change locally. Ask separately for code review or publication. For a proof of concept, describe the decision you want to make so the agent can distinguish feasibility from remaining production work.
 
@@ -52,9 +52,9 @@ Start [review](skills/review/SKILL.md) when you're ready. Each request gets one 
 | “Recheck the fixes.” | The original failures, changed paths and affected callers. |
 | “Do a deep review.” | Look further into dependencies and failure cases within the same pass. |
 
-The [review team](principles/agent-behavior.md#review-team) uses one reviewer for a small change, two for a standard feature and at most three for complex or high-risk work. An independent main reviewer counts toward the total. If the author coordinates, a fresh reviewer gives the independent assessment. Say “review solo” to keep the work in the current session.
+The [review team](principles/agent-behavior.md#review-team) uses one fresh reviewer for a small change (preferably the peer opposite the writer), two for a standard feature (`opus` generalist and `neon` correctness) and at most three for complex or high-risk work. The coordinator synthesizes findings and never serves as an independent reviewer in the workflow; if a “review solo” request conflicts with that rule, the agent clarifies first.
 
-A [generalist](principles/agent-behavior.md#generalist-review) starts with the original goal and tries to break the solution. A second reviewer traces behavior through real callers. For changes that could lose, trap or misdirect funds, two independent risk reviewers work alongside the generalist. One also covers correctness.
+A [generalist](principles/agent-behavior.md#generalist-review) starts with the original goal and tries to break the solution. A second reviewer traces behavior through real callers. For changes that could lose, trap or misdirect funds, independent `neon` and `opus` risk reviewers work alongside the generalist, with `neon` also covering correctness.
 
 Any agent can challenge the plan or follow a lead outside their specialty. One reviewer with a convincing example is enough. The combined review reports every confirmed defect and at most five optional nitpicks. Material observations outside the change stay separate and never expand permission to edit.
 
@@ -127,8 +127,8 @@ To disconnect a provider, remove only the links and manifest entries pointing to
 
 ## Changing models
 
-The [model configuration](config/models.json) maps roles to profiles. Change a profile to replace a model across roles, or change one role’s mapping. Use the provider’s own option names. For simple low-risk work, `routineOptions` replaces `options` when present. Check both when switching providers.
+The [model configuration](config/models.json) centralizes the `orchestrator`, `neon` and `opus` profiles and maps roles to single profiles or eligible peer lists (`implementer`). Change a profile to replace a model across roles, or change one role’s mapping. Use each provider’s own option names in `options`; all profiles run with their configured `options` without a separate routine tier.
 
-Planning, orchestration and review use these assignments. In a standard review, the primary model takes the generalist role and the worker checks correctness in a fresh context. The active thread keeps its current model. The file cannot change T3’s app default or make an unavailable provider run. After changing a profile, run `scripts/check-skills` for missing assignments and try a fresh session to check access.
+Planning, orchestration, implementation and review use these assignments. The `orchestrator` profile is restricted to coordination, planning, architecture, verification and synthesis; writer and reviewer roles use the configured peer profiles. The active thread keeps its current model. The file cannot change T3’s app default, enforce provider quotas or silently fall back when a provider is unavailable. After changing a profile or role, run `scripts/check-skills` to validate references and writer assignments, then try a fresh session to check access.
 
 Keep project rules in the project. Keep customer data, credentials and private conversations out of examples.

@@ -14,6 +14,6 @@ Prefer these names over plugin matches. Add a domain skill only when relevant. R
 - Stop at findings for analysis or review requests. Get plan approval for substantial features, architecture changes and high-risk decisions.
 - Refactoring a money path or a large, widely used or high-risk service needs explicit approval for that refactor. Explain the risk and safer option in plain language. Respect approvals already given.
 - Test realistic outcomes. Report what you verified, what remains uncertain and why it matters. Keep explanations brief unless asked for a walkthrough.
-- I stage and commit my own work. Leave the index untouched. After each implementation step, suggest a commit message and stop for my input.
+- I stage and commit my own work. Leave the index untouched. After each implementation step, suggest one copy-ready Conventional Commits subject (`type(scope): short description`, optional scope, e.g. `fix(invites): prevent duplicate notifications on retry`) and stop for my input.
 
 When delegating authorized work, pass the scope, approvals and relevant skill path. Check that the worker can read it.

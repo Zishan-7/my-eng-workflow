@@ -1,28 +1,32 @@
 {
   "profiles": {
-    "primary": {
+    "orchestrator": {
       "provider": "codex",
       "model": "gpt-6.3-astra",
       "options": { "reasoningEffort": "high" }
     },
-    "worker": {
+    "neon": {
       "provider": "antigravity",
       "model": "gemini-4-neon",
-      "routineOptions": { "thought_level": "medium" },
       "options": { "thought_level": "high" }
+    },
+    "opus": {
+      "provider": "claudeAgent",
+      "model": "claude-opus-5-5",
+      "options": { "effort": "high" }
     }
   },
   "roles": {
-    "orchestrator": "primary",
-    "architect": "primary",
-    "researcher": "worker",
-    "implementer": "worker",
-    "test-author": "worker",
-    "correctness-reviewer": "worker",
-    "maintainability-reviewer": "worker",
-    "test-reviewer": "worker",
-    "risk-reviewer": "primary",
-    "second-risk-reviewer": "worker",
-    "final-reviewer": "primary"
+    "orchestrator": "orchestrator",
+    "architect": "orchestrator",
+    "researcher": ["neon", "opus"],
+    "implementer": ["neon", "opus"],
+    "test-author": ["neon", "opus"],
+    "correctness-reviewer": "neon",
+    "maintainability-reviewer": "opus",
+    "test-reviewer": "neon",
+    "risk-reviewer": "opus",
+    "second-risk-reviewer": "neon",
+    "final-reviewer": "opus"
   }
 }

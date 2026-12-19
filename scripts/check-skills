@@ -59,17 +59,66 @@ def register(config, names, external):
         manifests[path] = data
 
 
-def check_models():
-    assignment = json.loads((root / "config/models.json").read_text())
-    profiles = assignment["profiles"]
-    roles = assignment["roles"]
-    required = {"orchestrator", "implementer", "correctness-reviewer",
-                "maintainability-reviewer", "test-reviewer", "risk-reviewer",
-                "second-risk-reviewer", "final-reviewer"}
+def check_models(models_path=None):
+    assignment = json.loads((models_path or (root / "config/models.json")).read_text())
+    profiles = assignment.get("profiles")
+    roles = assignment.get("roles")
+    if not isinstance(profiles, dict) or not isinstance(roles, dict):
+        conflicts.append("Invalid models.json structure: expected profiles and roles objects")
+        return
+
+    valid_profiles = set()
+    for name, profile in sorted(profiles.items()):
+        if not isinstance(profile, dict):
+            conflicts.append(f"Invalid profile definition for {name}")
+            continue
+        if "routineOptions" in profile:
+            conflicts.append(f"Unsupported routineOptions in profile {name}")
+        has_provider = isinstance(profile.get("provider"), str) and bool(profile["provider"].strip())
+        has_model = isinstance(profile.get("model"), str) and bool(profile["model"].strip())
+        has_options = isinstance(profile.get("options"), dict)
+        if not (has_provider and has_model and has_options):
+            conflicts.append(f"Invalid profile definition for {name}")
+        else:
+            valid_profiles.add(name)
+
+    writer_roles = {"implementer", "test-author"}
+    reviewer_roles = {
+        "correctness-reviewer",
+        "maintainability-reviewer",
+        "test-reviewer",
+        "risk-reviewer",
+        "second-risk-reviewer",
+        "final-reviewer",
+    }
+    list_roles = writer_roles | {"researcher"}
+    required = {"orchestrator", "implementer"} | reviewer_roles
+    orchestrator_profile = roles.get("orchestrator") if isinstance(roles.get("orchestrator"), str) else None
+
     for role in sorted(required | set(roles)):
-        profile = profiles.get(roles.get(role))
-        if not profile or not profile.get("provider") or not profile.get("model"):
-            conflicts.append(f"Missing model assignment for {role}")
+        assigned = roles.get(role)
+        if isinstance(assigned, str) and assigned.strip():
+            choices = [assigned]
+        elif (role in list_roles and isinstance(assigned, list) and assigned
+              and all(isinstance(item, str) and item.strip() for item in assigned)):
+            choices = assigned
+        else:
+            conflicts.append(f"Invalid model assignment for {role}")
+            continue
+
+        if len(set(choices)) != len(choices):
+            conflicts.append(f"Duplicate profile in model assignment for {role}")
+
+        for profile_name in choices:
+            if profile_name not in valid_profiles:
+                conflicts.append(f"Missing or invalid model assignment for {role}: {profile_name}")
+            elif orchestrator_profile and role in (writer_roles | reviewer_roles) and profile_name == orchestrator_profile:
+                conflicts.append(f"Orchestrator profile cannot be assigned to {role}: {profile_name}")
+
+    if isinstance(roles.get("risk-reviewer"), str) and roles.get("risk-reviewer") == roles.get("second-risk-reviewer"):
+        conflicts.append("risk-reviewer and second-risk-reviewer must use different profiles")
+    if isinstance(roles.get("final-reviewer"), str) and roles.get("final-reviewer") == roles.get("correctness-reviewer"):
+        conflicts.append("final-reviewer and correctness-reviewer must use different profiles")
 
 
 def check():
@@ -140,20 +189,25 @@ def apply():
         os.replace(tmp.name, path)
 
 
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--apply", action="store_true", help="add missing links and registrations")
-args = parser.parse_args()
-check()
-for path, source in links.items():
-    print(f"Link {path} -> {source}")
-for path in manifests:
-    print(f"Register skills in {path}")
-if conflicts:
-    sys.exit("\n".join(conflicts))
-if not links and not manifests:
-    print("Links and registrations are in place.")
-elif args.apply:
-    apply()
-    print("Applied. Start a fresh session to check discovery.")
-else:
-    sys.exit("Run with --apply to make these changes.")
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--apply", action="store_true", help="add missing links and registrations")
+    args = parser.parse_args()
+    check()
+    for path, source in links.items():
+        print(f"Link {path} -> {source}")
+    for path in manifests:
+        print(f"Register skills in {path}")
+    if conflicts:
+        sys.exit("\n".join(conflicts))
+    if not links and not manifests:
+        print("Links and registrations are in place.")
+    elif args.apply:
+        apply()
+        print("Applied. Start a fresh session to check discovery.")
+    else:
+        sys.exit("Run with --apply to make these changes.")
+
+
+if __name__ == "__main__":
+    main()

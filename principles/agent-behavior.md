@@ -17,10 +17,10 @@ For a risky refactor, explain what the service does today, why the current desig
 
 Agree on a plan before a workflow build. Each step prepares one commit for the user. No agent stages, unstages, commits or amends changes. Preserve existing edits and staging.
 
-Prefer the configured `implementer` for well-defined work, including API integrations, UI, agreed business rules, tests and routine fixes. The `orchestrator` owns planning and verification. Keep tiny edits, complex debugging, architectural changes and critical financial logic with the orchestrator. Honor model overrides and solo requests.
+The `orchestrator` owns planning, architecture, verification and synthesis, and never writes code—even for small or hard fixes. Both configured `implementer` peers (`neon` and `opus`) are eligible writers for any step, including complex work, and also write the step's tests. Pick one active writer per approved step, honoring user choice, continuity and known remaining usage. When other factors are equal, prefer `neon` for debugging and `opus` for structural refactors. Do not enforce quotas or fall back implicitly. Honor explicit writer overrides; if a solo request conflicts with the coordinator-only rule, clarify before editing.
 
 - On approval, record the starting revision for later review. Implement and verify just the current step. If a required check fails, fix it within scope or stop and report the blocker.
-- Report the step number, actual writer and verifier, outcome, checks, gaps and next step. Give one copy-ready commit message for this diff. Raise open questions and end the turn, including after the last step. Explain how to try the final result.
+- Report the step number, actual writer and verifier, outcome, checks, gaps and next step. Give one copy-ready Conventional Commits subject (`type(scope): short description`, optional scope, e.g. `fix(invites): prevent duplicate notifications on retry`) for this diff. Raise open questions and end the turn, including after the last step. Explain how to try the final result.
 - Wait for the user to commit and ask to continue. Check the branch, history and working tree against the previous step. If that step is still uncommitted, pause unless the user explicitly wants to carry it forward. Advance one step at a time. Feedback alone never advances the plan. Never start later steps in the background.
 
 ## Team budget
@@ -37,9 +37,9 @@ For implementation, choose by highest risk, even for a small diff. These are typ
 | Complex feature across components | 4–6 |
 | High risk, including authentication, money or critical infrastructure | 6–9 |
 
-Before each launch, check the total against the cap. Count every child across all steps, including fixes and replacements. Track launches in the main plan. Combine compatible work or do it locally. If required coverage won't fit, explain the gap and ask before exceeding the limit.
+Before each launch, check the total against the cap. Count every child across all steps, including fixes and replacements. Track launches in the main plan. Combine compatible work in one writer step instead of splitting it. If required coverage won't fit, explain the gap and ask before exceeding the limit.
 
-Use a profile's `routineOptions` when available for simple, low-risk assignments. Use `options` for everything else, including complex implementation and risk review.
+Use each profile's configured `options` from `models.json`.
 
 ## Independent review
 
@@ -70,16 +70,16 @@ Try to break the proposed solution with a realistic counterexample of your choos
 
 ## Review team
 
-Count all reviewers, including the main agent when it reviews independently. If the main agent wrote the change, have it coordinate a fresh reviewer. Honor solo requests and disclose any self-review.
+The `orchestrator` coordinates and synthesizes requested reviews and never serves as an independent reviewer in the workflow. Count every independent reviewer toward the limit. If a solo request conflicts with the coordinator-only rule, clarify first; outside the coordinator workflow, honor solo requests and disclose any self-review.
 
 | Change | Total reviewers | Assignments |
 | --- | --- | --- |
-| Small, bounded | 1 | Generalist |
-| Standard feature | 2 | Generalist and correctness |
-| Complex | 2–3 | Add a third only for a distinct risk |
+| Small, bounded | 1 | One fresh generalist (preferably the peer opposite the writer) |
+| Standard feature | 2 | Generalist (`final-reviewer`) and correctness (`correctness-reviewer`) |
+| Complex | 2–3 | Generalist, correctness and a third only for a distinct risk |
 | High risk, including authentication and money | Up to 3 | Generalist, correctness and independent risk coverage |
 
-For a full review, size by consequence, even for a one-line change. If funds could be lost, trapped or misdirected, use the generalist and two independent risk reviewers. One also traces correctness. Keep test quality and maintainability with the assigned reviewers. A deep review broadens the investigation within the same limits. Ask before exceeding them. Report missing coverage.
+For a full review, size by consequence, even for a one-line change. If funds could be lost, trapped or misdirected, use the generalist plus independent `risk-reviewer` and `second-risk-reviewer`, with the second also covering correctness. The review skill maps these roles to profiles in `models.json`. Keep test quality and maintainability with the assigned reviewers. A deep review broadens the investigation within the same limits. Ask before exceeding them. Report missing coverage.
 
 ## Publication
 

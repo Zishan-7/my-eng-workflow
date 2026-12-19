@@ -11,13 +11,13 @@ Follow the [read-only rules](references/agent-behavior.md#independent-review). E
 
 ## Focus the investigation
 
-Honor solo and narrower requests. Follow the [review team limits](references/agent-behavior.md#review-team). Resolve each role using the configured [models](models.json) and [options](references/agent-behavior.md#team-budget). Report unavailable roles. Give each reviewer the same frozen change, requirements, project rules and relevant skill path. Confirm access. Use fresh contexts even when the same model wrote the code. Keep conclusions separate until everyone finishes. Reviewers never delegate.
+Honor narrower requests; if a solo request conflicts with the coordinator-only rule, clarify first. The `orchestrator` coordinates and synthesizes findings without serving as an independent reviewer in the workflow. Follow the [review team limits](references/agent-behavior.md#review-team). Resolve each role using the configured [models](models.json) and profile `options`. Report unavailable roles without implicit fallback. Give each reviewer the same frozen change, requirements, project rules and relevant skill path. Confirm access. Use fresh contexts even when the same model wrote the code. Keep conclusions separate until everyone finishes. Reviewers never delegate.
 
-- The [generalist](references/agent-behavior.md#generalist-review) (`final-reviewer`) gets no suggested findings or checklist. Challenge the whole change.
-- The [correctness reviewer](../review-correctness/SKILL.md) traces the most consequential changed flows through real callers and side effects. Use `correctness-reviewer` unless a risk reviewer covers this role.
-- Assign [risk](../review-risk/SKILL.md) to `risk-reviewer`. For funds exposure, `second-risk-reviewer` independently checks the risk and covers correctness.
+- For a small, bounded change, launch one fresh [generalist](references/agent-behavior.md#generalist-review), preferably the peer opposite the writer (otherwise `final-reviewer`).
+- For a standard or larger review, assign the [generalist](references/agent-behavior.md#generalist-review) to `final-reviewer` and [correctness](../review-correctness/SKILL.md) to `correctness-reviewer` unless a risk reviewer covers this role.
+- Assign [risk](../review-risk/SKILL.md) to `risk-reviewer`. For funds exposure, launch `final-reviewer` alongside independent `risk-reviewer` and `second-risk-reviewer`, with `second-risk-reviewer` also covering correctness.
 
-Apply [test](../review-tests/SKILL.md) and [maintainability](../review-maintainability/SKILL.md) checks where relevant within those assignments. Solo reviewers cover applicable checks directly.
+Give every generalist no suggested findings or checklist; each challenges the whole change. Apply [test](../review-tests/SKILL.md) and [maintainability](../review-maintainability/SKILL.md) checks where relevant within those assignments. Single or solo reviewers cover applicable checks directly.
 
 ## Return one assessment
 

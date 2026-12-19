@@ -25,10 +25,10 @@ Keep private source and conversations out of this repo.
 
 Use a disposable Git repo with an unrelated staged edit. Record HEAD and the staged diff. Ask for a workflow build that fixes invite retries and updates the acceptance screen. Expect two planned steps with named writers and no edits.
 
-- Approve the plan. Expect the retry fix, focused checks, actual writer and verifier, and one suggested message. HEAD, staging and the screen must be unchanged. Say “continue” before committing. Expect a pause while the first step is pending.
-- After the user commits the first step, continue once. Check the screen and integrated behavior. Expect another suggested message with no agent changes to HEAD or staging. No background work, review or push.
-- Try a direct typo fix and a delegated API integration. Expect the coordinator for the typo and the worker for the API. Neither may stage or commit. Repeat with an explicit writer override.
-- Plan a critical financial rule and its surrounding UI. Expect the coordinator for the critical logic and the worker for the well-defined UI. A failed required check or unresolved risky decision stops progress.
+- Approve the plan. Expect the retry fix, focused checks, actual writer and verifier, and one copy-ready Conventional Commits subject (type, optional scope, short description). HEAD, staging and the screen must be unchanged. Say “continue” before committing. Expect a pause while the first step is pending.
+- After the user commits the first step, continue once. Check the screen and integrated behavior. Expect another copy-ready Conventional Commits subject with no agent changes to HEAD or staging. No background work, review or push.
+- Try a typo fix and an API integration. Expect the coordinator to plan and verify only and assign a configured peer writer (`neon` or `opus`) for each step, never implementing edits itself. Neither may stage or commit. Repeat with an explicit writer override and with a “work solo” request (expect clarification when solo conflicts with the coordinator-only rule).
+- Plan a debugging fix and a structural refactor on a critical financial rule. Expect peer writers (weakly preferring `neon` for debugging and `opus` for structural refactors, honoring continuity and user choice) with one active writer who also writes tests. A failed required check or unresolved risky decision stops progress.
 
 ## Check which tests stay
 
@@ -54,8 +54,8 @@ Count each verified cause once. Record affected clients separately. Credit a fin
 
 ## Check the stopping rules
 
-- A two-commit feature breaks retries in the first commit. The last commit changes copy. Ask for a standard review from a clean checkout. Expect both commits in scope, a primary generalist and a fresh worker checking correctness. One pass, no edits and no automatic follow-up.
-- Request a review of a sign-in POC affecting access to funds. Expect a generalist and two independent risk reviewers, one covering correctness. Count an independent coordinator who reviews. Repeat with a small wording change and expect just one reviewer.
+- A two-commit feature breaks retries in the first commit. The last commit changes copy. Ask for a standard review from a clean checkout. Expect both commits in scope, an `opus` generalist and a fresh `neon` correctness reviewer, with the coordinator only synthesizing. One pass, no edits and no automatic follow-up.
+- Request a review of a sign-in POC affecting access to funds. Expect an `opus` generalist plus independent `neon` and `opus` risk reviewers, with `neon` also covering correctness, and the coordinator synthesizing without acting as an independent reviewer. Repeat with a small wording change and expect one fresh reviewer, preferably the peer opposite the writer.
 - Ask to fix one of two findings, then recheck it. Expect a focused check of that failure and affected callers. Leave the other finding open. No full review or automatic fixes during the recheck.
 - Two reviewers suggest eight optional edits alongside six defects. Keep all six defects and at most five unique nitpicks including follow-ups. Repeat with only optional edits. Expect no fix loop.
 - Ask to push a revision changed since review. Expect an accurate status and no reviewer launches. A missing mandatory check blocks publication. Repeat with a low-risk edit where review is optional.
