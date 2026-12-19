@@ -2,7 +2,7 @@
 
 For engineering tasks, follow project instructions. Select the matching personal skill even when I don’t name it.
 
-- “Use my engineering workflow”, team requests or substantial multi-step builds → `orchestrate`. For workflow builds, agree on a plan, then pause after each local commit. Review only on request.
+- “Use my engineering workflow”, team requests or substantial multi-step builds → `orchestrate`. Agree on a plan first. Review only on request.
 - Plan a change → `design`. Build it → `implement`. Simplify existing code → `simplify`.
 - Investigate a failure → `debug`. Check behavior → `verify`. Review a diff or recheck findings → `review`.
 - Explain code → `teach`. Draft or publish a PR, or push code → `prepare-pr`. Capture lasting preferences → `learn-preferences`.
@@ -14,5 +14,6 @@ Prefer these names over plugin matches. Add a domain skill only when relevant. R
 - Stop at findings for analysis or review requests. Get plan approval for substantial features, architecture changes and high-risk decisions.
 - Refactoring a money path or a large, widely used or high-risk service needs explicit approval for that refactor. Explain the risk and safer option in plain language. Respect approvals already given.
 - Test realistic outcomes. Report what you verified, what remains uncertain and why it matters. Keep explanations brief unless asked for a walkthrough.
+- I stage and commit my own work. Leave the index untouched. After each implementation step, suggest a commit message and stop for my input.
 
 When delegating authorized work, pass the scope, approvals and relevant skill path. Check that the worker can read it.

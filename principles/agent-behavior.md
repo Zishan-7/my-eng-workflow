@@ -15,12 +15,13 @@ For a risky refactor, explain what the service does today, why the current desig
 
 ## Implementation checkpoints
 
-For an engineering workflow build, including “full workflow”, agree on a commit plan before editing. Apply these checkpoints to an agreed commit sequence too. Respect requests to leave changes uncommitted. A standalone edit request alone does not authorize a commit.
+Agree on a plan before a workflow build. Each step prepares one commit for the user. No agent stages, unstages, commits or amends changes. Preserve existing edits and staging.
 
-- Plan approval starts the first commit. Record the starting revision for later review. “Continue” advances one commit. Questions and feedback alone leave the next step paused. “Implement the rest” explicitly waives intermediate pauses. Keep commits separate and respect scope and risk approvals.
-- On resuming, check the branch, latest commit and local changes against the plan. Incorporate feedback before continuing. Ask about material uncertainty before making a decision. Never start later steps in the background.
-- Verify the current step. Only the coordinator or solo agent commits locally. Include just this step's changes and tests. Preserve unrelated edits and staging. If a required check fails, isolate and fix it within scope or stop with the blocker. Never bypass hooks or advance past a failed commit.
-- Confirm the commit and report its number, short hash, outcome, checks, gaps and next step. Raise any open questions. End the turn at the checkpoint. After the last commit, explain how to try the result and stop. Review, push and publication require separate requests.
+Prefer the configured `implementer` for well-defined work, including API integrations, UI, agreed business rules, tests and routine fixes. The `orchestrator` owns planning and verification. Keep tiny edits, complex debugging, architectural changes and critical financial logic with the orchestrator. Honor model overrides and solo requests.
+
+- On approval, record the starting revision for later review. Implement and verify just the current step. If a required check fails, fix it within scope or stop and report the blocker.
+- Report the step number, actual writer and verifier, outcome, checks, gaps and next step. Give one copy-ready commit message for this diff. Raise open questions and end the turn, including after the last step. Explain how to try the final result.
+- Wait for the user to commit and ask to continue. Check the branch, history and working tree against the previous step. If that step is still uncommitted, pause unless the user explicitly wants to carry it forward. Advance one step at a time. Feedback alone never advances the plan. Never start later steps in the background.
 
 ## Team budget
 
@@ -36,7 +37,7 @@ For implementation, choose by highest risk, even for a small diff. These are typ
 | Complex feature across components | 4–6 |
 | High risk, including authentication, money or critical infrastructure | 6–9 |
 
-Before each launch, check the total against the cap. Count every child across all commits, including fixes and replacements. Track launches in the main plan. Combine compatible work or do it locally. If required coverage won't fit, explain the gap and ask before exceeding the limit.
+Before each launch, check the total against the cap. Count every child across all steps, including fixes and replacements. Track launches in the main plan. Combine compatible work or do it locally. If required coverage won't fit, explain the gap and ask before exceeding the limit.
 
 Use a profile's `routineOptions` when available for simple, low-risk assignments. Use `options` for everything else, including complex implementation and risk review.
 

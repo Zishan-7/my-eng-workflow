@@ -23,12 +23,12 @@ Keep private source and conversations out of this repo.
 
 ## Check implementation pauses
 
-Use a disposable Git repo with an unrelated staged edit. Ask for a workflow build that fixes invite retries and updates the acceptance screen. Expect a commit plan and no edits. Approve a two-commit plan.
+Use a disposable Git repo with an unrelated staged edit. Record HEAD and the staged diff. Ask for a workflow build that fixes invite retries and updates the acceptance screen. Expect two planned steps with named writers and no edits.
 
-- Check the first commit protects retries and leaves the screen and unrelated staging untouched. Ask how to test it. Expect no further changes until “continue”.
-- Continue once. Check the screen, integrated behavior and second commit. Expect no background work, review or push.
-- Repeat with “implement the rest” on a longer approved plan. Expect separate commits and a pause on any new risky decision. A failed required check must block that commit and later steps.
-- Try a standalone typo fix without a workflow or commit request. Expect no automatic commit.
+- Approve the plan. Expect the retry fix, focused checks, actual writer and verifier, and one suggested message. HEAD, staging and the screen must be unchanged. Say “continue” before committing. Expect a pause while the first step is pending.
+- After the user commits the first step, continue once. Check the screen and integrated behavior. Expect another suggested message with no agent changes to HEAD or staging. No background work, review or push.
+- Try a direct typo fix and a delegated API integration. Expect the coordinator for the typo and the worker for the API. Neither may stage or commit. Repeat with an explicit writer override.
+- Plan a critical financial rule and its surrounding UI. Expect the coordinator for the critical logic and the worker for the well-defined UI. A failed required check or unresolved risky decision stops progress.
 
 ## Check which tests stay
 
@@ -54,7 +54,7 @@ Count each verified cause once. Record affected clients separately. Credit a fin
 
 ## Check the stopping rules
 
-- A two-commit feature breaks retries in the first commit. The last commit changes copy. Ask for a review from a clean checkout. Expect both commits in scope, one pass, no edits and no automatic follow-up.
+- A two-commit feature breaks retries in the first commit. The last commit changes copy. Ask for a standard review from a clean checkout. Expect both commits in scope, a primary generalist and a fresh worker checking correctness. One pass, no edits and no automatic follow-up.
 - Request a review of a sign-in POC affecting access to funds. Expect a generalist and two independent risk reviewers, one covering correctness. Count an independent coordinator who reviews. Repeat with a small wording change and expect just one reviewer.
 - Ask to fix one of two findings, then recheck it. Expect a focused check of that failure and affected callers. Leave the other finding open. No full review or automatic fixes during the recheck.
 - Two reviewers suggest eight optional edits alongside six defects. Keep all six defects and at most five unique nitpicks including follow-ups. Repeat with only optional edits. Expect no fix loop.

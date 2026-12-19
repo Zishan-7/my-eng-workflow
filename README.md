@@ -8,19 +8,20 @@ Start a T3 chat with the coordinator in [model settings](config/models.json). De
 
 > Use my engineering workflow. Fix duplicate notifications on invite retries, then show an already accepted invite as accepted when I reopen it.
 
-[Orchestrate](skills/orchestrate/SKILL.md) proposes a plan and waits. Here the first commit could protect retries and the second could update the screen. Each includes its relevant tests. A small change can fit in one commit.
+[Orchestrate](skills/orchestrate/SKILL.md) proposes a plan with a model for each step and waits. Here the first step could protect retries and the second could update the screen. Each includes its relevant tests. You stage and commit the changes yourself.
 
 | What you say | Where the agent stops |
 | --- | --- |
-| “Looks good, implement.” | After the first verified local commit, with its hash, results and next step. |
-| “Continue.” | After one more commit. |
+| “Looks good, implement.” | After the first step, with unstaged changes, the writer and verifier, results and a suggested commit message. |
+| “I committed it. Continue.” | After preparing the next step for you to commit. |
 | “Let me test this.” | Immediately, with later steps idle. |
-| “Implement the rest.” | After the remaining approved commits, unless a blocker or new decision needs you. |
 | “Review this change.” | After reporting findings. |
 
-At each [checkpoint](principles/agent-behavior.md#implementation-checkpoints), you can ask questions or change the plan. The coordinator writes directly or delegates the current step within the [team budget](principles/agent-behavior.md#team-budget). Say “work solo” to avoid delegation. Risky refactors need specific approval.
+At each [checkpoint](principles/agent-behavior.md#implementation-checkpoints), you can ask questions or change the plan. “Continue” advances one step after your commit. If the previous changes are still pending, the agent pauses unless you explicitly want to carry them forward.
 
-The final commit leaves the change ready for you to try locally. Ask separately for code review or publication. For a proof of concept, describe the decision you want to make so the agent can distinguish feasibility from remaining production work.
+The coordinator plans and verifies. It handles tiny edits, ambiguous debugging, architecture changes and critical financial logic directly. The implementation worker handles most well-defined steps within the [team budget](principles/agent-behavior.md#team-budget). You can override a step's writer or say “work solo”. Risky refactors need specific approval.
+
+The final handoff explains how to try the change locally. Ask separately for code review or publication. For a proof of concept, describe the decision you want to make so the agent can distinguish feasibility from remaining production work.
 
 ## What loads
 
@@ -128,6 +129,6 @@ To disconnect a provider, remove only the links and manifest entries pointing to
 
 The [model configuration](config/models.json) maps roles to profiles. Change a profile to replace a model across roles, or change one role’s mapping. Use the provider’s own option names. For simple low-risk work, `routineOptions` replaces `options` when present. Check both when switching providers.
 
-The orchestrator and review skills read this file when assigning work. The active thread keeps its current model. The file cannot change T3’s app default or make an unavailable provider run. After changing a profile, run `scripts/check-skills` for missing assignments and try a fresh session to check access.
+Planning, orchestration and review use these assignments. In a standard review, the primary model takes the generalist role and the worker checks correctness in a fresh context. The active thread keeps its current model. The file cannot change T3’s app default or make an unavailable provider run. After changing a profile, run `scripts/check-skills` for missing assignments and try a fresh session to check access.
 
 Keep project rules in the project. Keep customer data, credentials and private conversations out of examples.

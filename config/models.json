@@ -18,7 +18,7 @@
     "researcher": "worker",
     "implementer": "worker",
     "test-author": "worker",
-    "correctness-reviewer": "primary",
+    "correctness-reviewer": "worker",
     "maintainability-reviewer": "worker",
     "test-reviewer": "worker",
     "risk-reviewer": "primary",

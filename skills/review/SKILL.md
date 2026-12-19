@@ -11,7 +11,7 @@ Follow the [read-only rules](references/agent-behavior.md#independent-review). E
 
 ## Focus the investigation
 
-Honor solo and narrower requests. Follow the [review team limits](references/agent-behavior.md#review-team). For delegation, use the configured [models](models.json) and [options](references/agent-behavior.md#team-budget). Report unavailable roles. Give each reviewer the same frozen change, requirements, project rules and relevant skill path. Confirm access. Use fresh contexts and keep conclusions separate until everyone finishes. Reviewers never delegate.
+Honor solo and narrower requests. Follow the [review team limits](references/agent-behavior.md#review-team). Resolve each role using the configured [models](models.json) and [options](references/agent-behavior.md#team-budget). Report unavailable roles. Give each reviewer the same frozen change, requirements, project rules and relevant skill path. Confirm access. Use fresh contexts even when the same model wrote the code. Keep conclusions separate until everyone finishes. Reviewers never delegate.
 
 - The [generalist](references/agent-behavior.md#generalist-review) (`final-reviewer`) gets no suggested findings or checklist. Challenge the whole change.
 - The [correctness reviewer](../review-correctness/SKILL.md) traces the most consequential changed flows through real callers and side effects. Use `correctness-reviewer` unless a risk reviewer covers this role.

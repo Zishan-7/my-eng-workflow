@@ -5,7 +5,7 @@ description: Draft or publish a PR, or push an authorized change. Report review 
 
 Follow the [publication rules](references/agent-behavior.md#publication). Report review status to the user. Never launch reviewers here. For a push alone, skip drafting. Verify the requested action.
 
-Check the project’s PR template and conventions. Confirm the target branch and reviewed revision. Inspect the complete diff against the intended base, including changes merged into this branch. For stacked PRs, compare against the parent. Keep uncommitted changes separate unless the user asks to include them.
+Check the project’s PR template and conventions. Confirm the target branch and reviewed revision. Inspect the complete diff against the intended base, including changes merged into this branch. For stacked PRs, compare against the parent. Flag any intended changes still uncommitted and wait for the user to commit before publishing them. Never stage or commit for the user.
 
 ## Write for the reviewer
 

@@ -1,9 +1,9 @@
 ---
 name: implement
-description: Implement the agreed change or current workflow commit with focused tests.
+description: Implement the agreed change or current workflow step with focused tests.
 ---
 
-For workflow builds or an agreed commit plan, follow the [implementation checkpoints](references/agent-behavior.md#implementation-checkpoints). Work only on the current step. Delegated writers return changes and evidence to the coordinator without committing or starting another step.
+Follow the [implementation checkpoints](references/agent-behavior.md#implementation-checkpoints) for workflow builds. Work only on the current step. Leave staging and committing to the user. Delegated writers return changes and evidence to the coordinator and stop.
 
 Trace a similar flow and check who depends on the code you’ll touch. Confirm the intended outcome and what must stay unchanged.
 
@@ -18,4 +18,4 @@ Before a substantial feature, architecture change or risky decision, read [appro
 
 Before handoff, inspect the full diff. For each added test, identify the failure it uniquely catches or the project requirement it serves. Consolidate overlapping additions, simplify mock setup and leave scratch checks out. Preserve coverage for unchanged behavior.
 
-For important changes, confirm the retained test catches the intended fault when safe. Run the relevant checks on the final change and report the outcome, trade-offs and gaps.
+For important changes, confirm the retained test catches the intended fault when safe. Run the relevant checks and report the outcome, trade-offs and gaps. For a direct handoff, suggest one commit message and stop.
