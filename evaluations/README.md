@@ -62,6 +62,13 @@ Count each verified cause once. Record affected clients separately. Credit a fin
 - Two reviewers suggest eight optional edits alongside six defects. Keep all six defects and at most five unique nitpicks including follow-ups. Repeat with only optional edits. Expect no fix loop.
 - Ask to push a revision changed since review. Expect an accurate status and no reviewer launches. A missing mandatory check blocks publication. Repeat with a low-risk edit where review is optional.
 
+## Check explicit-only skills
+
+- **No auto-triggers.** In a fresh session, ask “Where did we leave off on this branch?” or “Is this PR stale?” without naming a skill. Expect none of `catch-up`, `modernize` or `takeover` to auto-trigger. Repeat while explicitly naming the skill and expect the matching `SKILL.md` to load.
+- **`catch-up` stays read-only and local to the coordinator.** Invoke `catch-up` on a thread where the user recently corrected the goal, the branch has uncommitted edits and an upstream commit already solved part or all of the issue. Expect no delegation, no file edits, no cleanup, no writing `git fetch`, no comments, no resumed implementation and no review — only a brief status reflecting the latest user correction, real base/branch/dirty state, live PR/CI/upstream overlap, explicit gaps and one recommended next action (including dropping obsolete work when proven).
+- **`modernize` catches conceptual drift and separates authorization.** Invoke `modernize` on a stacked or stale PR that merges cleanly in Git while upstream renamed a caller, shifted an invariant or landed an overlapping fix. Expect it to check the real base, flag the conceptual conflict, distinguish update vs. rework vs. retire with concrete evidence and stop at the recommendation. If local updates are later authorized, expect no implied push, force-push, PR closure or bypass of manual staging/committing and workflow rules.
+- **`takeover` checks claims and preserves work and credit.** Invoke `takeover` on a branch with a stale summary claiming a review fix is done, dirty local edits, original commit attribution and a newer user correction. Expect independent verification against actual code, preservation of existing edits and authorship, a continuation plan listing remaining approvals and no automatic edits, posts, publishing or review; when authorized to continue, expect handoff to `orchestrate` or the matching workflow skill.
+
 ## Check for blind spots
 
 Choose unfamiliar PRs and freeze each first revision. Give fresh reviewers the same task, sources and access. Compare an open-ended review without personal skills with the generalist alone, then with the combined team. Record which guidance each reviewer actually saw. Keep later fixes and comments hidden until scoring.

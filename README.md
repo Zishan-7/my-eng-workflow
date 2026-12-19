@@ -81,6 +81,18 @@ Drafting a PR or asking to push reports [review status](principles/agent-behavio
 
 Use `teach` for a walkthrough tied to the code. `learn-preferences` proposes edits for approval. It does not monitor sessions in the background. `prepare-pr` returns text unless you ask it to publish or update a PR.
 
+## Explicit-only skills
+
+These skills stay out of automatic routing (`disable-model-invocation: true` in `SKILL.md` for Claude and Antigravity, plus `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex). Invoke them by name when you want them.
+
+| Skill | Sample request | Boundaries |
+| --- | --- | --- |
+| [catch-up](skills/catch-up/SKILL.md) | Use `catch-up` to summarize this thread, branch and PR state and tell me the next step. | Coordinator only, no delegation, strictly read-only even on obsolete work; no edits, cleanup, writing fetch, posts, resume or review. |
+| [modernize](skills/modernize/SKILL.md) | Use `modernize` on this PR against its real base and tell me whether to update, rework or retire it. | Checks stacked bases and conceptual drift; recommends only by default. Local updates, pushes, force-pushes and PR closure each need separate authorization and follow normal workflow and manual-commit rules. |
+| [takeover](skills/takeover/SKILL.md) | Use `takeover` to verify what this branch actually implements, reconcile my latest notes and plan how to finish it. | Independently verifies claims against code and preserves existing work and credit; stops at a continuation plan with remaining approvals and never writes, posts, publishes or reviews automatically. |
+
+Invoking any of these skills never changes external resources on its own.
+
 ## Improve the workflow
 
 When you correct an agent, say whether it applies once, to the project or to future work. Ask “What should we keep from my feedback?” to get a proposal. Approve the wording you want saved. The agent edits the original guidance and [replays the relevant cases](evaluations/README.md). No background monitoring is required.
@@ -107,7 +119,7 @@ scripts/check-skills          # Inspect links, rules and registrations without w
 scripts/check-skills --apply  # Add missing links and registrations
 ```
 
-The check uses Python 3 and looks for Codex, existing Claude and Antigravity homes, and T3 Antigravity profiles. It stops on conflicts. Review any existing files before replacing them. It checks local setup only. Start a fresh session to test selection. Providers may hide skills marked `disable-model-invocation` from automatic selection.
+The check uses Python 3 and looks for Codex, existing Claude and Antigravity homes, and T3 Antigravity profiles. It stops on conflicts. Review any existing files before replacing them. It checks local setup only. Start a fresh session to test selection. Providers hide explicit-only skills (`disable-model-invocation: true` and Codex `agents/openai.yaml` `allow_implicit_invocation: false`) from automatic selection.
 
 ### Third-party skills
 
