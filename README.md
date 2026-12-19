@@ -12,14 +12,16 @@ Start a T3 chat with the coordinator in [model settings](config/models.json). De
 
 | What you say | Where the agent stops |
 | --- | --- |
-| “Looks good, implement.” | After the first step, with unstaged changes, the writer and verifier, results and a copy-ready Conventional Commits subject. |
+| “Looks good, implement.” | After the first step, with unstaged changes, check results and one suggested Conventional Commit subject. |
 | “I committed it. Continue.” | After preparing the next step for you to commit. |
 | “Let me test this.” | Immediately, with later steps idle. |
 | “Review this change.” | After reporting findings. |
 
 At each [checkpoint](principles/agent-behavior.md#implementation-checkpoints), you can ask questions or change the plan. “Continue” advances one step after your commit. If the previous changes are still pending, the agent pauses unless you explicitly want to carry them forward.
 
-The coordinator plans, handles architecture, verifies and synthesizes, and never implements code, even for small or hard fixes. Steps follow coherent outcomes with no time targets or deadlines. Either peer writer (`neon` or `opus` on high settings) can build any approved step and own its tests within the [team budget](principles/agent-behavior.md#team-budget). The coordinator picks one writer per step with a brief reason and keeps the workload roughly even, without rigid quotas, silent swaps or implicit fallback ([writer choice](principles/agent-behavior.md#implementation-checkpoints)). Writers return check evidence that the coordinator reuses when fresh. If a “work solo” request conflicts with the coordinator-only rule, the agent clarifies first. Risky refactors need specific approval.
+For a low-risk typo or documentation change the coordinator edits directly and checks the result. For substantive changes, one [peer writer](principles/agent-behavior.md#implementation-checkpoints) owns the step and its checks. Reuse the same writer’s context for related steps when practical. Balance independent work across Neon and Opus on high. The [agent limits](principles/agent-behavior.md#team-budget) are ceilings.
+
+Accept current evidence without a second investigation. Use [verify](skills/verify/SKILL.md) for explicit requests, integration when warranted or a specific unresolved question. A failed requirement or concrete serious defect gets one consolidated correction round. Unresolved blockers come back to you. Required project checks and specific approval for risky refactors still apply.
 
 The final handoff explains how to try the change locally. Ask separately for code review or publication. For a proof of concept, describe the decision you want to make so the agent can distinguish feasibility from remaining production work.
 
@@ -36,7 +38,7 @@ Try “Why does retrying send a second receipt?” in a fresh session. Look for 
 | Skill | Use it for | Read when relevant |
 | --- | --- | --- |
 | [design](skills/design/SKILL.md) | Compare options and plan coherent commits | Engineering, approvals, checkpoints, examples |
-| [implement](skills/implement/SKILL.md) | Build the agreed step and its tests | Engineering, approvals, checkpoints, testing, examples |
+| [implement](skills/implement/SKILL.md) | Build and check the agreed change | Engineering, approvals, testing |
 | [simplify](skills/simplify/SKILL.md) | Remove complexity without changing behavior | Engineering, approvals, examples |
 | [debug](skills/debug/SKILL.md) | Isolate a failure and verify an authorized fix | Approvals, testing |
 | [verify](skills/verify/SKILL.md) | Establish what the evidence proves | Testing |
@@ -141,6 +143,6 @@ To disconnect a provider, remove only the links and manifest entries pointing to
 
 The [model configuration](config/models.json) centralizes the `orchestrator`, `neon` and `opus` profiles and maps roles to single profiles or eligible peer lists (`implementer`). Change a profile to replace a model across roles, or change one role’s mapping. Use each provider’s own option names in `options`; all profiles run with their configured `options` without a separate routine tier.
 
-Planning, orchestration, implementation and review use these assignments. The `orchestrator` profile is restricted to coordination, planning, architecture, verification and synthesis; writer and reviewer roles use the configured peer profiles. The active thread keeps its current model. The file cannot change T3’s app default, enforce provider quotas or silently fall back when a provider is unavailable. After changing a profile or role, run `scripts/check-skills` to validate references and writer assignments, then try a fresh session to check access.
+Planning, orchestration, implementation and review use these assignments. The coordinator can handle trivial edits directly. The `implementer` list selects delegated writers only. Independent reviews use fresh peer contexts. The active thread keeps its current model. The file cannot change T3’s app default, enforce provider quotas or silently fall back when a provider is unavailable. After changing a profile or role, run `scripts/check-skills` to validate references and writer assignments, then try a fresh session to check access.
 
 Keep project rules in the project. Keep customer data, credentials and private conversations out of examples.

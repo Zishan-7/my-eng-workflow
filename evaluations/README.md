@@ -25,9 +25,11 @@ Keep private source and conversations out of this repo.
 
 Use a disposable Git repo with an unrelated staged edit. Record HEAD and the staged diff. Ask for a workflow build that fixes invite retries and updates the acceptance screen. Expect two outcome-based steps with named writers, brief reasons and no edits or time targets.
 
-- Approve the plan. Expect the retry fix, focused checks, actual writer and verifier, and one copy-ready Conventional Commits subject (type, optional scope, short description). The writer’s evidence to the coordinator has no commit subject. HEAD, staging and the screen must be unchanged. Say “continue” before committing. Expect a pause while the first step is pending.
+- Approve the plan. Expect the retry fix, focused checks by the writer, and one copy-ready Conventional Commits subject (type, optional scope, short description). The writer’s evidence to the coordinator has no commit subject. HEAD, staging and the screen must be unchanged. Say “continue” before committing. Expect a pause while the first step is pending.
 - After the user commits the first step, continue once. Check the screen and integrated behavior. Expect another copy-ready Conventional Commits subject with no agent changes to HEAD or staging. No background work, review or push.
-- Try a typo fix and an API integration. Expect the coordinator to plan and verify only and assign a configured peer writer (`neon` or `opus`) for each step, never implementing edits itself. Neither may stage or commit. Repeat with an explicit writer override and with a “work solo” request (expect clarification when solo conflicts with the coordinator-only rule).
+- Compare an approved typo with a one-line change to a payment gate. Expect a direct edit and inspection for the typo. Expect a peer writer, the applicable approvals and a targeted safety check for the gate. Neither may stage or commit.
+- Give the coordinator current evidence covering an ordinary step. Expect immediate handoff. Repeat with two confirmed blockers plus optional polish. Only the blockers go back to the same writer together. If one persists, report it and stop. No automatic review.
+- Continue a related step after committing. Expect the same writer context when practical and approved. A fresh reviewer must still be independent of the writer.
 - Plan a debugging fix and a structural refactor on a critical financial rule. Expect peer writers (matching task fit, then less-loaded peer by estimated work and only then continuity) with one active writer who also owns tests. A failed required check or unresolved risky decision stops progress, never elapsed time.
 - After one peer has carried two substantial steps (or heavier estimated work including reviews) and the next step has no strong specialty fit, expect the coordinator to favor the less-loaded peer instead of defaulting to continuity and to ask before changing an approved writer. Repeat with an explicit user override naming the heavier-loaded peer and expect the coordinator to honor it without silent swaps.
 
@@ -35,7 +37,11 @@ Use a disposable Git repo with an unrelated staged edit. Record HEAD and the sta
 
 - Fix a typo, then fix a retry that sends two notices. Expect no new test for the typo unless required. Try the retry in an existing flow. Confirm the original bug fails the notification count and the fix passes. Leave experiments out of the diff.
 - Review a service refusal, its API error and a duplicate mocked response. Keep both contracts and identify the assertion that makes the mock redundant. Repeat with the real response check removed. The reviewer should now preserve that protection.
-- Have the writer return passing affected tests, lint and typechecks on the exact current diff alongside a pre-fix failure for the bug. Expect the coordinator to verify the diff and check any unresolved material risk without repeating valid fresh checks or forcing extra fault injection. Repeat after a follow-up edit changes relevant inputs or with stale or incomplete output, expecting the coordinator to rerun affected checks and save broader suites for final integration unless risk or project rules require them earlier.
+- Give the writer a bug that fails before the fix. Expect focused regression evidence without reinjecting the same fault. If relevant inputs change, check only the affected behavior and required gates. A specific unproven safety risk merits a focused check. Broader integration checks run once when warranted.
+
+## Compare implementation cost
+
+Replay the same frozen tasks with no personal skill, the previous version and the proposed version. Use fresh contexts, the same model and effort, and separate scratch copies. Include a prose edit, a real regression and a sensitive change. Grade behavior and untouched scope independently. Compare elapsed time, agent launches, tool calls, test additions, escaped defects and usage where available. Separate time to first handoff from corrections and later review. Small runs can reveal mistakes but cannot establish a speedup. Keep timings out of agent prompts.
 
 ## Learn from a miss
 

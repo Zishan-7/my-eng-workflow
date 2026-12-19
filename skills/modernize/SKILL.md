@@ -28,4 +28,4 @@ State the recommendation, evidence, key risks, needed checks and gaps. Stop and 
 
 Require separate authorization before changing local code or history, and separate explicit authorization before any push, force-push, PR update or closure — local update approval never implies remote or destructive actions.
 
-Never bypass manual staging and committing, [implementation checkpoints](references/agent-behavior.md#implementation-checkpoints) or [publication rules](references/agent-behavior.md#publication). Route authorized workflow work through [orchestrate](../orchestrate/SKILL.md), [design](../design/SKILL.md), [implement](../implement/SKILL.md) and [verify](../verify/SKILL.md), and remote publishing through [prepare-pr](../prepare-pr/SKILL.md). Never start an automatic review.
+Never bypass manual staging and committing, [implementation checkpoints](references/agent-behavior.md#implementation-checkpoints) or [publication rules](references/agent-behavior.md#publication). Use [orchestrate](../orchestrate/SKILL.md) for authorized workflow work and [prepare-pr](../prepare-pr/SKILL.md) for publication. Never start an automatic review.

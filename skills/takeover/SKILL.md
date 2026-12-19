@@ -21,4 +21,4 @@ Give a continuation plan that respects the previously explicitly approved scope 
 
 ## When authorized to continue
 
-Use the normal workflow skills instead of bypassing them: [orchestrate](../orchestrate/SKILL.md) for workflow builds and [implementation checkpoints](references/agent-behavior.md#implementation-checkpoints), [design](../design/SKILL.md) for re-planning, [implement](../implement/SKILL.md) for bounded edits, [verify](../verify/SKILL.md) for checks, [review](../review/SKILL.md) only on explicit review request and [prepare-pr](../prepare-pr/SKILL.md) under [publication rules](references/agent-behavior.md#publication). Keep staging and committing manual and preserve existing work and credit.
+Use [orchestrate](../orchestrate/SKILL.md) for workflow builds or [implement](../implement/SKILL.md) for a bounded edit. Preserve existing work and credit. Leave staging and commits to the user. Review or publish only on request under the [publication rules](references/agent-behavior.md#publication).

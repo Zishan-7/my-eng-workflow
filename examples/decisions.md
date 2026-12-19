@@ -46,7 +46,7 @@ A retry sends a second invite notice. The existing test already accepts an invit
 
 > Changed `invites/accept.ts` to skip the notice when the invite is already accepted. Extended `accept.test.ts` with a retry and a count of one, which failed with two before the fix. On this diff, `pnpm test invites` passed (14 tests), and lint and typecheck passed. Not covered: two accepts racing across processes.
 
-The coordinator reuses those results, decides whether the open race needs its own check and adds the writer, verifier and commit subject in its checkpoint.
+For a serial retry fix the coordinator can hand this back immediately. If concurrent delivery is part of the requirement, the evidence leaves that question open.
 
 ## When to ask before editing
 

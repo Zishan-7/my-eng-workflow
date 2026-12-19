@@ -15,10 +15,8 @@ If setup dominates, look for an existing fixture or a simpler entry point. Subst
 
 ## Evidence
 
-Use a safe test environment. Explore freely with temporary checks outside the deliverable. Apply the same coverage criteria before keeping any of them.
+The writer runs project-required checks and the smallest additional check needed to demonstrate the outcome. Inspect prose directly. For code, focus tests, lint and typechecks on affected behavior when relevant. For money, access or data integrity, check the specific harmful outcome the change must prevent. Use a safe environment.
 
-Run affected tests, lint, typechecks and required checks. Run broader suites at final integration when warranted, or earlier when risk or project requirements call for it.
+Reuse results until relevant inputs change. Run broader checks once at final integration when warranted, or earlier if risk or project rules require them. A test that failed for the intended reason before the fix already demonstrates sensitivity. Only inject faults if a specific critical risk remains unproven and no simpler check answers it.
 
-A pre-fix failure of the retained test proves it catches the fault. Add fault injection only for a critical, nonobvious risk that existing evidence leaves open: break a disposable copy without touching working files, then rerun on the final code.
-
-Report exact results and gaps, including failures you could not reproduce. Name what mocks or environment limits leave unproven. A mocked stale read can test the rejection path but cannot establish database locking behavior.
+Report what was checked and material limits. A mocked stale read can test rejection but cannot establish database locking behavior.

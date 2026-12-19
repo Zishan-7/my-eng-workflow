@@ -15,35 +15,29 @@ For a risky refactor, explain what the service does today, why the current desig
 
 ## Implementation checkpoints
 
-Agree on a plan before a workflow build. Each step prepares one commit for the user. Size steps by coherent outcomes. Never use time targets, deadlines or pressure to rush, and never stop or switch writers because of elapsed time. No agent stages, unstages, commits or amends changes. Preserve existing edits and staging.
+Agree on a plan for workflow builds. One sentence is enough for a trivial step. Honor existing approval. For larger work, group dependent edits into commit-sized outcomes and name each writer, the reason, the relevant check and how to try the result. Record the starting revision on approval. Use no deadlines or time checkpoints.
 
-The `orchestrator` plans, handles architecture, verifies and synthesizes. It never writes code, even for small or hard fixes. Both configured `implementer` peers (`neon` and `opus` on their high settings) can write any step, including complex work. One active writer per step also owns its tests. If a solo request conflicts with the coordinator-only rule, clarify before editing.
+- **Direct.** The coordinator handles straightforward low-risk edits such as wording, documentation or a local typo. Inspect the result and run any required project checks. Judge risk by behavior. A one-line change to authorization, payments or data integrity still needs a peer writer and a targeted safety check.
+- **Delegated.** For substantive work use one active peer from the configured implementers. Honor the user’s choice, then weigh task fit (Neon for debugging, Opus for structural changes), estimated workload including reviews, then continuity. Both can handle complex work. Balance effort roughly evenly across independent tasks. Reuse context for related steps. Avoid three substantial steps in a row for one writer without a reason beyond continuity. Reassess before each step and ask before changing an approved writer. Clarify conflicting solo requests.
+- **Blockers.** Return only a failed required check, a demonstrably unmet requirement or a concrete serious defect to the same writer. Consolidate blockers into one correction round and recheck only affected behavior and required gates. If unresolved, report the blocker and stop. Keep optional improvements for requested review.
 
-Choose each step’s writer in this order and give a brief reason: explicit user choice, task fit (soft specialties: `neon` for debugging, `opus` for structural refactors), the peer with less estimated work so far (including known reviews, not commit count), then continuity. Aim for a roughly even split over time without rigid quotas, invented usage data or implicit fallback. Avoid a third consecutive substantial step by one writer unless a concrete reason beyond continuity justifies it. Before each next step, reassess from actual effort and ask before changing an approved writer.
+At each step report the outcome, checks and material gaps briefly. Identify a delegated writer and any decision needed. On the last step, explain how to try the result. Give one copy-ready Conventional Commits subject (`type(scope): short description`, scope optional) and stop.
 
-Keep the three handoffs distinct:
-
-- **Plan**, to the user: numbered steps, each with its outcome, writer and reason, tests and how to try it.
-- **Writer evidence**, to the coordinator: changed files, decisions, exact checks with results on the current diff, any pre-fix failure and gaps. No commit subject.
-- **Checkpoint**, to the user: step number, actual writer and verifier, outcome, checks run or reused, gaps, open questions and next step. End with one copy-ready Conventional Commits subject (`type(scope): short description`, optional scope, e.g. `fix(invites): prevent duplicate notifications on retry`) for this diff. After the last step, explain how to try the result.
-
-On approval, record the starting revision for later review. Implement and verify only the current step. If a required check fails, fix it within scope or stop and report the blocker. End the turn at each checkpoint, including after the last step.
-
-Wait for the user to commit and ask to continue. Check the branch, history and working tree against the previous step. If that step is still uncommitted, pause unless the user explicitly wants to carry it forward. Advance one step at a time. Feedback alone never advances the plan. Never start later steps in the background.
+Never stage, unstage, commit or amend. Preserve existing work. Wait for the user to commit and ask to continue. Check the branch, history and working tree before advancing. Pause on pending changes from the previous step unless the user explicitly carries them forward. Feedback alone never advances the plan. Never start later steps in the background.
 
 ## Team budget
 
 Infer the goal. For a POC, prove feasibility and list production gaps. For standard work, verify the agreed behavior. Add risk checks for sensitive paths even in a POC. Before release, check the exact outgoing change and satisfy project requirements.
 
-For implementation, choose by highest risk, even for a small diff. These are typical ranges for additional agents. Start small. Only the upper limit is binding. Requested reviews have a separate limit.
+For implementation, choose by highest risk, even for a small diff. These are ceilings for additional agents, never launch targets. Requested reviews have a separate limit.
 
-| Task | Agents |
+| Task | Maximum agents |
 | --- | --- |
-| Copy or simple UI change | 0–1 |
-| Bounded bug fix | 1–2 |
-| Standard feature | 2–4 |
-| Complex feature across components | 4–6 |
-| High risk, including authentication, money or critical infrastructure | 6–9 |
+| Copy or simple UI change | 1 |
+| Bounded bug fix | 2 |
+| Standard feature | 4 |
+| Complex feature across components | 6 |
+| High risk, including authentication, money or critical infrastructure | 9 |
 
 Before each launch, check the total against the cap. Count every child across all steps, including fixes and replacements. Track launches in the main plan. Combine compatible work in one writer step instead of splitting it. If required coverage won't fit, explain the gap and ask before exceeding the limit.
 

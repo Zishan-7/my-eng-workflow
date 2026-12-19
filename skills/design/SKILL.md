@@ -3,7 +3,7 @@ name: design
 description: Plan a software feature or architectural change and explain the trade-offs before coding.
 ---
 
-Trace one concrete request from entry point to outcome. Find the existing rule, its callers and the behavior that must stay unchanged.
+For a straightforward low-risk edit, state the outcome and a simple check, then stop for agreement. For larger changes, trace one concrete request from entry point to outcome. Find the existing rule, its callers and the behavior that must stay unchanged.
 
 ## Choose the design
 
@@ -19,6 +19,6 @@ Recommend one approach. If there’s a materially better alternative to the orig
 
 For a workflow build, design the final shape up front and avoid throwaway work. Split independent outcomes into numbered steps, sized by coherent outcomes rather than time. Group dependent edits so the user can commit each step cleanly. One step is enough for a small change.
 
-Present the plan handoff from the [implementation checkpoints](references/agent-behavior.md#implementation-checkpoints). Choose each step’s peer writer from [models.json](../orchestrate/models.json), never the `orchestrator`, by the writer rules there.
+Use the [checkpoint rules](references/agent-behavior.md#implementation-checkpoints) to choose direct work or a [peer writer](../orchestrate/models.json) and describe the plan.
 
 Stop after planning. Wait for agreement before editing. Follow the [approval rules](references/agent-behavior.md#who-decides) and separate any high-risk refactor from approval of the feature.
