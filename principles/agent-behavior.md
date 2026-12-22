@@ -46,12 +46,13 @@ The `orchestrator` coordinates and synthesizes requested reviews and never serve
 
 | Change | Total reviewers | Assignments |
 | --- | --- | --- |
-| Small, bounded | 1 | One fresh generalist (preferably the peer opposite the writer) |
-| Standard feature | 2 | Generalist (`final-reviewer`) and correctness (`correctness-reviewer`) |
-| Complex | 2–3 | Generalist, correctness and a third only for a distinct risk |
-| High risk, including authentication and money | Up to 3 | Generalist, correctness and independent risk coverage |
+| Small, bounded | 1 | Generalist |
+| Standard feature | 1–2 | Generalist, plus one matching specialist only for a distinct risk |
+| Complex | 2 | Generalist and `correctness-reviewer` |
+| High risk, including authentication | 2–3 | Generalist and `risk-reviewer`, who also covers correctness. Add `correctness-reviewer` when exposure warrants it |
+| Funds could be lost, trapped or misdirected | 3 | Generalist, `risk-reviewer` and `second-risk-reviewer`, who also covers correctness |
 
-For a full review, size by consequence, even for a one-line change. If funds could be lost, trapped or misdirected, use the generalist plus independent `risk-reviewer` and `second-risk-reviewer`, with the second also covering correctness. The review skill maps these roles to profiles in `models.json`. Keep test quality and maintainability with the assigned reviewers. A deep review broadens the investigation within the same limits. Ask before exceeding them. Report missing coverage.
+For a full review, size by consequence, even for a one-line change. Use `final-reviewer` as the generalist. For a single reviewer, prefer the peer opposite the writer. The review skill maps these roles to profiles in `models.json`. Keep test quality and maintainability with the assigned reviewers. A deep review broadens the investigation within the same limits. Ask before exceeding them. Report missing coverage.
 
 ## Publication
 
