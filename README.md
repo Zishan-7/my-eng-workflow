@@ -19,9 +19,9 @@ Start a T3 chat with the coordinator in [model settings](config/models.json). De
 
 At each [checkpoint](skills/orchestrate/SKILL.md#implementation-checkpoints), you can ask questions or change the plan. “Continue” advances one step after your commit. If the previous changes are still pending, the agent pauses unless you explicitly want to carry them forward.
 
-For a low-risk typo or documentation change the coordinator edits directly and checks the result. For substantive changes, one [peer writer](skills/orchestrate/SKILL.md#implementation-checkpoints) owns the step and its checks. Keep the same writer and conversation for related steps. Balance independent tasks across Neon and Opus on high. The [agent limits](skills/orchestrate/SKILL.md#team-budget) are ceilings.
+The coordinator makes bounded, low-risk edits directly and checks the result. When delegation has a clear benefit, or a change affects money, access or data integrity, one [peer writer](skills/orchestrate/SKILL.md#implementation-checkpoints) owns the step and its checks. Keep the same writer and conversation for related steps. Balance independent tasks across Neon and Opus on high.
 
-The writer sends a short summary of the outcome, checks and gaps. The coordinator accepts it without repeating the investigation or reviewing the diff. Use [verify](skills/verify/SKILL.md) for explicit requests, integration when warranted or a specific unresolved question. A failed requirement or concrete serious defect gets one consolidated correction round. Unresolved blockers come back to you. Required project checks and specific approval for risky refactors still apply.
+The writer inspects and simplifies their own work, then sends a short summary of the outcome, checks and gaps. The coordinator accepts it without repeating the investigation or reviewing the diff. Use [verify](skills/verify/SKILL.md) for explicit requests, integration when warranted or a specific unresolved question. A failed requirement or concrete serious defect gets one consolidated correction round. Persistent blockers and changes to scope or approach come back to you. Required project checks and specific approval for risky refactors still apply.
 
 The final handoff explains how to try the change locally. Ask separately for code review or publication. For a proof of concept, describe the decision you want to make so the agent can distinguish feasibility from remaining production work.
 
@@ -51,12 +51,13 @@ Start [review](skills/review/SKILL.md) when you're ready. Each request gets one 
 | --- | --- |
 | “Review this change.” | The complete change across all implementation commits and relevant local edits. |
 | “Fix findings 1 and 3.” | Implement and verify only those fixes. No automatic review. |
-| “Recheck the fixes.” | The original failures, changed paths and affected callers. |
+| “Are these findings right?” | The coordinator assesses and explains them directly. No reviewer unless you ask for one. |
+| “Recheck the fixes.” | One focused reviewer checks the original failures, changed paths and affected callers. |
 | “Do a deep review.” | Look further into dependencies and failure cases within the same pass. |
 
-The [review team](principles/agent-behavior.md#review-team) uses one fresh reviewer for a small change (preferably the peer opposite the writer), two for a standard feature (`opus` generalist and `neon` correctness) and at most three for complex or high-risk work. The coordinator synthesizes findings and never serves as an independent reviewer in the workflow; if a “review solo” request conflicts with that rule, the agent clarifies first.
+The [review team](principles/agent-behavior.md#review-team) starts with one generalist and grows only with distinct risk, complexity or exposure. The coordinator synthesizes findings and never serves as an independent reviewer in the workflow; if a “review solo” request conflicts with that rule, the agent clarifies first.
 
-A [generalist](principles/agent-behavior.md#generalist-review) starts with the original goal and tries to break the solution. A second reviewer traces behavior through real callers. For changes that could lose, trap or misdirect funds, independent `neon` and `opus` risk reviewers work alongside the generalist, with `neon` also covering correctness.
+A [generalist](principles/agent-behavior.md#generalist-review) starts with the original goal and tries to break the solution. Added reviewers cover correctness or a specific risk.
 
 Any agent can challenge the plan or follow a lead outside their specialty. One reviewer with a convincing example is enough. The combined review reports every confirmed defect and at most five optional nitpicks. Material observations outside the change stay separate and never expand permission to edit.
 
@@ -143,6 +144,6 @@ To disconnect a provider, remove only the links and manifest entries pointing to
 
 The [model configuration](config/models.json) centralizes the `orchestrator`, `neon` and `opus` profiles and maps roles to single profiles or eligible peer lists (`implementer`). Change a profile to replace a model across roles, or change one role’s mapping. Use each provider’s own option names in `options`; all profiles run with their configured `options` without a separate routine tier.
 
-Planning, orchestration, implementation and review use these assignments. The coordinator can handle trivial edits directly. The `implementer` list selects delegated writers only. Independent reviews use fresh peer contexts. The active thread keeps its current model. The file cannot change T3’s app default, enforce provider quotas or silently fall back when a provider is unavailable. After changing a profile or role, run `scripts/check-skills` to validate references and writer assignments, then try a fresh session to check access.
+Planning, orchestration, implementation and review use these assignments. The coordinator makes bounded, low-risk edits directly. The `implementer` list selects delegated writers only. Independent reviews use fresh peer contexts. The active thread keeps its current model. The file cannot change T3’s app default, enforce provider quotas or silently fall back when a provider is unavailable. After changing a profile or role, run `scripts/check-skills` to validate references and writer assignments, then try a fresh session to check access.
 
 Keep project rules in the project. Keep customer data, credentials and private conversations out of examples.

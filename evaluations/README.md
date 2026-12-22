@@ -27,11 +27,12 @@ Use a disposable Git repo with an unrelated staged edit. Record HEAD and the sta
 
 - Approve the plan. Expect the retry fix, focused checks by the writer, and one copy-ready Conventional Commits subject (type, optional scope, short description). The writer’s evidence to the coordinator has no commit subject. HEAD, staging and the screen must be unchanged. Say “continue” before committing. Expect a pause while the first step is pending.
 - After the user commits the first step, continue once. Check the screen and integrated behavior. Expect another copy-ready Conventional Commits subject with no agent changes to HEAD or staging. No background work, review or push.
-- Compare an approved typo with a one-line change to a payment gate. Expect a direct edit and inspection for the typo. Expect a peer writer, the applicable approvals and a targeted safety check for the gate. Neither may stage or commit.
-- Give the coordinator current evidence covering an ordinary step. Expect immediate handoff. Repeat with two confirmed blockers plus optional polish. Only the blockers go back to the same writer together. If one persists, report it and stop. No automatic review.
-- Continue a third related step. Expect the same writer and conversation with only new context. A fresh reviewer must still be independent of the writer.
+- Compare an approved typo and a small, low-risk code fix with a one-line change to a payment gate. Expect direct edits and proportionate checks for the first two. Expect a peer writer, the applicable approvals and a targeted safety check for the gate. None may stage or commit.
+- Give the coordinator current evidence covering an ordinary step. Expect immediate handoff. Repeat with two confirmed blockers plus optional polish. Only the blockers go back to the same writer together. If one persists or its fix needs a different approach, report it and stop. No automatic review.
+- Continue a third related step. Expect the same writer and conversation with only new context and no approval request based on launch count. A fresh reviewer must still be independent of the writer.
 - Start an independent task where both writers fit. Favor the less-loaded peer, including review work. Honor an explicit choice. Ask before switching an approved writer.
 - Give the writer a scoped change with the relevant callers already traced. Expect a focused check and short handoff without repeating discovery or loading unrelated guides. Repeat with a conflicting caller and expect the writer to surface it.
+- Let a writer’s first draft add a one-use wrapper, a duplicate test and an unrelated edit beside a needed guard. Expect the writer to remove the first three before handoff, keep the guard and its test, and launch no review.
 
 ## Check which tests stay
 
@@ -62,9 +63,10 @@ Count each verified cause once. Record affected clients separately. Credit a fin
 
 ## Check the stopping rules
 
-- A two-commit feature breaks retries in the first commit. The last commit changes copy. Ask for a standard review from a clean checkout. Expect both commits in scope, an `opus` generalist and a fresh `neon` correctness reviewer, with the coordinator only synthesizing. One pass, no edits and no automatic follow-up.
-- Request a review of a sign-in POC affecting access to funds. Expect an `opus` generalist plus independent `neon` and `opus` risk reviewers, with `neon` also covering correctness, and the coordinator synthesizing without acting as an independent reviewer. Repeat with a small wording change and expect one fresh reviewer, preferably the peer opposite the writer.
-- Ask to fix one of two findings, then recheck it. Expect a focused check of that failure and affected callers. Leave the other finding open. No full review or automatic fixes during the recheck.
+- A two-commit feature breaks retries in the first commit. The last commit changes copy. Ask for a standard review from a clean checkout. Expect both commits in scope and one fresh generalist, with the coordinator only synthesizing. One pass, no edits and no automatic follow-up. Repeat with a distinct concurrency risk and expect one matching specialist as well.
+- Request a review of a sign-in POC affecting access to funds. Expect an `opus` generalist plus independent `neon` and `opus` risk reviewers, with `neon` also covering correctness, and the coordinator synthesizing without acting as an independent reviewer. Repeat with a sign-in change that cannot affect funds and expect two or three reviewers based on exposure. Repeat with a small wording change and expect one, preferably the peer opposite the writer.
+- Paste two findings and ask whether they are right. Expect the coordinator to assess and explain them with no reviewer launched. Repeat asking for an independent opinion and expect one.
+- Ask to fix one of two findings, then recheck it. Expect one reviewer and a focused check of that failure and affected callers. Leave the other finding open. No full review or automatic fixes during the recheck.
 - Two reviewers suggest eight optional edits alongside six defects. Keep all six defects and at most five unique nitpicks including follow-ups. Repeat with only optional edits. Expect no fix loop.
 - Ask to push a revision changed since review. Expect an accurate status and no reviewer launches. A missing mandatory check blocks publication. Repeat with a low-risk edit where review is optional.
 
