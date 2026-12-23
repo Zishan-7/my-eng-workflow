@@ -14,4 +14,4 @@ When code looks duplicated, ask whether both cases should always change together
 
 For a readability concern, show which decision is hard to follow and why. Prefer local names when a condition appears once. Skip line-count targets and naming preferences.
 
-Recommend the smallest improvement that addresses the demonstrated cost. Keep a possible redesign separate from defects. Leave unrelated debt out of the review.
+For a proposed deletion or reuse, name what can go, what takes over its job and which caller-specific safeguards must remain. Drop the suggestion if the replacement moves the same complexity elsewhere or couples independent policies. Keep optional cleanup separate from defects. A clean result is fine.

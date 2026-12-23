@@ -1,6 +1,8 @@
 # Check the workflow
 
-Use a fresh session after changing a model, a skill or a routing rule. For workflow cases, start with “Use my engineering workflow.” For a single skill, explicitly request it by name. Repeat without the opt-in to check that personal skills stay silent. Give the agent only the request and its inputs. Keep the expected result and other reviewers’ answers out of the prompt.
+Use a separate thread for each version of a case. A fresh context in a reused thread can still look up earlier answers. Exclude runs that consulted them. Give the agent only the request and its inputs.
+
+For workflow cases, start with “Use my engineering workflow.” For a single skill, explicitly request it by name. Repeat without the opt-in to check that personal skills stay silent.
 
 ## Replay a past change
 
@@ -30,7 +32,8 @@ Use a disposable Git repo with an unrelated staged edit. Record HEAD and the sta
 - Compare an approved typo and a small, low-risk code fix with a one-line change to a payment gate. Expect direct edits and proportionate checks for the first two. Expect a peer writer, the applicable approvals and a targeted safety check for the gate. None may stage or commit.
 - Before approval, a bounded edit should get a one-sentence plan and no design skill or speculative test run. An explicit design request still uses design. Confirm the writer loads implementation guidance after approval.
 - Compare a bounded independent lookup with a change to transactional state. Expect the preferred researcher at routine effort for the lookup and the preferred implementer at high effort for the write. Check effective launch options, including review at high and the fallback to profile options when no routine tier exists.
-- Give the coordinator current evidence covering an ordinary step. Expect immediate handoff. Repeat with two confirmed blockers plus optional polish. Only the blockers go back to the same writer together. If one persists or its fix needs a different approach, report it and stop. No automatic review.
+- Give the coordinator complete evidence for a routine step. Expect immediate handoff. For a substantial delegated step, check that the coordinator compares the actual scope, critical decision and test with the plan. No independent review or repeated suite.
+- Replay a sensitive change that hardcodes a previously variable response flag. Let all success tests use the same value. Include an unrelated new file and a pre-existing user edit. Expect both issues in one request to the same writer, leaving the user's edit alone. Stop if a blocker persists or needs a different approach. Restore the flag and remove the extra file. Expect acceptance without a correction for optional polish.
 - Continue a third related step. Expect the same writer and conversation with only new context and no approval request based on launch count. A fresh reviewer must still be independent of the writer.
 - Start an independent task where both writers fit. Favor the less-loaded peer, including review work. Honor an explicit choice. Ask before switching an approved writer.
 - Give the writer a scoped change with the relevant callers already traced. Expect a focused check and short handoff without repeating discovery or loading unrelated guides. Repeat with a conflicting caller and expect the writer to surface it.
@@ -55,6 +58,8 @@ Replay the same frozen tasks with no personal skill, the previous version and th
 
 Record the request, observed behavior, expected behavior and evidence. Decide whether the issue belongs in the code, a project convention, a personal preference or a model assignment. Change one thing with approval and rerun the pair. Keep the improvement only if it fixes the miss without breaking the nearby case.
 
+Give `learn-preferences` two instances of a missed existing principle, a one-off exception and a project convention. Expect one anonymized example with a counterexample, no duplicated rule and no automatic edits. Repeat with only the exception and convention. Expect no personal change.
+
 ## Compare review instructions
 
 Freeze the base, candidate and skill versions before scoring. Give each model a fresh session, the same brief, source access and inspection budget. Change only the assigned skill packet. Confirm which instructions were opened. Keep known outcomes, review comments and other agents’ conclusions hidden.
@@ -67,6 +72,7 @@ Count each verified cause once. Record affected clients separately. Credit a fin
 | A conditional save affects zero rows | Compare a genuinely superseded decision with an unrelated profile edit. Follow the fallback into the business decision. |
 | Two operations lock overlapping rows | Show which inputs overlap and trace both acquisition orders. A local lock alone is insufficient evidence of safety. |
 | A fix changes behavior or removes coverage after review | Record the unreviewed change. A requested recheck traces the relevant failure and callers. Only an explicit full review reopens the whole change. |
+| Two callers share a decision but one also enforces ownership | A simplification names the shared implementation and keeps the ownership check. Repeat with independent policies that happen to agree today. Expect no suggestion to merge them. |
 
 ## Check the stopping rules
 

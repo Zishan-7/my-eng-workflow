@@ -15,7 +15,7 @@ While this workflow is active, read the relevant linked files directly, even whe
 
 Reuse an approved plan. Otherwise, for a clear, bounded, low-risk edit, inspect the relevant code and propose the outcome, direct writer and check in one sentence. Wait for approval. Use [design](../design/SKILL.md) for substantial changes, uncertain trade-offs, sensitive work or an explicit design request.
 
-Run checks during planning only when required or when the result could change the plan. Record the starting revision on approval. For a prototype, prove feasibility and flag production gaps.
+Run checks during planning only when required or when the result could change the plan. On approval, note the starting revision and any pending changes, including untracked files. For a prototype, prove feasibility and flag production gaps.
 
 ## Implementation checkpoints
 
@@ -31,9 +31,13 @@ The writer follows [implement](../implement/SKILL.md). For a peer, pass its path
 
 ## Handoff
 
-Accept a complete writer summary immediately. Skip diff review and repeat checks. Use [verify](../verify/SKILL.md) only on request, for a concrete gap or serious risk, or once for warranted final integration.
+Direct work ends with the writer's own inspection. Accept a complete, consistent handoff for routine delegated work immediately.
 
-Send only failed required checks, unmet requirements or demonstrated serious defects back to the same writer in one consolidated correction round. Recheck affected behavior and required gates. Stop and ask if a blocker persists or the fix would change the scope or approach.
+For a substantial or sensitive delegated step, compare the changed paths, including new files, with the starting state and approved scope. Trace the highest-risk requirement through the change and its test. Could the test pass if that behavior broke? Check both scope and behavior even if one already fails. Preserve unrelated work and clarify uncertain ownership.
+
+Reuse current results. Use [verify](../verify/SKILL.md) only on request, for a specific gap or serious risk, or once for warranted integration. This acceptance check never starts or counts as an independent review.
+
+Send failed required checks, unmet requirements, confirmed scope violations and demonstrated serious defects to the same writer in one correction round. Give the trigger, expected outcome and evidence. Leave optional polish out. Recheck affected behavior and required gates. Stop and ask if a blocker persists or a fix needs a different scope or approach.
 
 Briefly report the writer, outcome, checks and gaps. Include how to try the final result. Suggest one Conventional Commit subject and stop. Never stage or commit.
 

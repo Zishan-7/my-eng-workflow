@@ -21,7 +21,9 @@ At each [checkpoint](skills/orchestrate/SKILL.md#implementation-checkpoints), yo
 
 The coordinator makes bounded, low-risk edits directly. When delegation helps, or a change affects money, access or data integrity, one [peer writer](skills/orchestrate/SKILL.md#implementation-checkpoints) owns the step and its checks. Prefer Opus for structural or sensitive changes and Neon for focused investigation. Keep related work with the same writer. Independent questions can run in parallel.
 
-The writer inspects and simplifies their own work, then sends a short summary of the outcome, checks and gaps. The coordinator accepts it without repeating the investigation or reviewing the diff. Use [verify](skills/verify/SKILL.md) for explicit requests, integration when warranted or a specific unresolved question. A failed requirement or concrete serious defect gets one consolidated correction round. Persistent blockers and changes to scope or approach come back to you. Required project checks and specific approval for risky refactors still apply.
+The writer inspects and simplifies their own work. A complete routine handoff is enough. For substantial or sensitive delegated work, the coordinator [checks the scope and traces the highest-risk requirement](skills/orchestrate/SKILL.md#handoff) through the change and its test. Independent review stays opt-in.
+
+Reuse current results. Use [verify](skills/verify/SKILL.md) for a specific gap, serious risk, warranted integration or explicit request. Send confirmed blockers back together once. Persistent blockers and changes to scope or approach come back to you. Required project checks and specific approval for risky refactors still apply.
 
 The final handoff explains how to try the change locally. Ask separately for code review or publication. For a proof of concept, describe the decision you want to make so the agent can distinguish feasibility from remaining production work.
 
@@ -86,7 +88,7 @@ Drafting a PR or asking to push reports [review status](principles/agent-behavio
 | [learn-preferences](skills/learn-preferences/SKILL.md) | Look at my corrections in this session. Which ones should apply to future work? |
 | [prepare-pr](skills/prepare-pr/SKILL.md) | Draft a title and description from the full diff against the parent branch. Tell reviewers what I still need to test. |
 
-Use `teach` for a walkthrough tied to the code. `learn-preferences` proposes edits for approval. It does not monitor sessions in the background. `prepare-pr` returns text unless you ask it to publish or update a PR.
+Use `teach` for a walkthrough tied to the code. On request, `learn-preferences` turns corrections into a proposed rule or example with a case where it should stay silent. It saves only approved changes and never monitors sessions in the background. `prepare-pr` returns text unless you ask it to publish or update a PR.
 
 ## Skills that always require a name
 

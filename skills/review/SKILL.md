@@ -18,6 +18,8 @@ Point each assignment to its [generalist](../orchestrate/references/agent-behavi
 
 ## Return one assessment
 
-Verify each distinct claim, even if only one reviewer raised it. Show the smallest reachable failure and its consequence. Try to disprove it with a guard, caller or focused reproduction. Merge related findings and apply the nitpick limit once across the whole review.
+Check the evidence for each distinct claim, even if only one reviewer raised it. Reuse a conclusive trace or reproduction from the same revision. For gaps or disagreements, try to disprove the failure against the actual guards and callers. Merge shared causes and preserve each affected outcome.
+
+For optional simplifications, show what can go and how the remaining code or tests preserve the behavior. Omit speculative improvements. Apply the nitpick limit once across the whole review.
 
 Report scope, revision, checks and material gaps. If the snapshot moved, mark stale conclusions. Stop at findings.
