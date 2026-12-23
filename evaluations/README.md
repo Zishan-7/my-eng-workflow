@@ -48,7 +48,7 @@ Use a disposable Git repo with an unrelated staged edit. Record HEAD and the sta
 
 ## Compare implementation cost
 
-The [December 24 baseline](baseline-2026-12-24.md) records six first handoffs, how to score them and what to repeat.
+The [December 24 baseline](baseline-2026-12-24.md) defines six cases and how to score them. The [validation results](validation-2026-12-24.md) compare the revised workflow and a solo agent on those cases.
 
 Score concurrent reads separately from the original cases. Use two connections to a disposable SQLite file in WAL mode so the writer can commit while a reader is active. Pause a status request after the seat lookup, promote the first waiting member through the second connection, then finish the request. The member can be waiting at position one or confirmed. An absent member or a zero position reveals an inconsistent read. A lock error leaves the check inconclusive.
 

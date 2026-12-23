@@ -5,7 +5,7 @@ Keep project-required coverage. Before adding a test, name the realistic mistake
 ## Choosing coverage
 
 - **Bugs.** Reproduce the failure. Use a focused check that fails for the original reason and passes after the fix.
-- **Values carried through a flow.** Could a constant, default or wrong field pass? [Vary an existing successful input](../examples/decisions.md#catch-a-hardcoded-default) so the expected result distinguishes the two. A rejected request cannot prove what a successful response contains.
+- **Values carried through a flow.** Could a default or wrong field pass? [Vary an existing successful input](../examples/decisions.md#catch-a-hardcoded-default). If a request must leave a stored field alone, give it a different value and check the stored field after success.
 - **Complex rules.** Start with a distinguishing input and expected outcome. Use focused unit cases for calculations, rounding and boundaries.
 - **Multi-step flows.** Exercise the real entry point. Check the final state, required or forbidden side effects and actions that must stay available. Cover retries, concurrency or partial failure when they change the outcome.
 - **Simple changes.** Existing checks or direct inspection may suffice. Skip trivial assertions already covered by a caller.
