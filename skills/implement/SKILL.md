@@ -1,6 +1,7 @@
 ---
 name: implement
 description: Build the agreed change and check its outcome.
+disable-model-invocation: true
 ---
 
 Use the plan and prior findings. Trace only what you still need. If the code contradicts the plan, flag it. Get approval before changing direction, widening scope or refactoring a money path or large, widely used or high-risk service.

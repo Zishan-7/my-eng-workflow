@@ -1,6 +1,7 @@
 ---
 name: review-risk
 description: Review changes to funds, irreversible actions, access decisions or concurrent writes for concrete failure paths.
+disable-model-invocation: true
 ---
 
 Follow the [read-only review rules](../orchestrate/references/agent-behavior.md#independent-review). State what the system owes the user before tracing the implementation. Apply only the relevant checks.

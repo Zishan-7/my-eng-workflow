@@ -4,7 +4,7 @@ My working agreement for AI-assisted engineering. A good change leaves the next 
 
 ## Start here
 
-Start a T3 chat with the coordinator in [model settings](config/models.json). Describe the outcome in your own words.
+Personal skills are off by default. To opt in, start a T3 chat with the coordinator in [model settings](config/models.json) and ask for the workflow.
 
 > Use my engineering workflow. Fix duplicate notifications on invite retries, then show an already accepted invite as accepted when I reopen it.
 
@@ -27,11 +27,15 @@ The final handoff explains how to try the change locally. Ask separately for cod
 
 ## What loads
 
-1. [Personal instructions](config/personal.md) give every engineering session the same defaults, including when to ask before editing.
-2. Describe the task normally. The agent should open the matching skill and say which one it’s using and why. Name a skill explicitly when you want a particular one.
-3. The skill tells the agent when to read a guide or example. Skip guidance already in context.
+The [personal instructions](config/personal.md) always apply, including approval and manual commit preferences. Third-party skills keep their own settings.
 
-Try “Why does retrying send a second receipt?” in a fresh session. Look for [debug](skills/debug/SKILL.md) in the reply and a read of its `SKILL.md` in T3 activity. The diagnosis should explain the cause, show evidence and suggest a fix without editing. Once the fix is authorized, the agent consults the testing guide. If the fix would refactor the payment service, it checks the approval rules first.
+| Request in a fresh session | Personal skills loaded |
+| --- | --- |
+| “Why does retrying send a second receipt?” | None. Task type, complexity and team requests never opt you in. |
+| “Use my engineering workflow. Why does retrying send a second receipt?” | The agent reads [orchestrate](skills/orchestrate/SKILL.md) directly, then follows its link to [debug](skills/debug/SKILL.md). |
+| “Use the debug skill to investigate duplicate receipts.” | Just [debug](skills/debug/SKILL.md) and any guidance it needs for this request. |
+
+Workflow activation covers follow-ups on the same task until completion or cancellation. A new task needs another opt-in. The examples below assume an active workflow or an explicit request for the relevant skill.
 
 ## Skills and references
 
@@ -84,9 +88,9 @@ Drafting a PR or asking to push reports [review status](principles/agent-behavio
 
 Use `teach` for a walkthrough tied to the code. `learn-preferences` proposes edits for approval. It does not monitor sessions in the background. `prepare-pr` returns text unless you ask it to publish or update a PR.
 
-## Explicit-only skills
+## Skills that always require a name
 
-These skills stay out of automatic routing (`disable-model-invocation: true` in `SKILL.md` for Claude and Antigravity, plus `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex). Invoke them by name when you want them.
+Even during a workflow, request these skills by name.
 
 | Skill | Sample request | Boundaries |
 | --- | --- | --- |
@@ -122,7 +126,7 @@ scripts/check-skills          # Inspect links, rules and registrations without w
 scripts/check-skills --apply  # Add missing links and registrations
 ```
 
-The check uses Python 3 and looks for Codex, existing Claude and Antigravity homes, and T3 Antigravity profiles. It stops on conflicts. Review any existing files before replacing them. It checks local setup only. Start a fresh session to test selection. Providers hide explicit-only skills (`disable-model-invocation: true` and Codex `agents/openai.yaml` `allow_implicit_invocation: false`) from automatic selection.
+The Python 3 check looks for Codex, existing Claude and Antigravity homes, and T3 Antigravity profiles. It stops on conflicts. Every personal skill must set `disable-model-invocation: true` in `SKILL.md` for Claude and Antigravity and `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. Start a fresh session to [test selection](evaluations/README.md#check-explicit-only-skills) after updating the linked checkout.
 
 ### Third-party skills
 

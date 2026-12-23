@@ -1,6 +1,7 @@
 ---
 name: design
 description: Plan a software feature or architectural change and explain the trade-offs before coding.
+disable-model-invocation: true
 ---
 
 For a straightforward low-risk edit, state the outcome and a simple check, then stop for agreement. For larger changes, trace one concrete request from entry point to outcome. Find the existing rule, its callers and the behavior that must stay unchanged.

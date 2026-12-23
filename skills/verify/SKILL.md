@@ -1,6 +1,7 @@
 ---
 name: verify
 description: Verify behavior on request or resolve a specific evidence gap, material risk or final integration question.
+disable-model-invocation: true
 ---
 
 Identify what still needs proving. Reuse reliable results for the same relevant inputs. If they settle the question, report that and stop.

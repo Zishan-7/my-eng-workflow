@@ -166,11 +166,12 @@ def check():
                 conflicts.append(f"Broken reference: {item}")
         fm_manual = frontmatter_disables_model_invocation(skill_dir / "SKILL.md")
         codex_manual = codex_disables_implicit_invocation(skill_dir)
-        if fm_manual != codex_manual:
+        if not (fm_manual and codex_manual):
             conflicts.append(
-                f"Explicit-only mismatch in {skill_dir}: align SKILL.md disable-model-invocation and agents/openai.yaml"
+                f"Personal skill {name} must set disable-model-invocation: true in SKILL.md "
+                "and policy.allow_implicit_invocation: false in agents/openai.yaml"
             )
-        elif fm_manual:
+        else:
             personal_manual.append(name)
 
     external = set()

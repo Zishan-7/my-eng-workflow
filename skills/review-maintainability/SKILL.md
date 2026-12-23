@@ -1,6 +1,7 @@
 ---
 name: review-maintainability
 description: Assess whether a diff makes future changes harder through duplication, coupling or unclear ownership.
+disable-model-invocation: true
 ---
 
 Follow the [read-only review rules](../orchestrate/references/agent-behavior.md#independent-review). Use the [engineering principles](../orchestrate/references/engineering.md#choosing-the-shape-of-a-change) to evaluate the design.

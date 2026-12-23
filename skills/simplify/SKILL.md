@@ -1,6 +1,7 @@
 ---
 name: simplify
 description: Improve readability or remove duplication in a scoped change while preserving behavior.
+disable-model-invocation: true
 ---
 
 Identify what the code must still do. Trace one likely future change. Where would the next engineer need to edit the same rule twice?

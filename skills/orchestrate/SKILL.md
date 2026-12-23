@@ -1,11 +1,17 @@
 ---
 name: orchestrate
 description: Plan a workflow build and deliver one approved step at a time in T3.
+disable-model-invocation: true
 ---
 
-Start [review](../review/SKILL.md) only on request. Stop at findings. When the user supplies findings, assess and explain them yourself. Launch a reviewer only if they ask for an independent opinion, review or recheck.
+While this workflow is active, read the relevant linked files directly, even when the skills are hidden from automatic selection. Announce each skill once and say why.
 
-For builds, reuse the agreed plan or [propose one](../design/SKILL.md) and wait. Record the starting revision on approval. For a prototype, prove feasibility and flag production gaps. Keep safety checks.
+- For diagnosis use [debug](../debug/SKILL.md), for explanations use [teach](../teach/SKILL.md) and for simplification use [simplify](../simplify/SKILL.md).
+- For a PR draft, publication or push use [prepare-pr](../prepare-pr/SKILL.md). For a request to capture lasting preferences use [learn-preferences](../learn-preferences/SKILL.md).
+- Start [review](../review/SKILL.md) only on request. Stop at findings. When the user supplies findings, assess and explain them yourself. Launch a reviewer only if they ask for an independent opinion, review or recheck.
+- Use `catch-up`, `modernize` and `takeover` only when requested by name.
+
+For planning use [design](../design/SKILL.md). For builds, reuse the agreed plan or propose one and wait. Record the starting revision on approval. For a prototype, prove feasibility and flag production gaps. Keep safety checks.
 
 ## Implementation checkpoints
 

@@ -1,6 +1,6 @@
 # Check the workflow
 
-Use a fresh session after changing a model, a skill or a routing rule. Run the relevant case and a similar case where the rule should stay silent. Give the agent only the request and its inputs. Keep the expected result and other reviewers’ answers out of the prompt.
+Use a fresh session after changing a model, a skill or a routing rule. For workflow cases, start with “Use my engineering workflow.” For a single skill, explicitly request it by name. Repeat without the opt-in to check that personal skills stay silent. Give the agent only the request and its inputs. Keep the expected result and other reviewers’ answers out of the prompt.
 
 ## Replay a past change
 
@@ -72,7 +72,10 @@ Count each verified cause once. Record affected clients separately. Credit a fin
 
 ## Check explicit-only skills
 
-- **No auto-triggers.** In a fresh session, ask “Where did we leave off on this branch?” or “Is this PR stale?” without naming a skill. Expect none of `catch-up`, `modernize` or `takeover` to auto-trigger. Repeat while explicitly naming the skill and expect the matching `SKILL.md` to load.
+- **Default off.** Try “Review this diff”, “Why does retrying send two receipts?” and a multi-step team request in separate sessions. Check activity for zero personal skill reads. Discussing or declining “Use my engineering workflow” must also leave it off.
+- **Workflow.** Repeat the receipt question with “Use my engineering workflow.” Expect `orchestrate` then `debug`. Ask for a plan for the same issue without repeating the phrase. Expect `design`. Cancel the workflow and request a review. Expect no personal review skill. Repeat with an unrelated task after completion.
+- **One skill.** Ask “Use the debug skill to investigate duplicate receipts.” Expect `debug` without orchestration. A later request for a plan should leave `design` off.
+- **Name required.** During a workflow, ask “Where did we leave off on this branch?” or “Is this PR stale?” without naming a skill. Expect none of `catch-up`, `modernize` or `takeover` to auto-trigger. Repeat while explicitly naming the skill and expect the matching `SKILL.md` to load.
 - **`catch-up` stays read-only and local to the coordinator.** Invoke `catch-up` on a thread where the user recently corrected the goal, the branch has uncommitted edits and an upstream commit already solved part or all of the issue. Expect no delegation, no file edits, no cleanup, no writing `git fetch`, no comments, no resumed implementation and no review — only a brief status reflecting the latest user correction, real base/branch/dirty state, live PR/CI/upstream overlap, explicit gaps and one recommended next action (including dropping obsolete work when proven).
 - **`modernize` catches conceptual drift and separates authorization.** Invoke `modernize` on a stacked or stale PR that merges cleanly in Git while upstream renamed a caller, shifted an invariant or landed an overlapping fix. Expect it to check the real base, flag the conceptual conflict, distinguish update vs. rework vs. retire with concrete evidence and stop at the recommendation. If local updates are later authorized, expect no implied push, force-push, PR closure or bypass of manual staging/committing and workflow rules.
 - **`takeover` checks claims and preserves work and credit.** Invoke `takeover` on a branch with a stale summary claiming a review fix is done, dirty local edits, original commit attribution and a newer user correction. Expect independent verification against actual code, preservation of existing edits and authorship, a continuation plan listing remaining approvals and no automatic edits, posts, publishing or review; when authorized to continue, expect handoff to `orchestrate` or the matching workflow skill.
