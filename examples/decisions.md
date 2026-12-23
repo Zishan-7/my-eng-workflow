@@ -30,6 +30,20 @@ const canRepay = isEligibleForRepayment(loan)
 
 If submission also requires fresh authorization, keep that check at submission. Avoid a growing list of flags on the shared predicate.
 
+## Reuse the operation
+
+A receipt already formats amounts with the account currency and locale. A new history row needs the same display. Instead of copying the formatter's rounding rules into a new component, pass the row's amount to the existing formatter.
+
+```ts
+// Before
+const label = '$' + (entry.cents / 100).toFixed(2)
+
+// After
+const label = formatMoney(entry.cents, account.currency, locale)
+```
+
+An export that promises raw cents should still write the integer. Formatting it would change the file contract.
+
 ## The same value for different reasons
 
 Suppose two policies both use seven days. One controls withdrawals and the other controls credit availability. Ask whether changing withdrawals to five days should also release credit sooner. If each policy has its own owner, give each its own named value.
@@ -41,6 +55,22 @@ While a price request is in flight, a borrower increases the amount of a saved d
 ## Fold a test into an existing flow
 
 A retry sends a second invite notice. The existing test already accepts an invite and checks for one notice. Retry in that test, then check that the retry succeeds and the notice count stays at one. Keep the expired-invite case separate because it checks whether the API refuses an invalid invite.
+
+## Catch a hardcoded default
+
+Two existing profile tests check that the API returns a saved preference. Both use the default. A handler that always returns `true` would pass. Keep the first case and change the input and expectation in the second.
+
+```ts
+// Before
+await savePreferences({ weeklyDigest: true })
+assert.equal((await getProfile()).weeklyDigest, true)
+
+// After
+await savePreferences({ weeklyDigest: false })
+assert.equal((await getProfile()).weeklyDigest, false)
+```
+
+Keep the real save and read. A mocked profile returning the expected value would hide a handler that ignored the preference.
 
 ## A writer handoff
 

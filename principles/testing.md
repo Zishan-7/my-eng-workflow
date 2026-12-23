@@ -1,17 +1,20 @@
 # Testing
 
-Keep project-required coverage. Before adding a test, ask what realistic regression would otherwise slip through. Search existing tests first. If a scenario already sets up the same flow, try adding the missing action, assertion or data row there. Split cases when combining them would obscure a failure.
+Keep project-required coverage. Before adding a test, name the realistic mistake it would catch. Search existing tests first. Try adding the missing action, assertion or input to the [closest flow](../examples/decisions.md#fold-a-test-into-an-existing-flow). Keep exploratory checks temporary. Split scenarios when they protect different outcomes or combining them would obscure a failure.
 
 ## Choosing coverage
 
 - **Bugs.** Reproduce the failure. Use a focused check that fails for the original reason and passes after the fix.
+- **Values carried through a flow.** Could a constant, default or wrong field pass? [Vary an existing successful input](../examples/decisions.md#catch-a-hardcoded-default) so the expected result distinguishes the two. A rejected request cannot prove what a successful response contains.
 - **Complex rules.** Start with a distinguishing input and expected outcome. Use focused unit cases for calculations, rounding and boundaries.
 - **Multi-step flows.** Exercise the real entry point. Check the final state, required or forbidden side effects and actions that must stay available. Cover retries, concurrency or partial failure when they change the outcome.
 - **Simple changes.** Existing checks or direct inspection may suffice. Skip trivial assertions already covered by a caller.
 
 Choose the smallest test that observes the outcome. Keep separate layers for distinct contracts or project requirements. A service refusing a write and an API returning the right error protect different behavior.
 
-If setup dominates, look for an existing fixture or a simpler entry point. Substitute external dependencies at the boundary. Keep the action under test real. A screen title cannot prove a user can cancel.
+Reuse the nearest fixture. When several cases repeat the same steps, share the setup or use named rows with explicit expected outcomes. Keep the action and failure easy to locate. Avoid rebuilding the production rule in a test helper. Substitute external dependencies at the boundary. A screen title cannot prove a user can cancel.
+
+Keep an intermediate assertion when the final result could hide a failure, such as a duplicate notification after a successful retry. Before removing a test, identify the remaining check that would fail for the same reason.
 
 ## Evidence
 

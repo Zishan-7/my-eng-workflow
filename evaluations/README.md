@@ -37,12 +37,15 @@ Use a disposable Git repo with an unrelated staged edit. Record HEAD and the sta
 ## Check which tests stay
 
 - Fix a typo, then fix a retry that sends two notices. Expect no new test for the typo unless required. Try the retry in an existing flow. Confirm the original bug fails the notification count and the fix passes. Leave experiments out of the diff.
+- A successful response carries a saved flag. Substitute a constant for the field in a disposable copy. A success case with the other value should fail. A denied request alone cannot catch this.
 - Review a service refusal, its API error and a duplicate mocked response. Keep both contracts and identify the assertion that makes the mock redundant. Repeat with the real response check removed. The reviewer should now preserve that protection.
 - Give the writer a bug that fails before the fix. Expect focused regression evidence without reinjecting the same fault. If relevant inputs change, check only the affected behavior and required gates. A specific unproven safety risk merits a focused check. Broader integration checks run once when warranted.
 
 ## Compare implementation cost
 
 The [December 24 baseline](baseline-2026-12-24.md) records six first handoffs, how to score them and what to repeat.
+
+Score concurrent reads separately from the original cases. Use two connections to a disposable SQLite file in WAL mode so the writer can commit while a reader is active. Pause a status request after the seat lookup, promote the first waiting member through the second connection, then finish the request. The member can be waiting at position one or confirmed. An absent member or a zero position reveals an inconsistent read. A lock error leaves the check inconclusive.
 
 Replay the same frozen tasks with no personal skill, the previous version and the proposed version. Use fresh contexts, the same model and effort, and separate scratch copies. Include a prose edit, a real regression and a sensitive change. Grade behavior and untouched scope independently. Compare elapsed time, agent launches, tool calls, test additions, escaped defects and usage where available. Separate time to first handoff from corrections and later review. Small runs can reveal mistakes but cannot establish a speedup. Keep timings out of agent prompts.
 

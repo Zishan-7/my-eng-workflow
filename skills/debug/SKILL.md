@@ -12,4 +12,6 @@ If reproduction fails, separate observations from hypotheses and identify the ne
 
 If the fix requires a risky decision or refactoring a money path or large or widely used service, read the [approval rules](../orchestrate/references/agent-behavior.md#who-decides) and get approval for that work first.
 
-Use [testing guidance](../orchestrate/references/testing.md) to turn the reproduction into a focused regression test where practical. Confirm it fails for the original reason. Fix the cause and rerun both cases. Report any behavior you could only simulate.
+Use the trace to [fix the cause where the rule lives](../orchestrate/references/engineering.md). Check which other callers should change with it.
+
+Follow the [testing guidance](../orchestrate/references/testing.md). Where practical, turn the reproduction into a focused regression check that fails for the original reason. Rerun it and the nearby case, and run required checks. Inspect your diff for unrelated edits and redundant setup. Report any behavior you could only simulate.

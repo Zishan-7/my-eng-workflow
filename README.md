@@ -42,9 +42,9 @@ Workflow activation covers follow-ups on the same task until completion or cance
 | Skill | Use it for | Read when relevant |
 | --- | --- | --- |
 | [design](skills/design/SKILL.md) | Compare options and plan coherent commits | Engineering, approvals, checkpoints, examples |
-| [implement](skills/implement/SKILL.md) | Build and check the agreed change | Self-contained |
+| [implement](skills/implement/SKILL.md) | Build and check the agreed change | Engineering, testing, examples |
 | [simplify](skills/simplify/SKILL.md) | Remove complexity without changing behavior | Engineering, approvals, examples |
-| [debug](skills/debug/SKILL.md) | Isolate a failure and verify an authorized fix | Approvals, testing |
+| [debug](skills/debug/SKILL.md) | Isolate a failure and verify an authorized fix | Approvals, engineering, testing |
 | [verify](skills/verify/SKILL.md) | Establish what the evidence proves | Testing |
 
 ## Code review
