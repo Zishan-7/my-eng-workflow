@@ -1,6 +1,7 @@
 ---
 name: debug
 description: Reproduce a bug, isolate its cause and verify a fix when requested.
+disable-model-invocation: true
 ---
 
 Start with the reported input, expected outcome and actual result. Reproduce the failure safely. Trace the first step where the result diverges. Try a nearby case that should still work to narrow the cause.

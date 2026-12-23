@@ -1,6 +1,7 @@
 ---
 name: review-tests
 description: Assess whether tests catch real regressions and whether extra cases add useful coverage.
+disable-model-invocation: true
 ---
 
 Follow the [read-only review rules](../orchestrate/references/agent-behavior.md#independent-review) and [testing principles](../orchestrate/references/testing.md). Identify the outcome a user or caller relies on. Imagine one plausible broken implementation. Which assertion would fail, and for what reason?

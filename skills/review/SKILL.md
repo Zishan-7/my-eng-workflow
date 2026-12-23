@@ -1,6 +1,7 @@
 ---
 name: review
 description: Review a requested diff or PR once, or recheck specific fixes. Return evidence and stop.
+disable-model-invocation: true
 ---
 
 Follow the [read-only rules](../orchestrate/references/agent-behavior.md#independent-review). Establish the intended outcome and choose the scope first.

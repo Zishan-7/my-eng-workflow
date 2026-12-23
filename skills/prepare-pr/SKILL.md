@@ -1,6 +1,7 @@
 ---
 name: prepare-pr
 description: Draft or publish a PR, or push an authorized change. Report review status without starting a review.
+disable-model-invocation: true
 ---
 
 Follow the [publication rules](../orchestrate/references/agent-behavior.md#publication). Report review status to the user. Never launch reviewers here. For a push alone, skip drafting. Verify the requested action.

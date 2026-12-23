@@ -1,6 +1,7 @@
 ---
 name: learn-preferences
 description: Turn explicit or recurring engineering feedback into proposed changes to personal guidance.
+disable-model-invocation: true
 ---
 
 Use the conversation or history the user asked about. Give the user’s own decisions more weight than generated code, reviewer opinions or a merged PR.

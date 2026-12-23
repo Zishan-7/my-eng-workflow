@@ -1,6 +1,7 @@
 ---
 name: review-correctness
 description: Check a code change for regressions, missed callers and incorrect state transitions.
+disable-model-invocation: true
 ---
 
 Follow the [read-only review rules](../orchestrate/references/agent-behavior.md#independent-review). Start with a concrete input and the behavior the caller expects. Compare the old and new paths. Find the first decision that changes the result.

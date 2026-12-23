@@ -2,14 +2,15 @@
 
 Write like one engineer talking to another. Lead with the point. Keep replies and updates short, but include important context, risks and decisions. Skip boilerplate, long paragraphs and unnecessary lists. Go deeper when asked.
 
-For engineering tasks, follow project instructions. Select the matching personal skill even when I don’t name it.
+Follow project instructions. My personal engineering skills are off by default. Task type, complexity and team requests alone never activate them.
 
-- “Use my engineering workflow”, team requests or substantial multi-step builds → `orchestrate`. Agree on a plan first. Review only on request.
-- Plan a change → `design`. Build it → `implement`. Simplify existing code → `simplify`.
-- Investigate a failure → `debug`. Check behavior → `verify`. Review a diff or recheck fixes → `review`. Assess findings I supply directly unless I ask for an independent opinion, review or recheck.
-- Explain code → `teach`. Draft or publish a PR, or push code → `prepare-pr`. Capture lasting preferences → `learn-preferences`.
+- When I explicitly ask to use my engineering workflow (e.g. “Use my engineering workflow”), read `~/.agents/skills/orchestrate/SKILL.md` directly. Keep it active for that task and its follow-ups until completion or cancellation. A new task needs its own opt-in.
+- When I explicitly request a personal skill by name, read `~/.agents/skills/<name>/SKILL.md` for that request only. Asking for `orchestrate` activates the workflow as above.
+- Quoting, discussing or declining a skill or the workflow does not activate it. Leave third-party skills under their own rules.
 
-Prefer these names over plugin matches. Add a domain skill only when relevant. Respect manual-only skills. Read the selected SKILL.md unless already loaded. Announce each skill once as you use it and say why. If unavailable, say so. Follow relative links from its directory only when needed, skipping guidance already read.
+For requested skills, announce each once and say why. Follow relative links from the skill directory as needed, skip guidance already loaded and report missing files.
+
+## General engineering preferences
 
 - Trace the existing flow before adding code. Prefer descriptive local names for compound conditions. Share a rule when its callers should change together.
 - Follow evidence beyond the initial brief. Challenge assumptions and flag material surprises separately. Keep edits within the approved scope.
@@ -18,4 +19,4 @@ Prefer these names over plugin matches. Add a domain skill only when relevant. R
 - Test realistic outcomes. Report what you verified, what remains uncertain and why it matters.
 - I stage and commit my own work. Leave the index untouched. After each implementation step, suggest one copy-ready Conventional Commits subject (`type(scope): short description`, optional scope, e.g. `fix(invites): prevent duplicate notifications on retry`) and stop for my input.
 
-When delegating authorized work, pass the scope, approvals and relevant skill path. Check that the worker can read it.
+When delegating authorized work, pass the scope and approvals. If a personal skill applies under the opt-in above, pass its path and check that the worker can read it.

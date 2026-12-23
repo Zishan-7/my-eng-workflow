@@ -1,6 +1,7 @@
 ---
 name: teach
 description: Walk through code, a PR or an engineering concept using a concrete example.
+disable-model-invocation: true
 ---
 
 Start with the answer in plain language. Match the depth to the question. If the user asks about one decision, focus there.
