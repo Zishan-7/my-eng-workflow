@@ -10,6 +10,6 @@ Check existing coverage outside the diff before asking for a new test. For multi
 
 If the regression would pass, describe the smallest distinguishing input and observable assertion. Prefer extending an existing scenario. Suggest another layer only when it protects a distinct contract or the project requires it.
 
-Look for duplicated cases, setup and mocks across the diff. Before suggesting a cut, name the remaining assertion or scenario that preserves the same protection. For brittle tests, show the harmless refactor that breaks them. Preserve required coverage and distinct risks.
+For overlapping cases, name the test or setup to remove, the surviving check and any input or assertion it needs to catch the same failure. Skip the cut if it loses a required contract, distinct risk or clear diagnosis. For brittle tests, show the harmless refactor that breaks them.
 
 Distinguish a gap in coverage from a proven product bug. State which tests you ran and which you only inspected.

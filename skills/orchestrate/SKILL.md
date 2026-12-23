@@ -27,7 +27,7 @@ Honor the user's choice. Keep the writer and conversation for related steps. Whe
 
 Use `routineOptions` when available for a bounded, low-risk delegation. Use `options` otherwise, including all sensitive work and reviews. Direct work keeps the active thread's settings.
 
-The writer follows [implement](../implement/SKILL.md). For a peer, pass its path and confirm access. Send the approved outcome, relevant code and prior findings, what must stay unchanged, and the checks that demonstrate completion. Send only changes on continuation.
+The writer follows [implement](../implement/SKILL.md). For a peer, pass its path and confirm access. Send the approved outcome, relevant code and findings, what must stay unchanged, the main failure to prevent and mandatory checks. Leave test selection to the writer unless the user or project specifies coverage. Send only changes on continuation.
 
 ## Handoff
 

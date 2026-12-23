@@ -1,18 +1,22 @@
 # Testing
 
-Keep project-required coverage. Before adding a test, name the realistic mistake it would catch. Search existing tests first. Try adding the missing action, assertion or input to the [closest flow](../examples/decisions.md#fold-a-test-into-an-existing-flow). Keep exploratory checks temporary. Split scenarios when they protect different outcomes or combining them would obscure a failure.
+Verify the requested behavior. Keep project-required coverage. Before writing tests, choose the smallest way to catch each realistic regression.
+
+- **Existing coverage.** Reuse a passing check. If it almost catches the mistake, vary an input or add an assertion to the [closest flow](../examples/decisions.md#fold-a-test-into-an-existing-flow).
+- **Lasting coverage.** Keep a distinguishing case for each independent rule that could regress. Split scenarios when setup differs materially or combining them would hide the cause of failure.
+- **Exploration.** Keep diagnostic experiments and broad input sweeps temporary. A one-off check cannot replace lasting protection for safety, side effects or required compatibility.
 
 ## Choosing coverage
 
 - **Bugs.** Reproduce the failure. Use a focused check that fails for the original reason and passes after the fix.
-- **Values carried through a flow.** Could a default or wrong field pass? [Vary an existing successful input](../examples/decisions.md#catch-a-hardcoded-default). If a request must leave a stored field alone, give it a different value and check the stored field after success.
-- **Complex rules.** Start with a distinguishing input and expected outcome. Use focused unit cases for calculations, rounding and boundaries.
+- **Values carried through a flow.** Could a constant or wrong field pass on the changed path? [Vary the value on that path](../examples/decisions.md#catch-a-hardcoded-default) with other inputs fixed. If a request must leave a stored field alone, give it a different value and check the stored field after success.
+- **Decisions.** Vary one condition at a time so it alone decides the result. For adjacent policies, keep their [different cutoffs](../examples/decisions.md#the-same-value-for-different-reasons) visible. A few named inputs can cover the boundaries without every combination.
 - **Multi-step flows.** Exercise the real entry point. Check the final state, required or forbidden side effects and actions that must stay available. Cover retries, concurrency or partial failure when they change the outcome.
 - **Simple changes.** Existing checks or direct inspection may suffice. Skip trivial assertions already covered by a caller.
 
 Choose the smallest test that observes the outcome. Keep separate layers for distinct contracts or project requirements. A service refusing a write and an API returning the right error protect different behavior.
 
-Reuse the nearest fixture. When several cases repeat the same steps, share the setup or use named rows with explicit expected outcomes. Keep the action and failure easy to locate. Avoid rebuilding the production rule in a test helper. Substitute external dependencies at the boundary. A screen title cannot prove a user can cancel.
+Reuse the nearest fixture. For a [shared rule](../examples/decisions.md#test-a-shared-rule), cover its boundaries once and check what each caller adds. Keep setup small enough to see the action and failure. Avoid rebuilding the production rule in a helper. Substitute external dependencies at the boundary.
 
 Keep an intermediate assertion when the final result could hide a failure, such as a duplicate notification after a successful retry. Before removing a test, identify the remaining check that would fail for the same reason.
 

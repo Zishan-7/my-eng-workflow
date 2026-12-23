@@ -46,7 +46,7 @@ An export that promises raw cents should still write the integer. Formatting it 
 
 ## The same value for different reasons
 
-Suppose two policies both use seven days. One controls withdrawals and the other controls credit availability. Ask whether changing withdrawals to five days should also release credit sooner. If each policy has its own owner, give each its own named value.
+Suppose two policies both use seven days. One controls withdrawals and the other controls credit availability. Ask whether changing withdrawals to five days should also release credit sooner. If each policy has its own owner, give each its own named value. When one changes, check both at the new and original cutoffs in the same fixture.
 
 ## A test worth keeping
 
@@ -55,6 +55,10 @@ While a price request is in flight, a borrower increases the amount of a saved d
 ## Fold a test into an existing flow
 
 A retry sends a second invite notice. The existing test already accepts an invite and checks for one notice. Retry in that test, then check that the retry succeeds and the notice count stays at one. Keep the expired-invite case separate because it checks whether the API refuses an invalid invite.
+
+## Test a shared rule
+
+Two import formats use the same validator. Duplicating its minimum, maximum and invalid examples in both import suites makes a rule change touch three places. Keep the boundary cases with the validator. Give each importer a row that would fail if it mapped the wrong column or skipped validation. If one format converts units, keep a boundary case through that conversion too.
 
 ## Catch a hardcoded default
 
@@ -70,7 +74,9 @@ await savePreferences({ weeklyDigest: false })
 assert.equal((await getProfile()).weeklyDigest, false)
 ```
 
-Keep the real save and read. A mocked profile returning the expected value would hide a handler that ignored the preference.
+Keep the real save and read. If a new import path carries this setting, try both values through that importer using the same fixture. Testing one value per importer lets each hardcode its own answer.
+
+For a read-only preview, start with the saved preference on and preview it off. In that same success case, check the preview is off and the saved preference is still on. Equal values hide an accidental save.
 
 ## A writer handoff
 
