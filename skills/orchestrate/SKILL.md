@@ -11,15 +11,23 @@ While this workflow is active, read the relevant linked files directly, even whe
 - Start [review](../review/SKILL.md) only on request. Stop at findings. When the user supplies findings, assess and explain them yourself. Launch a reviewer only if they ask for an independent opinion, review or recheck.
 - Use `catch-up`, `modernize` and `takeover` only when requested by name.
 
-For planning use [design](../design/SKILL.md). For builds, reuse the agreed plan or propose one and wait. Record the starting revision on approval. For a prototype, prove feasibility and flag production gaps. Keep safety checks.
+## Plan once
+
+Reuse an approved plan. Otherwise, for a clear, bounded, low-risk edit, inspect the relevant code and propose the outcome, direct writer and check in one sentence. Wait for approval. Use [design](../design/SKILL.md) for substantial changes, uncertain trade-offs, sensitive work or an explicit design request.
+
+Run checks during planning only when required or when the result could change the plan. Record the starting revision on approval. For a prototype, prove feasibility and flag production gaps.
 
 ## Implementation checkpoints
 
-Make bounded, low-risk edits directly by default, including small code changes, and follow the [implement skill](../implement/SKILL.md). Delegate when a peer writer offers a clear benefit. Money, access and data integrity changes always need a peer writer and a targeted safety check, whatever their size.
+Own bounded, low-risk work directly. Delegate when a peer can resolve a specific uncertainty or own a coherent change more effectively. Money, access and data integrity changes always need a peer writer and a targeted safety check, whatever their size.
 
-When delegating, use one [configured writer](models.json) with its assigned options. Honor the user’s choice. Keep the same writer and conversation for related steps. Balance independent tasks by fit (Neon for debugging, Opus for structural work) and workload including reviews. Report unavailable roles or conflicting instructions. Ask before switching writers.
+Use one writer for the step and its tests. In [model settings](models.json), prefer the first `implementer` for structural or sensitive changes and the first `researcher` for investigation. Parallelize only independent questions that can change the decision. Give each a distinct scope and reuse the answers.
 
-Send the approved outcome, relevant paths, decisions, constraints, required checks and [implement skill](../implement/SKILL.md). Confirm access. For continuations send only what changed.
+Honor the user's choice. Keep the writer and conversation for related steps. Where peers fit equally, consider current workload including reviews. Report unavailable roles and ask before switching writers.
+
+Use `routineOptions` when available for a bounded, low-risk delegation. Use `options` otherwise, including all sensitive work and reviews. Direct work keeps the active thread's settings.
+
+The writer follows [implement](../implement/SKILL.md). For a peer, pass its path and confirm access. Send the approved outcome, relevant code and prior findings, what must stay unchanged, and the checks that demonstrate completion. Send only changes on continuation.
 
 ## Handoff
 

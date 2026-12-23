@@ -8,7 +8,7 @@ Personal skills are off by default. To opt in, start a T3 chat with the coordina
 
 > Use my engineering workflow. Fix duplicate notifications on invite retries, then show an already accepted invite as accepted when I reopen it.
 
-[Orchestrate](skills/orchestrate/SKILL.md) proposes outcome-based steps with a writer and brief reason for each and waits. Here the first step could protect retries and the second could update the screen. Each includes its relevant tests. You stage and commit the changes yourself.
+[Orchestrate](skills/orchestrate/SKILL.md) proposes the outcome, writer and check in one sentence for a bounded, low-risk edit. Larger or sensitive changes use [design](skills/design/SKILL.md) to plan coherent steps. Here the first step could protect retries and the second could update the screen. Both paths wait for your approval. You stage and commit the changes yourself.
 
 | What you say | Where the agent stops |
 | --- | --- |
@@ -19,7 +19,7 @@ Personal skills are off by default. To opt in, start a T3 chat with the coordina
 
 At each [checkpoint](skills/orchestrate/SKILL.md#implementation-checkpoints), you can ask questions or change the plan. “Continue” advances one step after your commit. If the previous changes are still pending, the agent pauses unless you explicitly want to carry them forward.
 
-The coordinator makes bounded, low-risk edits directly and checks the result. When delegation has a clear benefit, or a change affects money, access or data integrity, one [peer writer](skills/orchestrate/SKILL.md#implementation-checkpoints) owns the step and its checks. Keep the same writer and conversation for related steps. Balance independent tasks across Neon and Opus on high.
+The coordinator makes bounded, low-risk edits directly. When delegation helps, or a change affects money, access or data integrity, one [peer writer](skills/orchestrate/SKILL.md#implementation-checkpoints) owns the step and its checks. Prefer Opus for structural or sensitive changes and Neon for focused investigation. Keep related work with the same writer. Independent questions can run in parallel.
 
 The writer inspects and simplifies their own work, then sends a short summary of the outcome, checks and gaps. The coordinator accepts it without repeating the investigation or reviewing the diff. Use [verify](skills/verify/SKILL.md) for explicit requests, integration when warranted or a specific unresolved question. A failed requirement or concrete serious defect gets one consolidated correction round. Persistent blockers and changes to scope or approach come back to you. Required project checks and specific approval for risky refactors still apply.
 
@@ -146,7 +146,9 @@ To disconnect a provider, remove only the links and manifest entries pointing to
 
 ## Changing models
 
-The [model configuration](config/models.json) centralizes the `orchestrator`, `neon` and `opus` profiles and maps roles to single profiles or eligible peer lists (`implementer`). Change a profile to replace a model across roles, or change one role’s mapping. Use each provider’s own option names in `options`; all profiles run with their configured `options` without a separate routine tier.
+The [model configuration](config/models.json) maps roles to profiles. Order the `implementer` list by preference for structural and sensitive changes and the `researcher` list by preference for investigations. Workload breaks ties between equally suitable peers.
+
+For a new Codex thread, choose medium for clear low-risk work and high for complex or sensitive work. During delegation, use a profile's optional `routineOptions` for bounded low-risk tasks. Supply the same option names as in `options`. Sensitive work, reviews and profiles without a routine setting use `options`.
 
 Planning, orchestration, implementation and review use these assignments. The coordinator makes bounded, low-risk edits directly. The `implementer` list selects delegated writers only. Independent reviews use fresh peer contexts. The active thread keeps its current model. The file cannot change T3’s app default, enforce provider quotas or silently fall back when a provider is unavailable. After changing a profile or role, run `scripts/check-skills` to validate references and writer assignments, then try a fresh session to check access.
 

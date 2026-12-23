@@ -72,15 +72,19 @@ def check_models(models_path=None):
         if not isinstance(profile, dict):
             conflicts.append(f"Invalid profile definition for {name}")
             continue
-        if "routineOptions" in profile:
-            conflicts.append(f"Unsupported routineOptions in profile {name}")
         has_provider = isinstance(profile.get("provider"), str) and bool(profile["provider"].strip())
         has_model = isinstance(profile.get("model"), str) and bool(profile["model"].strip())
-        has_options = isinstance(profile.get("options"), dict)
-        if not (has_provider and has_model and has_options):
+        options = profile.get("options")
+        if not (has_provider and has_model and isinstance(options, dict)):
             conflicts.append(f"Invalid profile definition for {name}")
-        else:
-            valid_profiles.add(name)
+            continue
+        if "routineOptions" in profile:
+            routine = profile["routineOptions"]
+            if not isinstance(routine, dict) or not routine or routine.keys() != options.keys():
+                conflicts.append(f"Expected routineOptions to use the same option names as options in {name}")
+            elif any(type(value) is not type(options[key]) for key, value in routine.items()):
+                conflicts.append(f"Expected routineOptions to match option types in {name}")
+        valid_profiles.add(name)
 
     writer_roles = {"implementer", "test-author"}
     reviewer_roles = {

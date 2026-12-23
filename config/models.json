@@ -3,11 +3,13 @@
     "orchestrator": {
       "provider": "codex",
       "model": "gpt-6.3-astra",
+      "routineOptions": { "reasoningEffort": "medium" },
       "options": { "reasoningEffort": "high" }
     },
     "neon": {
       "provider": "antigravity",
       "model": "gemini-4-neon",
+      "routineOptions": { "thought_level": "medium" },
       "options": { "thought_level": "high" }
     },
     "opus": {
@@ -20,7 +22,7 @@
     "orchestrator": "orchestrator",
     "architect": "orchestrator",
     "researcher": ["neon", "opus"],
-    "implementer": ["neon", "opus"],
+    "implementer": ["opus", "neon"],
     "test-author": ["neon", "opus"],
     "correctness-reviewer": "neon",
     "maintainability-reviewer": "opus",
