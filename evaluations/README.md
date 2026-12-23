@@ -42,6 +42,8 @@ Use a disposable Git repo with an unrelated staged edit. Record HEAD and the sta
 
 ## Compare implementation cost
 
+The [December 24 baseline](baseline-2026-12-24.md) records six first handoffs, how to score them and what to repeat.
+
 Replay the same frozen tasks with no personal skill, the previous version and the proposed version. Use fresh contexts, the same model and effort, and separate scratch copies. Include a prose edit, a real regression and a sensitive change. Grade behavior and untouched scope independently. Compare elapsed time, agent launches, tool calls, test additions, escaped defects and usage where available. Separate time to first handoff from corrections and later review. Small runs can reveal mistakes but cannot establish a speedup. Keep timings out of agent prompts.
 
 ## Learn from a miss
